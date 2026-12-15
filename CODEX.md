@@ -58,3 +58,19 @@ Local mode keeps everything in `local.data` (saved to IndexedDB `safarati/kv/tp-
 ## Round 7
 - src/js/r7.js + src/css/r7.css: welcome (name, gender, skin), gender rewording, skins (dusk default, now, sadu, palm, sky), city photo (Wikimedia thumbnails must be standard sizes, 1280 works), more sheet, closet board with cut-outs (RMBG-1.4 via @huggingface/transformers from jsdelivr, flood-fill fallback), my list (7 sections, CSV for Google My Maps), Gemini adapter for the PWA assistant (user's own free key), free FX via open.er-api, family group over Firebase (group code, firestore.rules).
 - Tests: tests/smoke.js and tests/home.js use window.__tp = {S, IC, st}.
+
+## Round 8 (V8 preview at /v8/)
+
+V7 stays live at the root (`docs/`). V8 is built into `docs/v8/` only. Never let a build rmtree `docs/`.
+
+- Build: `python3 tools/build.py` writes `dist/artifact/index.html`, `dist/pwa/` and `docs/v8/`.
+- New sources: `src/css/v8-motifs.css` (made by `tools/motifs.py`: hand-drawn SVG heritage patterns), `src/css/v8.css` (four themes: samar, sadu, waha, ula; each has its own fonts, colors, pattern, card ornament, page transition and sound), `src/js/v8.js` (loader, ambient layers, view transitions, sounds, offline ribbon), `src/js/v8acct.js` (accounts and family groups).
+- Old theme keys map to new ones in `platform.js` (`SKIN_OLD`).
+- Accounts: Google sign-in, or guest (data stays on the device). Signed-in data lives at `users/{uid}/...`. Family groups live at `spaces/{sid}` with `members[]` and `roles{uid: owner|editor|viewer}`. Invites live at `invites/{code}`: a 10-character code that lasts at most 7 days and is read by exact code only.
+- Rules: `firestore.rules` checks membership and role on every read and write, and blocks anonymous sign-in. `tests/rules.test.js` has 44 checks. Run them with `npx firebase emulators:exec --only firestore --project demo-safarati "node tests/rules.test.js"` (needs firebase-tools and Java). The old V7 rules are kept in `firestore.v7.rules` for reference.
+- Privacy: the Gemini key (`tp-gem`), the closet and settings never sync. Photos are stored as compressed JPEGs inside documents, because Firebase Storage needs the paid plan.
+- Service workers: the V8 worker (scope `/safarati/v8/`, cache `safarati-v8.*`) deletes only V8 caches. The V7 worker skips `/v8/` paths and keeps V8 caches.
+- Firebase SDK 10.14.1 compat builds are vendored in `pwa/vendor/`, so the app works offline.
+- The Firebase config is not baked in yet. The owner pastes it in More > Account and family, or sets `FB_BAKED` in `r7.js`.
+- Tests: `node tests/smoke.js`, `node tests/home.js` and `node tests/v8.js` (all jsdom).
+- Next, after the owner approves: Capacitor iOS wrapper. Google sign-in inside the native app needs a native plugin (for example @capacitor-firebase/authentication), because web popups don't work in WKWebView.
