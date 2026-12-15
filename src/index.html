@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#120c2e">
+<!--@PWAHEAD-->
+<title>سفراتي</title>
+<meta name="claude:search" content="مخطط سفر شخصي بالعربي للجوال: قائمة السفرات والدول اللي زرتها، وخطة يومية لكل سفرة مع روابط خرائط جوجل، ومهام وقائمة الشنطة الصغيرة والكبيرة والمستندات والطقس، ومصاريف وتقييمات مطاعم بالصور وأفكار لقطات الفلوق. فيه مساعد كلود يرتب اليوم ويقترح أماكن قريبة. Travel planner, trip itinerary, packing list, expense tracker.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Readex+Pro:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/*@CSS*/
+</style>
+</head>
+<body>
+<header class="top"><span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2.5 13.5l7-1.5L14 4.5c.6-1 2.2-.6 2.1.6L15 12l5.5-1.2c1-.2 1.6 1 .8 1.7L18 15l-9.5 3-6-1.5z"/></svg></span><b>سفراتي</b><span id="topTrip">جاري التحميل…</span><button id="themeBtn" class="snd" type="button" aria-label="الشكل"></button><button id="sndBtn" class="snd" type="button" aria-label="الصوت"></button><button id="setBtn" class="snd" type="button" aria-label="الإعدادات والنسخة الاحتياطية"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1"/></svg></button></header>
+<div class="contrail" id="contrail" aria-hidden="true"><i></i></div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<main>
+<section id="v-home" class="view">
+  <div class="band hero" id="dash"><h1>سفراتي</h1><p class="sub">جاري تحميل سفراتك…</p></div>
+  <div class="band">
+    <div class="note" id="dbNote"></div>
+    <div id="dashBody" class="dgrid"></div>
+  </div>
+  <div class="band alt">
+    <h2>كل السفرات</h2>
+    <div id="tripList" class="cards"></div>
+    <details class="add"><summary>أضيفي سفرة جديدة</summary>
+      <form id="f-trip">
+        <div class="grid2">
+          <input id="tName" placeholder="اسم السفرة (مثلاً: صيف إيطاليا)" required>
+          <input id="tCountry" placeholder="الدولة" required>
+          <input id="tCities" placeholder="المدن بالإنجليزي، بينها فاصلة (Rome, Florence)" required>
+          <input id="tPeople" type="number" min="1" value="4" placeholder="عدد الأشخاص">
+          <label class="muted">العملة هناك<select id="tCur"></select></label>
+          <label class="muted">من<input id="tStart" type="date" required></label>
+          <label class="muted">إلى<input id="tEnd" type="date" required></label>
+        </div>
+        <button>أضيفي السفرة</button>
+      </form>
+    </details>
+  </div>
+  <div class="band" id="been">
+    <h2>وين سافرت</h2>
+    <div id="visStats" class="stats"></div>
+    <div id="worldMap"></div>
+    <div class="row" id="contPick"></div>
+    <div id="wantRow"></div>
+    <input id="beenQ" type="search" placeholder="دوري دولة" style="margin-top:8px" autocomplete="off">
+    <p class="muted">اضغطي على الدولة: مرة زرتيها، مرة ثانية ودك تروحينها، والثالثة تنشال.</p>
+    <div id="cty" class="ctys"></div>
+    <div id="visList" class="cards" style="margin-top:10px"></div>
+    <details class="add"><summary>أضيفي دولة مع المدن اللي زرتيها</summary>
+      <form id="f-vis">
+        <div class="grid2">
+          <input id="vCountry" placeholder="الدولة" required>
+          <input id="vYear" type="number" min="1990" max="2100" placeholder="السنة">
+        </div>
+        <input id="vCities" placeholder="المدن، بينها فاصلة" style="margin-top:8px">
+        <button style="margin-top:8px">احفظي</button>
+      </form>
+    </details>
+  </div>
+</section>
+
+<section id="v-plan" class="view">
+  <div class="band hero">
+    <h1 id="planTitle">الخطة</h1>
+    <p class="sub" id="planSub"></p>
+    <div id="days" class="scroll" style="margin-top:10px"></div>
+    <div style="height:14px"></div>
+  </div>
+  <div class="band">
+    <form id="f-wake" class="row">
+      <label class="row" style="flex:1"><span>صحيت الساعة</span><input id="wake" type="time" value="10:00" style="width:auto;flex:1"></label>
+      <button>رتّب يومي</button>
+    </form>
+    <div class="row"><input id="nearQ" placeholder="قريب من وين؟ (اختياري)" style="flex:1"><button class="ghost" id="nearBtn" type="button">اقترح أماكن قريبة</button></div>
+    <div class="ai" id="aiPlan"></div>
+    <ol id="dayList" class="timeline"></ol>
+    <details class="add" open><summary>أضيفي للخطة</summary>
+      <form id="f-plan">
+        <div class="grid2">
+          <input id="pTime" type="time">
+          <input id="pTitle" placeholder="وش بتسوين؟" required>
+          <input id="pPlace" placeholder="المكان (بالإنجليزي أحسن للخريطة)">
+          <input id="pNote" placeholder="ملاحظة">
+        </div>
+        <button style="margin-top:8px">أضيفي</button>
+      </form>
+    </details>
+  </div>
+  <div class="band alt">
+    <h2>لقطات الفلوق لهذا اليوم</h2>
+    <ul id="vlogList" class="check"></ul>
+    <form id="f-vlog" class="row"><input id="vlTitle" placeholder="لقطة تبين تصورينها" style="flex:1" required><button>أضيفي</button></form>
+    <button class="ghost" id="vlogAI" type="button">اقترح لقطات من خطة اليوم</button>
+    <div class="ai" id="aiVlog"></div>
+  </div>
+</section>
+
+<section id="v-prep" class="view">
+  <div class="band hero">
+    <h1>التجهيز</h1>
+    <div id="prepStats" class="stats"></div>
+    <p class="sub" id="flyCount"></p>
+    <div id="flights" class="cards" style="margin-top:8px"></div>
+    <div style="height:16px"></div>
+  </div>
+  <div class="band">
+    <a class="closetlink" href="#closet"><svg viewBox="0 0 24 24"><path d="M8 4l4 2 4-2 4 3-2 4-2-1v10H8V10l-2 1-2-4z"/></svg><span><b>الدولاب</b><small>رتبي لبس كل يوم من صور ملابسك</small></span></a>
+    <div class="tiles" id="tiles"></div>
+    <div class="panel" data-pane="before">
+      <h2>قبل السفرة</h2>
+      <h3>المهام</h3><div class="bar" id="pr-task"><i></i></div><ul class="check" id="ls-task"></ul><form class="f-check row" data-kind="task"><input placeholder="مهمة جديدة" style="flex:1" required><button>+</button></form>
+      <h3>المستندات</h3><div class="bar" id="pr-doc"><i></i></div><ul class="check" id="ls-doc"></ul><form class="f-check row" data-kind="doc"><input placeholder="مستند تاخذينه" style="flex:1" required><button>+</button></form>
+    </div>
+    <div class="panel" data-pane="during" hidden>
+      <h2>أثناء السفرة</h2><p class="muted">أشياء تطلع معك كل يوم وتتأكدين منها قبل تطلعين من السكن.</p>
+      <div class="bar" id="pr-during"><i></i></div><ul class="check" id="ls-during"></ul><form class="f-check row" data-kind="during"><input placeholder="شي تاخذينه كل يوم" style="flex:1" required><button>+</button></form>
+    </div>
+    <div class="panel" data-pane="small" hidden>
+      <h2>الشنطة الصغيرة · كاريون</h2><p class="muted">تطلع معك داخل الطيارة.</p>
+      <div class="bar" id="pr-small"><i></i></div><ul class="check" id="ls-small"></ul><form class="f-check row" data-kind="pack" data-bag="small"><input placeholder="غرض للكاريون" style="flex:1" required><button>+</button></form>
+      <div class="bagact" id="bag-small"></div>
+    </div>
+    <div class="panel" data-pane="big" hidden>
+      <h2>الشنطة الكبيرة · شحن</h2><p class="muted">تنشحن مع الطيارة، ولا تحطين فيها شي تحتاجينه بالرحلة.</p>
+      <div class="bar" id="pr-big"><i></i></div><ul class="check" id="ls-big"></ul><form class="f-check row" data-kind="pack" data-bag="big"><input placeholder="غرض للشنطة الكبيرة" style="flex:1" required><button>+</button></form>
+      <div class="bagact" id="bag-big"></div>
+    </div>
+    <button class="ghost" id="packAI" type="button" style="margin-top:14px">كمّلي القوائم مع كلود</button>
+    <div class="ai" id="aiPack"></div>
+  </div>
+  <div class="band alt">
+    <h2>الطقس</h2>
+    <div id="weather" class="card"></div>
+    <button class="ghost" id="wxBtn" type="button" style="margin-top:8px">حدّثي الطقس من النت</button>
+  </div>
+</section>
+
+<section id="v-places" class="view">
+  <div class="band hero">
+    <h1>الأماكن</h1>
+    <p class="sub">السكن والمطاعم والقهاوي والفعاليات، كلها بمكان واحد.</p>
+    <div id="stays" class="cards" style="margin-top:10px"></div>
+    <h3 style="margin-top:16px">كل تطبيقات السفر هنا</h3>
+    <div class="apps" id="apps"></div>
+    <div style="height:14px"></div>
+  </div>
+  <div class="band">
+    <div class="row" id="filters" style="margin:0 0 10px"></div>
+    <div id="placeList"></div>
+    <h2 style="margin-top:22px">أضيفي مكان من تيك توك أو إنستقرام</h2>
+    <form id="f-link" class="row"><input id="linkQ" placeholder="الصقي الرابط أو اكتبي اسم المكان" style="flex:1" required><button>دوّر عليه</button></form>
+    <div class="ai" id="aiLink"></div>
+    <h2 style="margin-top:22px">حطي مقطع تيك توك أو إنستقرام</h2>
+    <form id="f-clip"><div class="grid2"><input id="clipUrl" type="url" dir="ltr" placeholder="رابط المقطع" required><input id="clipTitle" placeholder="عن وش المقطع؟"></div><button style="margin-top:8px">حطيه بين الأماكن</button></form>
+    <div class="card share" style="margin-top:18px"><h3>شاركي الأماكن مع أهلك</h3><p class="muted">ما أقدر أسوي قوائم داخل حسابك في قوقل ماب أو تيك توك. بدالها أنسخ لك قائمة الأماكن كلها مع رابط الخريطة لكل مكان، ترسلينها لأهلك بالواتساب، أو يفتحون رابط هالصفحة نفسها.</p><button data-act="shareList" type="button">انسخي القائمة</button><textarea id="shareTxt" hidden readonly style="margin-top:8px"></textarea></div>
+  </div>
+  <div class="band alt">
+    <h2>تقييماتي</h2>
+    <details class="add"><summary>قيّمي مكان</summary>
+      <form id="f-rev">
+        <div class="grid2">
+          <input id="rName" placeholder="اسم المكان" required>
+          <select id="rType"></select>
+        </div>
+        <div class="row" style="margin:8px 0" id="rStars"></div>
+        <textarea id="rNote" placeholder="وش عجبك ووش ما عجبك؟"></textarea>
+        <label class="muted" id="rPhotoWrap">صور<input id="rPhotos" type="file" accept="image/*" multiple></label>
+        <button style="margin-top:8px">احفظي التقييم</button>
+      </form>
+    </details>
+    <div id="revList" class="cards" style="margin-top:10px"></div>
+  </div>
+</section>
+
+<section id="v-money" class="view">
+  <div class="band hero">
+    <h1>المصاريف</h1>
+    <div class="row" id="tripPick" style="margin-bottom:8px"></div>
+    <div id="moneyTop"></div>
+    <div style="height:14px"></div>
+  </div>
+  <div class="band">
+    <form id="f-spend" class="quick">
+      <h2>صرفتي شي؟</h2>
+      <div class="amt"><input id="sAmt" type="number" inputmode="decimal" step="0.01" min="0" placeholder="0" required aria-label="المبلغ"></div>
+      <div class="row" id="curPick"></div>
+      <div class="row" id="catPick"></div>
+      <details><summary class="muted" style="cursor:pointer;padding:6px 0">تفاصيل (اختياري)</summary>
+        <div class="grid2"><input id="sNote" placeholder="على وش؟"><input id="sWho" placeholder="مين دفع؟"></div>
+      </details>
+      <button style="width:100%;margin-top:8px">أضيفي</button>
+    </form>
+    <h2 style="margin-top:18px">وين راحت الفلوس</h2>
+    <div id="catBars"></div>
+    <ol id="spendList" class="timeline"></ol>
+  </div>
+  <div class="band alt">
+    <h2>حوّلي العملة</h2>
+    <div class="conv"><label class="muted"><span id="cvLab"></span><input id="cvL" type="number" inputmode="decimal" min="0" step="0.01" placeholder="0"></label><span style="padding-bottom:10px">=</span><label class="muted">ريال<input id="cvS" type="number" inputmode="decimal" min="0" step="0.01" placeholder="0"></label></div>
+    <p class="muted" id="rateInfo"></p>
+    <div class="row"><label class="muted" style="flex:1">سعر الصرف (عدّليه إذا تبين)<input id="rate" type="number" step="0.0001" min="0"></label><button class="ghost small" id="rateBtn" type="button" style="align-self:flex-end">حدّثي السعر من النت</button></div>
+  </div>
+</section>
+<section id="v-book" class="view">
+  <div class="band hero">
+    <h1>الحجوزات</h1>
+    <p class="sub">التذاكر والسكن والسيارة وكل حجز بمكان واحد.</p>
+    <div id="bkFlights" class="cards" style="margin-top:8px"></div>
+    <div style="height:14px"></div>
+  </div>
+  <div class="band">
+    <div class="row" id="bkFilter"></div>
+    <div id="bkList" class="cards" style="margin-top:10px"></div>
+    <details class="add" id="bkAdd"><summary>أضيفي حجز</summary>
+      <form id="f-book">
+        <div class="row" id="bkTypes" style="margin-bottom:8px"></div>
+        <div class="grid2">
+          <input id="bkTitle" placeholder="اسم الحجز (مثلاً: سيارة من المطار)" required>
+          <input id="bkRef" placeholder="رقم الحجز" dir="ltr">
+          <label class="muted">اليوم<input id="bkDate" type="date"></label>
+          <label class="muted">الوقت<input id="bkTime" type="time"></label>
+          <label class="muted">لين يوم (اختياري)<input id="bkEnd" type="date"></label>
+          <input id="bkPlace" placeholder="المكان أو العنوان">
+          <input id="bkPrice" type="number" inputmode="decimal" min="0" step="0.01" placeholder="السعر">
+          <select id="bkCur" aria-label="العملة"><option value="GBP">جنيه £</option><option value="SAR">ريال</option></select>
+        </div>
+        <textarea id="bkNote" placeholder="ملاحظات (وقت الاستلام، الحجز باسم مين...)" style="margin-top:8px"></textarea>
+        <input type="hidden" id="bkCode"><input type="hidden" id="bkCodeType">
+        <div class="scanrow"><button type="button" class="ghost small" data-act="scan" data-id="">امسحي باركود التذكرة</button><span id="bkScanOut" class="muted"></span></div>
+        <label class="muted" id="bkFileWrap">التذكرة أو الإيصال (صورة أو PDF)<input id="bkFile" type="file" accept="image/*,application/pdf"></label>
+        <button style="margin-top:8px">احفظي الحجز</button>
+      </form>
+    </details>
+    <h2 style="margin-top:22px">الصقي إيميل الحجز</h2>
+    <p class="muted">انسخي نص إيميل التأكيد والصقيه هنا، وكلود يطلّع التفاصيل ويحفظها لك.</p>
+    <textarea id="bkPaste" placeholder="الصقي نص الإيميل هنا"></textarea>
+    <button class="ghost" id="bkAI" type="button" style="margin-top:8px">طلّعي الحجز من الإيميل</button>
+    <div class="ai" id="aiBook"></div>
+  </div>
+</section>
+
+<section id="v-closet" class="view">
+  <div class="band hero">
+    <div class="row"><h1 style="flex:1">الدولاب</h1><a class="btn small ghost" href="#prep">التجهيز</a></div>
+    <p class="sub">صوري ملابس السفرة، ورتبي لبس كل يوم كأنها لعبة.</p>
+    <div id="ocDays" class="scroll" style="margin-top:10px"></div>
+    <p class="sub" id="ocWx"></p>
+    <div id="board" class="board"></div>
+    <div style="height:14px"></div>
+  </div>
+  <div class="band">
+    <div class="row" id="ocCats"></div>
+    <p class="muted" id="ocHint"></p>
+    <div id="wardrobe" class="wardrobe"></div>
+    <details class="add" open><summary>أضيفي ملابس للدولاب</summary>
+      <form id="f-cloth">
+        <div class="row" id="clCats"></div>
+        <label class="muted" id="clFileWrap">صوري القطع (تقدرين تختارين أكثر من صورة)<input id="clFiles" type="file" accept="image/*" multiple></label>
+        <input id="clName" placeholder="وصف قصير (اختياري): جاكيت أسود" style="margin-top:8px">
+        <button style="margin-top:8px">حطيها بالدولاب</button>
+      </form>
+    </details>
+  </div>
+  <div class="band alt">
+    <h2>وش بالشنطة من الملابس</h2>
+    <div id="ocPack"></div>
+  </div>
+</section>
+
+</main>
+
+<nav class="tabs">
+  <a href="#home" data-v="home"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9h-6v-6H9v6H3z"/></svg>سفراتي</a>
+  <a href="#plan" data-v="plan"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>الخطة</a>
+  <a href="#prep" data-v="prep"><svg viewBox="0 0 24 24"><rect x="4" y="7" width="16" height="13" rx="2"/><path d="M9 7V4h6v3M4 12h16"/></svg>التجهيز</a>
+  <button class="fab" id="fab" type="button" data-act="quick" aria-label="تذاكري والسكان"><span class="fab-ring"></span><svg viewBox="0 0 24 24"><path d="M2.5 13.5l7-1.5L14 4.5c.6-1 2.2-.6 2.1.6L15 12l5.5-1.2c1-.2 1.6 1 .8 1.7L18 15l-9.5 3-6-1.5z"/></svg></button>
+  <a href="#book" data-v="book"><svg viewBox="0 0 24 24"><path d="M3 8a2 2 0 002-2h14a2 2 0 002 2v2a2 2 0 000 4v2a2 2 0 00-2 2H5a2 2 0 00-2-2v-2a2 2 0 000-4z"/><path d="M14 6v12" stroke-dasharray="2 2"/></svg>الحجوزات</a>
+  <a href="#places" data-v="places"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.5-7-12a7 7 0 0114 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>الأماكن</a>
+  <a href="#money" data-v="money"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="13" rx="2"/><circle cx="12" cy="12.5" r="3"/></svg>المصاريف</a>
+</nav>
+<button id="askBtn" type="button" hidden aria-label="اسألي كلود"><svg viewBox="0 0 24 24"><path d="M12 2l2.2 6.3L20.5 10l-6.3 2.2L12 18.5l-2.2-6.3L3.5 10l6.3-1.7zM19 15l.9 2.4 2.1.6-2.1.8L19 21l-.9-2.2-2.1-.8 2.1-.6z"/></svg><span>كلود</span></button>
+<div id="fx" role="dialog" aria-label="حركة" hidden></div>
+<div id="quick" class="sheet2" hidden><div class="pane2" role="dialog" aria-label="تذاكري">
+  <div class="grab"></div><div class="row"><h2 style="flex:1;margin:0">تذاكري</h2><button class="ghost small" data-act="closeQ" type="button">سكّري</button></div>
+  <div class="qacts">
+    <button type="button" data-act="scan" data-id=""><svg viewBox="0 0 24 24"><path d="M3 8V5a2 2 0 012-2h3M16 3h3a2 2 0 012 2v3M21 16v3a2 2 0 01-2 2h-3M8 21H5a2 2 0 01-2-2v-3M7 12h10"/></svg>امسحي تذكرة</button>
+    <button type="button" data-act="goTo" data-h="#book"><svg viewBox="0 0 24 24"><path d="M3 8a2 2 0 002-2h14a2 2 0 002 2v2a2 2 0 000 4v2a2 2 0 00-2 2H5a2 2 0 00-2-2v-2a2 2 0 000-4z"/></svg>الحجوزات</button>
+    <button type="button" data-act="goTo" data-h="#money" data-f="#sAmt"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="13" rx="2"/><circle cx="12" cy="12.5" r="3"/></svg>صرفتي شي</button>
+    <button type="button" data-act="goTo" data-h="#closet"><svg viewBox="0 0 24 24"><path d="M8 4l4 2 4-2 4 3-2 4-2-1v10H8V10l-2 1-2-4z"/></svg>الدولاب</button>
+    <button type="button" data-act="askQ" id="qAsk" hidden><svg viewBox="0 0 24 24"><path d="M12 2l2.2 6.3L20.5 10l-6.3 2.2L12 18.5l-2.2-6.3L3.5 10l6.3-1.7z"/></svg>اسألي كلود</button>
+  </div>
+  <h3 style="margin-top:14px">البوردنق باس</h3>
+  <div id="passList" class="passes"></div>
+</div></div>
+<div id="pass" hidden role="dialog" aria-label="البوردنق باس"></div>
+<div id="scan" hidden role="dialog" aria-label="امسحي الباركود"><div class="scbox">
+  <div class="row"><h2 style="flex:1;margin:0">امسحي الباركود</h2><button class="ghost small" data-act="scanClose" type="button">سكّري</button></div>
+  <p class="muted" id="scanMsg">وجهي الكاميرا على الباركود، أو اختاري صورة أو سكرين شوت للتذكرة.</p>
+  <div class="viewf"><video id="scanVid" playsinline muted></video><i class="scanline"></i><i class="corners"></i></div>
+  <div class="row" style="margin-top:10px"><button type="button" data-act="scanCam">افتحي الكاميرا</button><label class="btn ghost">صورة التذكرة<input type="file" id="scanFile" accept="image/*" hidden></label></div>
+  <details class="add"><summary>اكتبي الرقم بنفسك</summary><div class="row"><input id="scanManual" dir="ltr" placeholder="الرقم أو النص اللي تحت الباركود" style="flex:1"><button type="button" class="small" data-act="scanManual">حطيه</button></div></details>
+  <div id="scanRes"></div>
+</div></div>
+<div id="setSheet" class="sheet2" hidden><div class="pane2" role="dialog" aria-label="الإعدادات">
+  <div class="grab"></div><div class="row"><h2 style="flex:1;margin:0">الإعدادات</h2><button class="ghost small" data-act="closeSet" type="button">سكّري</button></div>
+  <div id="setBody"></div>
+</div></div>
+<div id="inst" hidden></div>
+<div id="sheet" hidden><div class="pane">
+  <div class="row"><h2 style="flex:1;margin:0">كلود معك</h2><button class="ghost small" id="closeSheet" type="button">سكّري</button></div>
+  <p class="muted">قولي مثلاً: صحيت الساعة ١٠ رتّب يومي، أو وين أتعشى قريب من القلعة؟ كلود يقترح بس وما يحجز شي.</p>
+  <div id="chat"></div>
+  <form id="f-chat" class="row" style="margin:6px 0 0"><input id="chatQ" placeholder="اكتبي لكلود" style="flex:1" required autocomplete="off"><button id="chatSend">أرسلي</button><button class="ghost" id="chatStop" type="button" hidden>وقّفي</button></form>
+</div></div>
+
+<script>
+{
+/*@JS*/
+}
+</script>
+</body>
+</html>

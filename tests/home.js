@@ -1,0 +1,45 @@
+const {JSDOM}=require('jsdom');
+const fs=require('fs');
+const html=fs.readFileSync(process.argv[2],'utf8');
+const dom=new JSDOM(html,{runScripts:'dangerously',url:'https://example.org/#home',pretendToBeVisual:true,beforeParse(w){w.matchMedia=()=>({matches:false});w.scrollTo=()=>{};w.HTMLElement.prototype.scrollIntoView=()=>{}}});
+const w=dom.window,d=w.document;
+const errs=[];w.addEventListener('error',e=>errs.push(e.message));
+const oe=w.console.error;w.console.error=(...a)=>{errs.push(a.join(' '))};
+const sub=f=>f.dispatchEvent(new w.Event('submit',{bubbles:true,cancelable:true}));
+const chg=el=>el.dispatchEvent(new w.Event('change',{bubbles:true}));
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const T=s=>(d.querySelector(s)?.textContent||'').replace(/\s+/g,' ').trim();
+const rows=()=>[...d.querySelectorAll('#dashBody .drow .dt b')].map(x=>x.textContent).join(' | ');
+const cards=()=>[...d.querySelectorAll('#dashBody .card h3')].map(x=>x.textContent).join(' | ');
+setTimeout(async()=>{
+  d.querySelector('#tName').value='اسكتلندا';d.querySelector('#tCountry').value='اسكتلندا، بريطانيا';d.querySelector('#tCities').value='Edinburgh, Inverness';
+  d.querySelector('#tStart').value='2027-01-01';d.querySelector('#tEnd').value='2027-01-07';
+  sub(d.querySelector('#f-trip'));await wait(50);w.location.hash='#home';await wait(30);
+  console.log('hero:',T('#dash').slice(0,160));
+  console.log('pill:',!!d.querySelector('#dash .wxpill'),'sims in hero:',!!d.querySelector('#dash .sims'),'clocks:',!!d.querySelector('#dash .clocks'));
+  console.log('now cards:',cards(),'|| rows:',rows());
+  d.querySelector('[data-act=homeOpen][data-k=sims]').click();await wait(10);
+  for(const k of ['before','flight','air','arrive','trip','last','after']){
+    d.querySelector(`[data-act=sim][data-k=${k}]`).click();await wait(10);
+    console.log(k.padEnd(8),'| head:',T('#dash .big')||T('#dash .sub').slice(0,50),'| cards:',cards(),'| rows:',rows(),'| simnote:',!!d.querySelector('.simnote'));
+  }
+  d.querySelector('[data-act=sim][data-k=trip]').click();await wait(10);
+  d.querySelector('[data-act=homeOpen][data-k=daily]').click();await wait(10);
+  let fd=d.querySelector('#f-daily');fd.querySelector('#dlTitle').value='جواز';sub(fd);await wait(20);
+  fd=d.querySelector('#f-daily');fd.querySelector('#dlTitle').value='شمسية';sub(fd);await wait(20);
+  let cb=d.querySelector('[data-act=daily]');cb.checked=true;chg(cb);await wait(20);
+  console.log('daily row:',T('[data-k=daily] small'),'open:',!!d.querySelector('#f-daily'));
+  d.querySelector('[data-act=homeOpen][data-k=sims]').click();await wait(10);d.querySelector('[data-act=sim][data-k=last]').click();await wait(10);
+  d.querySelector('[data-act=homeOpen][data-k=back]').click();await wait(10);
+  const fb=d.querySelector('#f-bought');fb.querySelector('#boTitle').value='سكارف';sub(fb);await wait(20);
+  cb=d.querySelector('[data-act=back]');cb.checked=true;chg(cb);await wait(20);
+  console.log('back row:',T('[data-k=back] small'));
+  d.querySelector('[data-act=wxToggle]').click();await wait(10);console.log('wx open:',T('.wxc h3'),'expanded:',d.querySelector('.wxpill').getAttribute('aria-expanded'));
+  d.querySelector('[data-act=wxDay][data-d="2027-01-04"]').click();await wait(10);console.log('wx day4:',T('.wxc h3'));
+  d.querySelector('[data-act=wxToggle]').click();await wait(10);console.log('wx closed:',!d.querySelector('.wxc'));
+  d.querySelector('.simnote [data-act=sim]').click();await wait(10);console.log('back to now, simnote:',!!d.querySelector('.simnote'));
+  d.querySelector('.jmap .pin[data-act=goDay]').dispatchEvent(new w.MouseEvent('click',{bubbles:true}));await wait(20);console.log('goDay ->',w.location.hash,T('#planTitle'));
+  w.location.hash='#home';await wait(20);
+  const ids=[...d.querySelectorAll('[id]')].map(e=>e.id),dup=ids.filter((x,i)=>ids.indexOf(x)!==i);
+  console.log('dup ids:',dup,'errors:',errs);process.exit(0);
+},300);
