@@ -173,3 +173,4 @@ pre.rules{direction:ltr;text-align:left;white-space:pre-wrap;font-size:12px;back
 .mrow{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:18px;background:var(--card);border:1px solid var(--line);margin:6px 0}
 .mrow b{flex:1;font-weight:600}
 .mrow .small{min-height:36px;padding:0 12px}
+[hidden]{display:none!important}

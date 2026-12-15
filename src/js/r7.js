@@ -6,22 +6,21 @@ const hiLine=()=>ME?.name?`<p class="hi">يا هلا <b>${esc(ME.name)}</b></p>`
 const CITYPH={Edinburgh:{f:'1/1a/Skyline_of_Edinburgh.jpg',pos:'center 60%'},Inverness:{f:'a/a7/Inverness_Castle%2C_Scotland_-_Diliff.jpg',pos:'center 40%'}};
 const cmUrl=(f,w)=>'https://upload.wikimedia.org/wikipedia/commons/thumb/'+f+'/'+w+'px-'+f.split('/').pop();
 const cmPage=f=>'https://commons.wikimedia.org/wiki/File:'+f.split('/').pop();
-const PHC=(()=>{try{return JSON.parse(localStorage.getItem('tp-cph')||'{}')}catch(e){return{}}})();
+const PHC=(()=>{try{return JSON.parse(localStorage.getItem('tp-cph2')||'{}')}catch(e){return{}}})();
 async function wikiPhoto(city){if(city in PHC)return PHC[city];
- try{const u='https://en.wikipedia.org/w/api.php?action=query&format=json&origin=*&redirects=1&prop=pageimages&piprop=thumbnail|original|name&pithumbsize=1600&titles='+enc(city);
+ try{const u='https://en.wikipedia.org/w/api.php?action=query&format=json&origin=*&redirects=1&prop=pageimages&piprop=thumbnail|original|name&pithumbsize=1280&titles='+enc(city);
   const p=Object.values((await(await fetch(u)).json())?.query?.pages||{})[0],o=p?.original,th=p?.thumbnail?.source||'';
   // only wide, sharp photos, never maps, flags or small pictures
   const ok=o&&o.width>=1200&&o.width>=o.height*1.2&&/^https:\/\/upload\.wikimedia\.org\//.test(th)&&!/map|flag|coat|logo|svg|locator/i.test(p.pageimage||'');
   PHC[city]=ok?{src:th,page:'https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(p.pageimage)}:null}catch(e){return null}
- try{localStorage.setItem('tp-cph',JSON.stringify(PHC))}catch(e){}return PHC[city]}
+ try{localStorage.setItem('tp-cph2',JSON.stringify(PHC))}catch(e){}return PHC[city]}
 async function cityPhoto(t,city){const own=imgSrc(t?.photo);if(own)return{src:own,own:true};
- const c=CITYPH[city];if(c)return{src:cmUrl(c.f,1600),page:cmPage(c.f),pos:c.pos};return IS_PWA||!window.claude?wikiPhoto(city):null}
+ const c=CITYPH[city];if(c)return{src:cmUrl(c.f,1280),page:cmPage(c.f),pos:c.pos};return IS_PWA||!window.claude?wikiPhoto(city):null}
 async function dashPhoto(h,t,ph,d){if(skinOf()!=='dusk'||!t)return;
  const city=['before','flight','after'].includes(ph)?((t.stays||[])[0]?.city||cityOn(t,t.start).en):cityOn(t,d).en;if(!city)return;
  const p=await cityPhoto(t,city);const sky=h.querySelector('.sky');if(!p?.src||!sky)return;
  sky.classList.add('photo');h.classList.add('hasph');const im=document.createElement('img');im.className='cityph';im.alt='';im.decoding='async';im.src=p.src;if(p.pos)im.style.objectPosition=p.pos;
- im.onload=()=>im.classList.add('on');im.onerror=()=>{im.remove();sky.classList.remove('photo');h.classList.remove('hasph')};sky.prepend(im);if(im.complete&&im.naturalWidth)im.classList.add('on');
- if(p.page&&!h.querySelector('.phcred'))h.insertAdjacentHTML('beforeend',`<a class="phcred" href="${esc(p.page)}" target="_blank" rel="noopener">الصورة: ويكيميديا</a>`)}
+ const cred=()=>{if(p.page&&!h.querySelector('.phcred'))h.insertAdjacentHTML('beforeend',`<a class="phcred" href="${esc(p.page)}" target="_blank" rel="noopener">الصورة: ويكيميديا</a>`)};im.onload=()=>{im.classList.add('on');cred()};im.onerror=()=>{im.remove();sky.classList.remove('photo');h.classList.remove('hasph')};sky.prepend(im);if(im.complete&&im.naturalWidth){im.classList.add('on');cred()}}
 
 /* ===== bookings: auto title, edit, show what was saved ===== */
 function autoTitle(type,code){const T=BKT[type]||BKT.other,bp=parseBCBP(code||'');if(bp)return `رحلة ${bp.from} إلى ${bp.to}`;
