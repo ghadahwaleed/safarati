@@ -54,3 +54,7 @@ Local mode keeps everything in `local.data` (saved to IndexedDB `safarati/kv/tp-
 3. Share a read-only trip link (export a subset of the data).
 4. iOS Home Screen web push (iOS 16.4+) via a free Firebase Cloud Messaging setup, if the owner wants alerts.
 5. Unit tests for `parseBCBP`, `cleanBk`, backup round-trip.
+
+## Round 7
+- src/js/r7.js + src/css/r7.css: welcome (name, gender, skin), gender rewording, skins (dusk default, now, sadu, palm, sky), city photo (Wikimedia thumbnails must be standard sizes, 1280 works), more sheet, closet board with cut-outs (RMBG-1.4 via @huggingface/transformers from jsdelivr, flood-fill fallback), my list (7 sections, CSV for Google My Maps), Gemini adapter for the PWA assistant (user's own free key), free FX via open.er-api, family group over Firebase (group code, firestore.rules).
+- Tests: tests/smoke.js and tests/home.js use window.__tp = {S, IC, st}.
