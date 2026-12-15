@@ -997,7 +997,7 @@ body{padding-bottom:calc(130px + env(safe-area-inset-bottom,0px))}
 .skins button[data-k=samar]{background:var(--m-samar-tile-d) center/48px,linear-gradient(160deg,#050816,#1b2350)!important;font-family:"Markazi Text",serif}
 .skins button[data-k=sadu]{background:var(--m-sadu-band) top/48px 14px repeat-x,var(--m-sadu-tile-d) center/30px,linear-gradient(160deg,#2a1110,#5e1216)!important;font-family:"Reem Kufi",sans-serif}
 .skins button[data-k=waha]{background:var(--m-waha-frond) -30px -20px/140px no-repeat,linear-gradient(160deg,#0a2a23,#2f7d5b)!important;font-family:"El Messiri",sans-serif}
-.skins button[data-k=ula]{background:var(--m-ula-band) bottom 10px center/120px 16px no-repeat,var(--m-ula-tile-d) center/120px 84px,linear-gradient(160deg,#2b1530,#b5562f)!important;font-family:"Aref Ruqaa",serif}
+.skins button[data-k=ula]{background:var(--m-ula-band) top 10px center/120px 16px no-repeat,var(--m-ula-tile-d) center/120px 84px,linear-gradient(160deg,#2b1530,#b5562f)!important;font-family:"Aref Ruqaa",serif}
 
 /* ---------- sharing / members ---------- */
 .v8-members{display:grid;gap:8px;margin:10px 0}
@@ -1037,6 +1037,9 @@ body{padding-bottom:calc(130px + env(safe-area-inset-bottom,0px))}
 #dash p:has(>.big){display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;line-height:1.2;margin:6px 0 4px}
 #dash p:has(>.big) .big{margin:0}
 #dash .hero .sub,#dash p.sub{line-height:1.5;margin:4px 0 0;text-shadow:0 1px 10px rgba(0,0,0,.45)}
+/* file pickers: a glass pill instead of the plain browser box */
+input[type=file]{display:block;width:100%;margin-top:6px;padding:8px;border:1px dashed var(--line);border-radius:14px;background:var(--glass,rgba(255,255,255,.08));color:var(--mist);font:inherit;font-size:13px}
+input[type=file]::file-selector-button{font:inherit;font-weight:700;margin-inline-end:10px;padding:8px 16px;border:0;border-radius:999px;background:var(--grad);color:var(--onAcc);cursor:pointer}
 
 </style>
 </head>
