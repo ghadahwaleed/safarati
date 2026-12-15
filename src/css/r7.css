@@ -174,3 +174,7 @@ pre.rules{direction:ltr;text-align:left;white-space:pre-wrap;font-size:12px;back
 .mrow b{flex:1;font-weight:600}
 .mrow .small{min-height:36px;padding:0 12px}
 [hidden]{display:none!important}
+#dash.hasph svg.jmap>rect:first-of-type{fill-opacity:.32}
+#dash.hasph svg.jmap{-webkit-backdrop-filter:blur(6px) saturate(1.2);backdrop-filter:blur(6px) saturate(1.2);border:1px solid rgba(244,239,231,.25);filter:none}
+#dash.hasph h1,#dash.hasph p,#dash.hasph .hi{text-shadow:0 1px 3px rgba(5,18,28,.75),0 0 18px rgba(5,18,28,.45)}
+#dash.hasph p{color:#f4efe7}
