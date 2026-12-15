@@ -127,7 +127,6 @@ button:active,.btn:active{transform:scale(.94)}
 .ghost,button.ghost,.hero .ghost,.small.ghost,.chip,button.chip{background:var(--glass)!important;color:var(--ink)!important;border:1px solid var(--line)!important;box-shadow:none!important;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
 .hero .ghost{color:#fff!important;background:rgba(255,255,255,.14)!important;border-color:rgba(255,255,255,.3)!important}
 .chip.on,button.chip.on,.seg .on,[aria-pressed=true].chip{background:var(--ink)!important;color:var(--bg)!important;border-color:transparent!important}
-:root[data-skin=samar] button:not(.ghost):not(.chip):not(.tile):not([class*=tab]):not(.skins button):not(.gbtn){color:#1b1406!important}
 input,select,textarea{font-family:var(--fontB);background:light-dark(rgba(255,255,255,.72),rgba(255,255,255,.06))!important;border:1px solid var(--line)!important;border-radius:var(--rS)!important;color:var(--ink)!important;min-height:48px}
 input:focus,select:focus,textarea:focus{border-color:var(--acc)!important;box-shadow:0 0 0 4px color-mix(in srgb,var(--acc) 22%,transparent)!important;outline:none}
 input[type=checkbox]{accent-color:var(--acc);min-height:0}
@@ -255,3 +254,10 @@ body{padding-bottom:calc(130px + env(safe-area-inset-bottom,0px))}
 #welcome .seg button,.seg button{background:var(--glass)!important;color:var(--ink)!important;border:1px solid var(--line)!important;box-shadow:none!important}
 #welcome .seg button.sel,.seg button.sel,.chip.sel,button.chip.sel{background:var(--ink)!important;color:var(--bg)!important;border-color:transparent!important}
 #welcome svg [stroke="#e8d9c4"]{stroke:var(--acc)}
+/* fixes after the first live look */
+.wxpill::before,.tabs button::before,#fab::before,.hero button::before{content:none!important}
+@media (hover:none){button::before,.btn::before{content:none}}
+#dash .big{font-size:clamp(52px,14vw,74px);margin:4px 0 8px}
+#dash .big+*{margin-top:2px}
+#v8auth{background:linear-gradient(180deg,var(--sky1),var(--sky2) 60%,var(--sky3))}
+#v8auth .art{z-index:0}#v8auth .box{position:relative;z-index:1}

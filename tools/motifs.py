@@ -3,7 +3,7 @@
 All drawn here by hand (no outside artwork). Run once after changing a motif."""
 import pathlib,urllib.parse,math
 R=pathlib.Path(__file__).resolve().parent.parent
-def uri(svg):return 'url("data:image/svg+xml,'+urllib.parse.quote(svg.strip(),safe=' =:/,;-.#()"\'')+'")'
+def uri(svg):return 'url("data:image/svg+xml,'+urllib.parse.quote(svg.strip().replace('"',"'"),safe=" =:/,;-.()'")+'")'
 def S(w,h,body):return f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}">{body}</svg>'
 def star8(cx,cy,r,ri):
   pts=[]

@@ -185,15 +185,15 @@ function openSet(){renderSet();$('#setSheet').hidden=false;SND.pop()}
 function renderSet(){const lb=LS.get('tp-lastbk',0),o=[meCard()];
  o.push(`<div class="card"><h3>الشكل والإحساس</h3><div class="row">${[['auto','تلقائي'],['light','فاتح'],['dark','داكن']].map(([k,n])=>`<button class="chip${TH.k===k?' sel':''}" data-act="theme" data-k="${k}" aria-pressed="${TH.k===k}">${n}</button>`).join('')}</div>
 <label class="tgl"><input type="checkbox" data-act="sndT" ${SND.on?'checked':''}><span>الأصوات</span></label><label class="tgl"><input type="checkbox" data-act="motT" ${MOT.on?'checked':''}><span>الحركة والأنيميشن</span></label></div>`);
- const where=IS_PWA?(SYNC.on?`متزامنة مع العائلة عن طريق Firebase (المساحة ${esc(SYNC.space.slice(0,6))}…)، وتشتغل بدون نت بعد.`:'محفوظة على جوالك داخل التطبيق.'):(db?'محفوظة بحسابك داخل كلود.':'محفوظة على هذا الجهاز بس.');
+ const where=IS_PWA?(SYNC.on?'محفوظة بحسابك ومتزامنة بين أجهزتك، وتشتغل بدون نت بعد.':'محفوظة على جوالك داخل التطبيق.'):(db?'محفوظة بحسابك داخل كلود.':'محفوظة على هذا الجهاز بس.');
  o.push(`<div class="card"><h3>بياناتك ونسختك الاحتياطية</h3><p class="muted">${where}${lb?' آخر نسخة: '+esc(new Date(lb).toLocaleDateString(L,{day:'numeric',month:'long'})):' ما سويتي نسخة للحين.'}</p>
 <label class="tgl"><input type="checkbox" id="bkPh" checked><span>مع الصور والتذاكر</span></label><div class="row"><button data-act="export">سوي نسخة احتياطية</button><label class="btn ghost">رجّعي نسخة<input type="file" id="impFile" accept="application/json,.json" hidden></label></div><div id="expOut" class="muted" style="margin-top:8px"></div></div>`);
  if(IS_PWA){
-  o.push(`<div class="card"><h3>قروب العايلة</h3><p class="muted">${SYNC.on?'متصلين، رمز القروب '+esc(showCode(SYNC.space))+'.':'شاركي السفرة مع أهلك لايف برمز قصير.'}</p><button class="small" data-act="openFam">افتحي القروب</button></div>`);
+  o.push(`<div class="card"><h3>الحساب والعايلة</h3><p class="muted">${SYNC.on?(A8.sp?'متزامنة مع قروب '+esc(A8.sp.name||'العايلة')+'.':'متزامنة مع حسابك'+(A8.user?.email?' ('+esc(A8.user.email)+')':'')+'.'):'ادخلي بقوقل عشان تلقين بياناتك بأي جهاز، وشاركي سفراتك مع أهلك بصلاحيات.'}</p><button class="small" data-act="openFam">افتحي</button></div>`);
   o.push(aiCard());
   if(!STANDALONE)o.push(`<div class="card"><h3>ثبتيه على الجوال</h3><p>${IS_IOS?'اضغطي زر المشاركة تحت بسفاري، بعدها «إضافة إلى الشاشة الرئيسية».':'من قائمة المتصفح اختاري «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».'}</p></div>`)}
  else o.push(`<div class="card"><h3>التطبيق المستقل</h3><p class="muted">نفس التطبيق تقدرين تثبتينه على الآيفون وتشاركينه مع أهلك مجاناً. الملفات والخطوات جاهزة في ملف safarati.zip. بعد ما تثبتينه، سوي نسخة احتياطية هنا ورجعيها هناك.</p></div>`);
- o.push(`<p class="muted" style="text-align:center">سفراتي · الإصدار ٧</p>`);
+ o.push(`<p class="muted" style="text-align:center">سفراتي · الإصدار ٨</p>`);
  $('#setBody').innerHTML=o.join('')}
 
 /* ---------- install banner ---------- */
