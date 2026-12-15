@@ -1033,6 +1033,10 @@ body{padding-bottom:calc(130px + env(safe-area-inset-bottom,0px))}
 #dash .big+*{margin-top:2px}
 #v8auth{background:linear-gradient(180deg,var(--sky1),var(--sky2) 60%,var(--sky3))}
 #v8auth .art{z-index:0}#v8auth .box{position:relative;z-index:1}
+/* hero countdown: keep number, words and hint on separate lines with no overlap */
+#dash p:has(>.big){display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;line-height:1.2;margin:6px 0 4px}
+#dash p:has(>.big) .big{margin:0}
+#dash .hero .sub,#dash p.sub{line-height:1.5;margin:4px 0 0;text-shadow:0 1px 10px rgba(0,0,0,.45)}
 
 </style>
 </head>
