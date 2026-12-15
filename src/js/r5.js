@@ -1,7 +1,7 @@
 /* ---------- round 5: look, motion, tickets, dress-up, backup, standalone app ---------- */
 const CODET={qr:'QR',pdf417:'PDF417',aztec:'Aztec',code128:'Code 128',datamatrix:'Data Matrix',ean13:'EAN-13',code39:'Code 39'};
 const BCID={qr:'qrcode',pdf417:'pdf417',aztec:'azteccode',code128:'code128',datamatrix:'datamatrix',ean13:'ean13',code39:'code39'};
-const NOAI=()=>IS_PWA?'كلود يشتغل داخل نسخة كلود من التطبيق، افتحيها من الإعدادات.':'كلود مو متاح بهذي الشاشة.';
+const NOAI=()=>IS_PWA?'المساعد يحتاج مفتاح مجاني من Google، حطيه من المزيد ثم الإعدادات وحسابي.':'المساعد مو متاح بهذي الشاشة.';
 const fileSrc=v=>/^data:application\/pdf;base64,[A-Za-z0-9+/=]+$/.test(String(v||''))?String(v):imgSrc(v);
 const cityAr=code=>{const n=AIR[String(code||'').toUpperCase()];return n&&CITY[n]?CITY[n][2]:''};
 
@@ -94,7 +94,9 @@ async function gotCode(r){r={text:String(r.text||'').slice(0,700),type:CODET[r.t
  const id=SC.target;
  if(id&&id!=='form'){const b=st.items.find(i=>i.id===id);if(b){await run(S.patch(IC(),id,{code:r.text,codeType:r.type}));closeScan();toast(['انحفظ الباركود','جاهزة تذكرتك']);return showPass(id)}}
  closeScan();if(location.hash!=='#book')location.hash='#book';const d=$('#bkAdd');if(d)d.open=true;fillForm(r);
- setTimeout(()=>$('#bkTitle')?.focus(),250)}
+ if(id==='form')return setTimeout(()=>$('#bkTitle')?.focus(),250);
+ // a fresh scan saves straight away, so nothing is lost if the form is left half-filled
+ setTimeout(()=>$('#f-book')?.requestSubmit?.()||$('#bkSave')?.click(),60)}
 function fillForm(r){$('#bkCode').value=r.text;$('#bkCodeType').value=r.type||'';const bp=parseBCBP(r.text);
  if(bp){st.bkType='flight';renderBook();const sv=(id,v)=>{const el=$(id);if(el&&!el.value&&v)el.value=v};
   sv('#bkTitle',`رحلة ${bp.from} إلى ${bp.to}${bp.flight?' · '+bp.carrier+bp.flight:''}`);sv('#bkRef',bp.pnr);sv('#bkDate',bp.date);sv('#bkPlace',`${cityAr(bp.from)||bp.from} إلى ${cityAr(bp.to)||bp.to}`);
@@ -180,19 +182,18 @@ function openJoin(j){openSet();$('#setBody').insertAdjacentHTML('afterbegin',`<d
 
 /* ---------- settings sheet ---------- */
 function openSet(){renderSet();$('#setSheet').hidden=false;SND.pop()}
-function renderSet(){const lb=LS.get('tp-lastbk',0),o=[];
+function renderSet(){const lb=LS.get('tp-lastbk',0),o=[meCard()];
  o.push(`<div class="card"><h3>الشكل والإحساس</h3><div class="row">${[['auto','تلقائي'],['light','فاتح'],['dark','داكن']].map(([k,n])=>`<button class="chip${TH.k===k?' sel':''}" data-act="theme" data-k="${k}" aria-pressed="${TH.k===k}">${n}</button>`).join('')}</div>
 <label class="tgl"><input type="checkbox" data-act="sndT" ${SND.on?'checked':''}><span>الأصوات</span></label><label class="tgl"><input type="checkbox" data-act="motT" ${MOT.on?'checked':''}><span>الحركة والأنيميشن</span></label></div>`);
  const where=IS_PWA?(SYNC.on?`متزامنة مع العائلة عن طريق Firebase (المساحة ${esc(SYNC.space.slice(0,6))}…)، وتشتغل بدون نت بعد.`:'محفوظة على جوالك داخل التطبيق.'):(db?'محفوظة بحسابك داخل كلود.':'محفوظة على هذا الجهاز بس.');
  o.push(`<div class="card"><h3>بياناتك ونسختك الاحتياطية</h3><p class="muted">${where}${lb?' آخر نسخة: '+esc(new Date(lb).toLocaleDateString(L,{day:'numeric',month:'long'})):' ما سويتي نسخة للحين.'}</p>
 <label class="tgl"><input type="checkbox" id="bkPh" checked><span>مع الصور والتذاكر</span></label><div class="row"><button data-act="export">سوي نسخة احتياطية</button><label class="btn ghost">رجّعي نسخة<input type="file" id="impFile" accept="application/json,.json" hidden></label></div><div id="expOut" class="muted" style="margin-top:8px"></div></div>`);
  if(IS_PWA){
-  o.push(SYNC.on||SYNC.cfg?`<div class="card"><h3>المزامنة مع أهلك</h3><p class="muted">${SYNC.on?'شغالة.':'محفوظة بس ما اتصلت: '+esc(SYNC.err||'تأكدي من النت.')}</p><p>أرسلي هذا الرابط لأهلك، يفتحونه بسفاري ويضيفونه للشاشة الرئيسية وينضمون:</p><div class="row"><button class="small" data-act="copyJoin">انسخي رابط الدعوة</button>${navigator.share?'<button class="small ghost" data-act="shareJoin">شاركيه</button>':''}</div><details class="add"><summary>إيقاف المزامنة</summary><p class="muted">بياناتك تبقى بالمساحة المشتركة، والجوال يرجع يحفظ لحاله.</p><button class="small ghost" data-act="syncOff">أوقفيها</button></details></div>`
-  :`<div class="card"><h3>المزامنة مع أهلك (مجانية)</h3><p class="muted">اختيارية. تحتاجين مشروع Firebase مجاني مرة وحدة، والخطوات بملف «اقريني». بعدها الصقي إعدادات المشروع هنا.</p><textarea id="fbCfg" dir="ltr" placeholder="const firebaseConfig = { apiKey: ..., projectId: ..., appId: ... }"></textarea><button style="margin-top:8px" data-act="syncOn">شغلي المزامنة وارفعي بياناتي</button><p class="muted" id="syncOut"></p></div>`);
-  o.push(`<div class="card"><h3>كلود داخل التطبيق</h3><p class="muted">ترتيب اليوم واقتراح الأماكن وقراءة إيميلات الحجز تشتغل بنسخة كلود. سوي نسخة احتياطية هنا ورجعيها هناك متى ما احتجتي.</p><a class="btn small ghost" href="${ARTIFACT_URL}">افتحي نسخة كلود</a></div>`);
+  o.push(`<div class="card"><h3>قروب العايلة</h3><p class="muted">${SYNC.on?'متصلين، رمز القروب '+esc(showCode(SYNC.space))+'.':'شاركي السفرة مع أهلك لايف برمز قصير.'}</p><button class="small" data-act="openFam">افتحي القروب</button></div>`);
+  o.push(aiCard());
   if(!STANDALONE)o.push(`<div class="card"><h3>ثبتيه على الجوال</h3><p>${IS_IOS?'اضغطي زر المشاركة تحت بسفاري، بعدها «إضافة إلى الشاشة الرئيسية».':'من قائمة المتصفح اختاري «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».'}</p></div>`)}
  else o.push(`<div class="card"><h3>التطبيق المستقل</h3><p class="muted">نفس التطبيق تقدرين تثبتينه على الآيفون وتشاركينه مع أهلك مجاناً. الملفات والخطوات جاهزة في ملف safarati.zip. بعد ما تثبتينه، سوي نسخة احتياطية هنا ورجعيها هناك.</p></div>`);
- o.push(`<p class="muted" style="text-align:center">سفراتي · الإصدار ٥</p>`);
+ o.push(`<p class="muted" style="text-align:center">سفراتي · الإصدار ٧</p>`);
  $('#setBody').innerHTML=o.join('')}
 
 /* ---------- install banner ---------- */

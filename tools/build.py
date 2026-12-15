@@ -8,8 +8,8 @@ import pathlib,shutil
 R=pathlib.Path(__file__).resolve().parent.parent
 src=R/'src'
 tpl=(src/'index.html').read_text(encoding='utf-8')
-css='\n'.join((src/'css'/f).read_text(encoding='utf-8') for f in ['app.css','theme.css'])
-js='\n'.join((src/'js'/f).read_text(encoding='utf-8') for f in ['platform.js','app.js','r5.js','start.js'])
+css='\n'.join((src/'css'/f).read_text(encoding='utf-8') for f in ['app.css','theme.css','r7.css'])
+js='\n'.join((src/'js'/f).read_text(encoding='utf-8') for f in ['platform.js','app.js','r5.js','r7.js','start.js'])
 assert tpl.count('/*@CSS*/')==1 and tpl.count('/*@JS*/')==1 and tpl.count('<!--@PWAHEAD-->')==1
 base=tpl.replace('/*@CSS*/',css).replace('/*@JS*/',js)
 PWAHEAD='''<link rel="manifest" href="manifest.webmanifest">

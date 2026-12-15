@@ -72,3 +72,19 @@ const WIKI={cache:(()=>{try{return JSON.parse(localStorage.getItem('tp-wiki')||'
 /* embeds for TikTok / Instagram clips (standalone app only; Claude pages block them) */
 function clipEmbed(u){u=String(u||'');let m=u.match(/tiktok\.com\/@[\w.-]+\/video\/(\d{8,25})/);if(m)return'https://www.tiktok.com/embed/v2/'+m[1];
  m=u.match(/instagram\.com\/(?:[\w.]+\/)?(p|reel|tv)\/([\w-]{5,40})/);if(m)return'https://www.instagram.com/'+(m[1]==='tv'?'p':m[1])+'/'+m[2]+'/embed';return''}
+
+/* ---------- round 7: who's using the app, and how it looks ---------- */
+// profile lives on this device only: name, gender for the wording, and the look they picked
+let ME=(()=>{try{const v=JSON.parse(localStorage.getItem('tp-me'));return v&&typeof v==='object'?v:null}catch(e){return null}})();
+const SKINS={dusk:{n:'شفق',d:'ليل وغروب، زجاج شبه شفاف',f:'family=Alexandria:wght@400;500;600;700&family=Manrope:wght@500;700;800'},
+ now:{n:'الحالي',d:'البنفسجي الأول',f:'family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Readex+Pro:wght@500;700'},
+ sadu:{n:'السدو',d:'أحمر وذهبي ونقشة السدو',f:'family=Almarai:wght@400;700;800'},
+ palm:{n:'النخلة',d:'أخضر نخل وذهبي هادي',f:'family=Tajawal:wght@400;500;700;800'},
+ sky:{n:'سما العلا',d:'أزرق سما وبرتقالي غروب',f:'family=Noto+Kufi+Arabic:wght@400;600;800'}};
+const skinOf=()=>SKINS[ME?.skin]?ME.skin:'dusk';
+const isMale=()=>ME?.g==='m';
+function applySkin(){const k=skinOf(),r=document.documentElement;r.dataset.skin=k;
+ let l=document.getElementById('skinFont');if(!l){l=document.createElement('link');l.id='skinFont';l.rel='stylesheet';document.head.appendChild(l)}
+ const href='https://fonts.googleapis.com/css2?'+SKINS[k].f+'&display=swap';if(l.href!==href)l.href=href}
+function saveMe(p){ME={...(ME||{}),...p};try{localStorage.setItem('tp-me',JSON.stringify(ME))}catch(e){}applySkin()}
+applySkin();

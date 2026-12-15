@@ -1,6 +1,6 @@
 /* ---------- start ---------- */
 applyTheme();
-route();render();
+route();render();if(!ME?.name)showWelcome();startReword();gemInit();
 let started=false;
 const startLocal=msg=>{if(started)return;started=true;note(msg??'البيانات محفوظة على هذا الجهاز بس، لأن الحفظ المشترك ما اشتغل هنا.');boot()};
 if(IS_PWA){

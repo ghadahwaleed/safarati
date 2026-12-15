@@ -275,13 +275,14 @@ function wxPill(t,d){const w=wxFor(t,d);return `<button class="wxpill" type="but
 function renderDash(){
  const t=trip(),h=$('#dash'),body=$('#dashBody');
  if(!st.loaded){h.innerHTML='<h1>سفراتي</h1><p class="sub">جاري تحميل سفراتك…</p>'+scene();body.innerHTML='';return}
- if(!t){h.innerHTML='<h1>وين السفرة الجاية؟</h1><p class="sub">أضيفي أول سفرة تحت، وبعدها يصير عندك داشبورد كامل لها.</p>'+scene();body.innerHTML='';return}
+ if(!t){h.innerHTML=hiLine()+'<h1>وين السفرة الجاية؟</h1><p class="sub">أضيفي أول سفرة تحت، وبعدها يصير عندك داشبورد كامل لها.</p>'+scene();body.innerHTML='';return}
  const now=NOW(t),ph=phase(t,now),d=curD(t,now),dz=destTz(t),away=dz!==HOME_TZ&&['air','arrive','trip','last','airback'].includes(ph);
  skyFor(h,t,ph,now,d);h.innerHTML=SKY+`<div class="row hrow"><span class="ph-chip">${esc(PHN[ph])}</span><span class="sub" style="flex:1">${esc(t.country||'')}${away?' · الساعة هناك '+esc(tzClock(now,dz)):''}</span>${wxPill(t,d)}</div>
-<h1 style="margin-top:6px">${esc(t.name)}</h1>
+${hiLine()}<h1 style="margin-top:6px">${esc(t.name)}</h1>
 ${dashHead(t,ph,now)}${journeyMap(t,ph,now)}
 ${st.sim?`<p class="sub simnote">هذي معاينة لمرحلة «${esc(PHN[ph])}». <button class="chip" data-act="sim" data-k="">ارجعي للحين</button></p>`:'<div style="height:12px"></div>'}`;
  body.innerHTML=[st.wxOpen?wxCard(t,d):'',nowCard(t,ph,d,now),homeList(t,ph,d,now)].join('');
+ dashPhoto(h,t,ph,d);
 }
 function renderTrips(){
  $('#tripList').innerHTML=st.trips.length?st.trips.map(x=>`<div class="card"><div class="row"><h3 style="flex:1">${x.iso?flag(x.iso)+' ':''}${esc(x.name)}</h3>${x.id===st.tripId?'<span class="chip sel">المفتوحة</span>':`<button class="small ghost" data-act="open" data-id="${esc(x.id)}">افتحيها</button>`}</div>
@@ -331,10 +332,10 @@ const BKT={flight:{n:'طيران',ic:'plane'},stay:{n:'سكن',ic:'bed'},car:{n:
 const imgSrc=v=>{v=String(v||'');if(/^data:image\/(jpeg|png|webp|gif);base64,[A-Za-z0-9+/=]+$/.test(v))return v;if(/^\/_blob\/[\w.%-]+$/.test(v))return v;if(/^[\w.-]{4,}$/.test(v))return'/_blob/'+encodeURIComponent(v);return''};
 const cleanBk=x=>({kind:'booking',type:BKT[x?.type]?x.type:'other',title:String(x?.title||'').slice(0,120),ref:String(x?.ref||'').slice(0,60),date:/^\d{4}-\d\d-\d\d$/.test(x?.date||'')?x.date:'',time:/^\d\d:\d\d$/.test(x?.time||'')?x.time:'',end:/^\d{4}-\d\d-\d\d$/.test(x?.end||'')?x.end:'',place:String(x?.place||'').slice(0,160),price:num(x?.price)||'',cur:x?.cur==='SAR'?'SAR':'GBP',note:String(x?.note||'').slice(0,240),code:String(x?.code||'').slice(0,700),codeType:CODET[x?.codeType]?x.codeType:''});
 function bkCard(b){const T=BKT[b.type]||BKT.other,t=trip(),c=cityOn(t,b.date||t?.start||''),f=imgSrc(b.file);
- return `<div class="card"><div class="row"><span class="bkic"><svg viewBox="0 0 24 24">${APPIC[T.ic]||APPIC.other}</svg></span><div style="flex:1"><h3>${esc(b.title)}</h3><p class="muted">${esc(T.n)}${b.date?' · '+esc(fDay(b.date)):''}${b.time?' · '+esc(fT(b.time)):''}${b.end&&b.end!==b.date?' إلى '+esc(fShort(b.end)):''}</p></div></div>
+ return `<div class="card" data-bk="${esc(b.id)}"><div class="row"><span class="bkic"><svg viewBox="0 0 24 24">${APPIC[T.ic]||APPIC.other}</svg></span><div style="flex:1"><h3>${esc(b.title)}</h3><p class="muted">${esc(T.n)}${b.date?' · '+esc(fDay(b.date)):''}${b.time?' · '+esc(fT(b.time)):''}${b.end&&b.end!==b.date?' إلى '+esc(fShort(b.end)):''}</p></div></div>
 ${b.ref?`<div class="ref"><span>رقم الحجز</span><b dir="ltr">${esc(b.ref)}</b><button class="small ghost" type="button" data-act="copy" data-v="${esc(b.ref)}">انسخي</button></div>`:''}
 ${b.place?`<p><a href="${esc(maps(b.place+(c.en?', '+c.en:'')))}">${esc(b.place)}</a></p>`:''}${b.price?`<p class="muted">${esc(money(b.price))} ${b.cur==='SAR'?'ريال':'£'}</p>`:''}${b.note?`<p class="muted">${esc(b.note)}</p>`:''}
-${b.code?codeChip(b):''}<div class="row">${b.code?`<button class="small" data-act="pass" data-id="${esc(b.id)}">البوردنق باس</button>`:`<button class="small ghost" data-act="scan" data-id="${esc(b.id)}">امسحي الباركود</button>`}${f?`<a class="btn small ghost" href="${esc(f)}" target="_blank" rel="noopener">افتحي التذكرة</a>`:''}<button class="x" data-act="del" data-id="${esc(b.id)}">حذف</button></div></div>`}
+${b.code?codeChip(b):''}<div class="row">${b.code?`<button class="small" data-act="pass" data-id="${esc(b.id)}">البوردنق باس</button>`:`<button class="small ghost" data-act="scan" data-id="${esc(b.id)}">امسحي الباركود</button>`}${f?`<a class="btn small ghost" href="${esc(f)}" target="_blank" rel="noopener">افتحي التذكرة</a>`:''}<button class="small ghost" data-act="bkEdit" data-id="${esc(b.id)}">عدّلي</button><button class="x" data-act="del" data-id="${esc(b.id)}">حذف</button></div></div>`}
 function renderBook(){
  const t=trip();
  $('#bkFlights').innerHTML=t?['out','back'].map(dir=>ticket(fl(t,dir)||{dir,date:dir==='out'?t.start:t.end})).join(''):'<p class="sub">افتحي سفرة أول.</p>';
@@ -355,25 +356,25 @@ async function bookFromMail(){const box=$('#aiBook'),txt=$('#bkPaste').value.tri
 const SLOTS=[['outer','جاكيت'],['top','بلوزة أو فستان'],['bottom','بنطلون أو تنورة'],['shoes','جزمة'],['acc','شنطة وإكسسوار']];
 const SLI={outer:'<path d="M8 3l4 3 4-3 5 4-2 5-2-1v10H7V11l-2 1-2-5z"/><path d="M12 6v15"/>',top:'<path d="M8 4l4 2 4-2 4 3-2 4-2-1v10H8V10l-2 1-2-4z"/>',bottom:'<path d="M7 3h10l1 18h-4l-2-11-2 11H6z"/>',shoes:'<path d="M3 16c3 0 5-4 6-6l4 3c2 1 5 2 7 2v3H3z"/>',acc:'<path d="M6 9h12l-1 11H7z"/><path d="M9 9a3 3 0 016 0"/>'};
 const catName=k=>(SLOTS.find(s=>s[0]===k)||[,'قطعة'])[1];
-const ofId=d=>'of'+String(d).replace(/-/g,'');
-const outfitOf=d=>of('outfit').find(o=>o.day===d);
-const clothImg=c=>imgSrc(c.photo)?`<img src="${esc(imgSrc(c.photo))}" alt="${esc(c.name||catName(c.cat))}" loading="lazy">`:`<svg viewBox="0 0 24 24">${SLI[c.cat]||SLI.acc}</svg>`;
+const ofId=d=>'of'+(SYNC.on&&ME?.id?ME.id+'_':'')+String(d).replace(/-/g,'');
+const outfitOf=d=>of('outfit').find(o=>o.day===d&&mine(o));
+const clothImg=c=>imgSrc(c.cut||c.photo)?`<img${c.cut?' class="cut"':''} src="${esc(imgSrc(c.cut||c.photo))}" alt="${esc(c.name||catName(c.cat))}" loading="lazy">`:`<svg viewBox="0 0 24 24">${SLI[c.cat]||SLI.acc}</svg>`;
 async function setSlot(k,id){const t=trip(),d=st.ocDay;if(!t||!d)return;const o=outfitOf(d),slots={...(o?.slots||{})};if(id)slots[k]=id;else delete slots[k];await run(S.put(IC(),ofId(d),{kind:'outfit',day:d,slots,at:Date.now()}))}
 function renderCloset(){
  const t=trip();
  if(!t){$('#board').innerHTML='<p class="sub">افتحي سفرة أول.</p>';['#ocDays','#ocWx','#ocCats','#ocHint','#wardrobe','#clCats','#ocPack'].forEach(s=>{$(s).innerHTML=''});return}
  const ds=days(t);if(!ds.includes(st.ocDay))st.ocDay=ds.includes(today())?today():ds[0];const d=st.ocDay;
- const cl=of('cloth').sort((a,b)=>(a.at||0)-(b.at||0)),byId=Object.fromEntries(cl.map(c=>[c.id,c])),o=outfitOf(d)?.slots||{};
+ const cl=of('cloth',mine).sort((a,b)=>(a.at||0)-(b.at||0)),byId=Object.fromEntries(cl.map(c=>[c.id,c])),o=outfitOf(d)?.slots||{};
  $('#ocDays').innerHTML=ds.map(x=>{const n=Object.values(outfitOf(x)?.slots||{}).filter(id=>byId[id]).length;return `<button class="day${x===d?' sel':''}" data-act="ocDay" data-d="${x}"><small>${esc(fWd(x))}</small><b>${pd(x).getDate()}</b><small>${n?n+' قطع':'فاضي'}</small></button>`}).join('');
  const w=wxFor(t,d);$('#ocWx').textContent=w?`${cityOn(t,d).ar}: العظمى ${Math.round(w.hi)}° والصغرى ${Math.round(w.lo)}°${w.lo<=5?'، برد، لا تنسين الجاكيت':''}${(w.rain??0)>=40?' وخذي مظلة':''}`:'';
- $('#board').innerHTML=dressUp(d,o,byId,cl);
+ $('#board').innerHTML=closetBoard(d,cl,byId);bindBoard();
  st.popSlot=null;
  $('#ocCats').innerHTML=[['','الكل'],...SLOTS].map(([k,n])=>`<button class="chip${(st.ocCat||'')===k?' sel':''}" data-act="ocCat" data-k="${k}">${esc(n)} ${cl.filter(c=>!k||c.cat===k).length}</button>`).join('');
  $('#ocHint').textContent=!cl.length?'الدولاب فاضي، صوري ملابس السفرة تحت.':st.slot?'اختاري قطعة لـ'+catName(st.slot):'اضغطي على أي قطعة وتنحط بمكانها، أو اختاري مكان من فوق أول. اضغطي المكان مرتين تشيلين القطعة.';
- const used=new Set(of('outfit').flatMap(x=>Object.values(x.slots||{})));
- $('#wardrobe').innerHTML=cl.filter(c=>!st.ocCat||c.cat===st.ocCat).map(c=>`<div class="clothw"><button class="cloth${used.has(c.id)?' used':''}" data-act="cloth" data-id="${esc(c.id)}" aria-label="${esc(c.name||catName(c.cat))}">${clothImg(c)}${imgSrc(c.photo)?'':`<small>${esc(c.name||catName(c.cat))}</small>`}</button><button class="x" data-act="del" data-id="${esc(c.id)}" aria-label="احذفي القطعة">حذف</button></div>`).join('');
+ const used=new Set(of('outfit',mine).flatMap(x=>[...Object.values(x.slots||{}),...(x.board||[]).map(p=>p.id)]));
+ $('#wardrobe').innerHTML=cl.filter(c=>!st.ocCat||c.cat===st.ocCat).map(c=>`<div class="clothw"><button class="cloth${used.has(c.id)?' used':''}" data-act="cloth" data-id="${esc(c.id)}" aria-label="${esc(c.name||catName(c.cat))}">${clothImg(c)}${imgSrc(c.cut||c.photo)?'':`<small>${esc(c.name||catName(c.cat))}</small>`}</button><button class="x" data-act="del" data-id="${esc(c.id)}" aria-label="احذفي القطعة">حذف</button></div>`).join('');
  $('#clCats').innerHTML=SLOTS.map(([k,n])=>`<button type="button" class="chip${(st.clCat||'top')===k?' sel':''}" data-act="clCat" data-k="${k}">${esc(n)}</button>`).join('');
- const dayOf=id=>of('outfit').filter(x=>Object.values(x.slots||{}).includes(id)).map(x=>ds.indexOf(x.day)+1).filter(n=>n>0).sort((a,b)=>a-b);
+ const dayOf=id=>of('outfit',mine).filter(x=>Object.values(x.slots||{}).includes(id)||(x.board||[]).some(p=>p.id===id)).map(x=>ds.indexOf(x.day)+1).filter(n=>n>0).sort((a,b)=>a-b);
  const u=cl.filter(c=>used.has(c.id)),n=cl.length-u.length;
  $('#ocPack').innerHTML=cl.length?`<p>${u.length} قطعة بتلبسينها. علّمي عليها إذا حطيتيها بالشنطة.</p><ul class="check">${u.map(c=>`<li class="${c.packed?'done':''}"><label><input type="checkbox" data-act="clothPack" data-id="${esc(c.id)}" ${c.packed?'checked':''}>${imgSrc(c.photo)?`<img class="thumb" src="${esc(imgSrc(c.photo))}" alt="">`:''}<b style="font-weight:500">${esc(c.name||catName(c.cat))}</b><span class="muted">يوم ${dayOf(c.id).join('، ')}</span></label></li>`).join('')}</ul>${n?`<p class="muted">${n} ${n===1?'قطعة':'قطع'} ما حطيتيها بأي يوم، يمكن ما تحتاجين تاخذينها.</p>`:''}`:'<p class="muted">صوري ملابسك وأضيفيها للدولاب، وهنا يطلع لك وش لازم يكون بالشنطة.</p>';
 }
@@ -434,7 +435,7 @@ function renderPlan(){
   else if(!st.busyPlan)$('#aiPlan').innerHTML='';
 }
 function checklist(sel,ls){
-  $(sel).innerHTML=ls.length?ls.sort((a,b)=>(a.at||0)-(b.at||0)).map(i=>`<li class="${i.done?'done':''}"><label><input type="checkbox" data-act="done" data-id="${esc(i.id)}" ${i.done?'checked':''}><b style="font-weight:500">${esc(i.title)}</b></label><button class="x" data-act="del" data-id="${esc(i.id)}" aria-label="حذف">حذف</button></li>`).join(''):'<li class="muted">فاضية</li>';
+  $(sel).innerHTML=ls.length?ls.sort((a,b)=>(!!a.done-!!b.done)||(a.at||0)-(b.at||0)).map(i=>`<li class="${i.done?'done':''}"><label><input type="checkbox" data-act="done" data-id="${esc(i.id)}" ${i.done?'checked':''}><b style="font-weight:500">${esc(i.title)}</b></label><button class="x" data-act="del" data-id="${esc(i.id)}" aria-label="حذف">حذف</button></li>`).join(''):'<li class="muted">فاضية</li>';
 }
 
 /* ---------- prep ---------- */
@@ -533,7 +534,7 @@ ${src==='saved'?`<button class="small ghost" data-act="toDay" data-id="${esc(x.i
 }
 const GROUPS=[['سكن','سكن اخترته لكم'],['فعالية','فعاليات وتجارب'],['مكان','أماكن تستاهل'],['مطعم','مطاعم'],['قهوة','قهاوي'],['تسوق','تسوق']];
 const rank=(a,b)=>String(a.city||'').localeCompare(String(b.city||''))||String(a.date||'9').localeCompare(String(b.date||'9'))||(b.at||0)-(a.at||0);
-function renderPlaces(){
+function renderPlaces(){renderMyList();
   const t=trip();
   const stays=(t?.stays?.length?t.stays:t?[{city:t.city,ar:t.cityAr,from:t.start,to:t.end}]:[]);
   $('#stays').innerHTML=stays.map(s=>{const g=t.people||2;
@@ -581,7 +582,7 @@ function render(){const t=trip();$('#topTrip').textContent=t?t.name:(st.loaded?'
 const VIEWS=['home','plan','prep','book','places','money','closet'];
 let routed=false,lastV=null;
 function route(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'home';VIEWS.forEach(x=>{const el=document.getElementById('v-'+x);el.classList.toggle('on',x===v)});
- const tab=v==='closet'?'prep':v;document.querySelectorAll('.tabs a').forEach(a=>a.classList.toggle('on',a.dataset.v===tab));window.scrollTo(0,0);
+ const tab=['prep','money','closet','book'].includes(v)?'more':v;document.querySelectorAll('.tabs a').forEach(a=>a.classList.toggle('on',a.dataset.v===tab));window.scrollTo(0,0);
  if(routed&&v!==lastV){SND.whoosh();toast(PHR[v]);contrail(VIEWS.indexOf(v)>VIEWS.indexOf(lastV))}routed=true;lastV=v;if(v==='closet')renderCloset();if(v==='home')renderDash()}
 addEventListener('hashchange',route);
 
@@ -646,7 +647,7 @@ async function packIdeas(){
   }catch(e){if(e?.code==='not_granted')hideAI();busy(box,aiMsg(e))}
 }
 async function weather(silent){
-  const t=trip(),btn=$('#wxBtn');if(!t||st.wxBusy)return;if(!sample&&IS_PWA)return meteo(silent);if(!sample){if(!silent)busy($('#weather'),NOAI());return}
+  const t=trip(),btn=$('#wxBtn');if(!t||st.wxBusy)return;if(IS_PWA)return meteo(silent);if(!sample){if(!silent)busy($('#weather'),NOAI());return}
   st.wxBusy=1;if(btn)btn.disabled=true;if(!silent)busy($('#weather'),'كلود يجيب الطقس…');renderDash();
   const cities=[...new Set((t.stays||[]).map(s=>s.city))].join(', ')||t.city;
   try{const r=await sample.json(`دور على الطقس في ${cities} الحين، والتوقعات لأيام ${t.start} إلى ${t.end} إذا صارت متاحة، وإلا المعدلات المعتادة لهالأيام. المدينة لكل يوم: ${days(t).map(d=>d+' '+cityOn(t,d).en).join('، ')}. الحرارة بالمئوية. رد بـ JSON فقط: {"now":"الحرارة والحالة الحين في ${cityOn(t,t.start).en} بجملة عربية","kind":"forecast أو typical","days":[{"day":"YYYY-MM-DD","city":"اسم المدينة بالعربي","hi":0,"lo":0,"rain":"احتمال المطر بالمية رقم","snow":false,"icon":"واحد من sun,cloud,rain,snow","desc":"وصف قصير بالعربي"}],"tip":"وش يلبسون، جملة بالعامية السعودية","sources":[{"title":"","url":"https://..."}]}`,{...WS(),cache:false});
@@ -659,7 +660,7 @@ async function weather(silent){
 }
 
 async function updateRate(){
-  const t=trip(),btn=$('#rateBtn');if(!t)return;if(!sample)return($('#rateInfo').textContent=NOAI());
+  const t=trip(),btn=$('#rateBtn');if(!t)return;if(IS_PWA)return freeRate(t,btn);if(!sample)return($('#rateInfo').textContent=NOAI());
   const c=curOf(t);btn.disabled=true;$('#rateInfo').textContent='كلود يجيب سعر الصرف…';
   try{const r=await sample.json(`دوّر على سعر صرف ${c.code} مقابل الريال السعودي SAR اليوم ${today()}. رد بـ JSON فقط: {"rate":رقم يعني كم ريال يساوي 1 ${c.code}}`,{...WS(),cache:false});
     const v=num(r?.rate);if(!(v>0&&v<100000))throw{code:'invalid_json'};await run(S.patch('trips',t.id,{rate:Math.round(v*10000)/10000,rateAt:Date.now()}));
@@ -667,7 +668,7 @@ async function updateRate(){
   btn.disabled=false;
 }
 async function findLink(id,btn){
-  const x=st.items.find(i=>i.id===id);if(!x)return;if(!sample){btn.textContent='كلود مو متاح هنا';return}
+  const x=st.items.find(i=>i.id===id);if(!x)return;if(!sample||(IS_PWA&&!ws)){location.href='https://www.google.com/search?q='+enc(x.name+' '+(x.city||'')+' official site');return}
   btn.disabled=true;btn.textContent='كلود يجيب الرابط…';
   const want=x.book==='airbnb'?'رابط إعلان Airbnb نفسه (airbnb.com/rooms/...)':x.book==='booking'?'صفحة الفندق في booking.com':'صفحة الحجز الرسمية أو الموقع الرسمي';
   try{const r=await sample.json(`دوّر بالنت على ${want} لـ "${x.name}" في ${x.city||''}. رد بـ JSON فقط: {"url":"https://..."} وإذا ما لقيته {"url":""}`,{...WS(),cache:false});
@@ -729,7 +730,7 @@ document.addEventListener('click',async e=>{
   if(a==='slot'){const k=b.dataset.k,o=outfitOf(st.ocDay)?.slots||{};
     if(st.slot===k&&o[k]){st.slot=null;SND.tap();return setSlot(k,null)}
     st.slot=st.slot===k?null:k;st.ocCat=st.slot||'';SND.tap();renderCloset();return}
-  if(a==='cloth'){const c=st.items.find(i=>i.id===id);if(!c)return;const k=st.slot||c.cat||'top';st.slot=null;st.popSlot=k;SND.pop();return setSlot(k,id)}
+  if(a==='cloth'){SND.pop();return boardAdd(id)}
   if(a==='shuffle'){const cl=of('cloth'),slots={};SLOTS.forEach(([k])=>{const ls=cl.filter(c=>c.cat===k);if(ls.length)slots[k]=ls[Math.floor(Math.random()*ls.length)].id});
     if(!Object.keys(slots).length){toast(['أضيفي ملابس للدولاب أول']);return}SND.pop();return run(S.put(IC(),ofId(st.ocDay),{kind:'outfit',day:st.ocDay,slots,at:Date.now()}))}
   if(a==='copyPrev'){const ds=days(trip()),i=ds.indexOf(st.ocDay),p=i>0?outfitOf(ds[i-1]):null;if(!p){toast(['ما فيه لبس لليوم اللي قبله']);return}SND.pop();return run(S.put(IC(),ofId(st.ocDay),{kind:'outfit',day:st.ocDay,slots:{...(p.slots||{})},at:Date.now()}))}
@@ -762,7 +763,7 @@ document.addEventListener('click',async e=>{
 });
 document.addEventListener('input',e=>{if(e.target.id==='cvL')conv('L');if(e.target.id==='cvS')conv('S')});
 document.addEventListener('change',e=>{const el=e.target,a=el.dataset?.act,id=el.dataset?.id;
-  if(a==='done')run(S.patch(IC(),id,{done:el.checked}));
+  if(a==='done'){const li=el.closest('li'),wait=el.checked&&li&&el.closest('.focus');li?.classList.toggle('done',el.checked);if(wait){li.classList.add('striking');setTimeout(()=>run(S.patch(IC(),id,{done:true})),700)}else run(S.patch(IC(),id,{done:el.checked}))}
   if(a==='daily')run(S.patch(IC(),id,{doneOn:el.checked?el.dataset.d:''})).then(()=>{if(el.checked)SND.ding()});
   if(a==='back'){run(S.patch(IC(),id,{backOk:el.checked}));if(el.checked)SND.ding()}
   if(a==='clothPack')run(S.patch(IC(),id,{packed:el.checked}));
@@ -794,14 +795,14 @@ document.addEventListener('submit',async e=>{e.preventDefault();const f=e.target
     f.reset();btn.disabled=false;return}
   if(f.id==='f-daily'){const x=v('dlTitle');if(!x)return;await run(S.add(IC(),{kind:'daily',title:x.slice(0,120),doneOn:''}));$('#dlTitle').value='';return}
   if(f.id==='f-bought'){const x=v('boTitle');if(!x)return;await run(S.add(IC(),{kind:'pack',bag:'big',title:x.slice(0,120),done:true,bought:true,backOk:false}));$('#boTitle').value='';return}
-  if(f.id==='f-book'){const btn=f.querySelector('button:last-of-type');btn.disabled=true;let file='';
+  if(f.id==='f-book'){const btn=$('#bkSave');btn.disabled=true;let file='';
     try{const fi=$('#bkFile').files?.[0];if(fi&&assets){const r=await assets.upload(await shrink(fi));file=r.id}}catch(err){note(err?.message||'ما رفعت الملف، والحجز بينحفظ بدونه.')}
-    const x=cleanBk({type:st.bkType,title:v('bkTitle'),ref:v('bkRef'),date:$('#bkDate').value,time:$('#bkTime').value,end:$('#bkEnd').value,place:v('bkPlace'),price:$('#bkPrice').value,cur:$('#bkCur').value,note:v('bkNote'),code:$('#bkCode').value,codeType:$('#bkCodeType').value});
-    await run(S.add(IC(),{...x,file}));f.reset();$('#bkCode').value='';$('#bkCodeType').value='';scanShow();btn.disabled=false;$('#bkAdd').open=false;SND.ding();return}
-  if(f.id==='f-cloth'){const btn=f.querySelector('button:last-of-type'),files=[...($('#clFiles').files||[])].slice(0,12),cat=st.clCat||'top',name=v('clName');
+    const x=cleanBk({type:st.bkType,title:v('bkTitle')||autoTitle(st.bkType,v('bkRef')||$('#bkCode').value),ref:v('bkRef'),date:$('#bkDate').value,time:$('#bkTime').value,end:$('#bkEnd').value,place:v('bkPlace'),price:$('#bkPrice').value,cur:$('#bkCur').value,note:v('bkNote'),code:$('#bkCode').value,codeType:$('#bkCodeType').value});
+    const eid=st.bkEditId;st.bkEditId=null;const r=eid?(await run(S.patch(IC(),eid,file?{...x,file}:x)),eid):await run(S.add(IC(),{...x,file}));f.reset();$('#bkCode').value='';$('#bkCodeType').value='';scanShow();btn.disabled=false;$('#bkAdd').open=false;SND.ding();savedBk(r,x.title);return}
+  if(f.id==='f-cloth'){const btn=$('#clSave'),files=[...($('#clFiles').files||[])].slice(0,12),cat=st.clCat||'top',name=v('clName');
     if(!files.length&&!name)return note('صوري القطعة أو اكتبي وصفها.');btn.disabled=true;
-    if(files.length&&assets){let n=0;for(const fi of files){try{const r=await assets.upload(await shrink(fi));await run(S.add(IC(),{kind:'cloth',cat,name:files.length===1?name:'',photo:r.id,packed:false}));n++;btn.textContent='رفعت '+n+' من '+files.length}catch(err){note(err?.message||'ما رفعت صورة.')}}}
-    else await run(S.add(IC(),{kind:'cloth',cat,name:name||catName(cat),photo:'',packed:false}));
+    if(files.length&&assets){let n=0;for(const fi of files){try{btn.textContent='أقص الخلفية…';const r=await assets.upload(await shrink(fi));const cut=await cutUpload(fi,m=>{btn.textContent=m});await run(S.add(IC(),{kind:'cloth',cat,name:files.length===1?name:'',photo:r.id,cut,by:ME?.id||'',packed:false}));n++;btn.textContent='رفعت '+n+' من '+files.length}catch(err){note(err?.message||'ما رفعت صورة.')}}}
+    else await run(S.add(IC(),{kind:'cloth',cat,name:name||catName(cat),photo:'',by:ME?.id||'',packed:false}));
     f.reset();btn.disabled=false;btn.textContent='حطيها بالدولاب';SND.pop();return}
   if(f.id==='f-clip'){const u=safe(v('clipUrl'));let h='';try{h=new URL(u).hostname}catch(e){}
     if(!/(^|\.)(tiktok|instagram)\.com$/.test(h))return note('حطي رابط من تيك توك أو إنستقرام.');

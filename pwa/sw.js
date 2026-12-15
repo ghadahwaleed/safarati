@@ -1,5 +1,5 @@
 /* سفراتي service worker: works offline after the first visit */
-const V='safarati-v5.0';
+const V='safarati-v7.0';
 const SHELL=['./','index.html','manifest.webmanifest','icons/icon-192.png','icons/icon-512.png','icons/apple-touch-icon.png','vendor/zxing.min.js','vendor/bwip-js.min.js'];
 const RUNTIME=/^https:\/\/(fonts\.googleapis\.com|fonts\.gstatic\.com|cdn\.jsdelivr\.net|cdnjs\.cloudflare\.com|www\.gstatic\.com|upload\.wikimedia\.org)\//;
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()))});

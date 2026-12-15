@@ -1,0 +1,175 @@
+/* ================= round 7: skins, logo, 5-tab bar, tasks, welcome, closet board ================= */
+:root{--onAcc:#fff;--fontB:"IBM Plex Sans Arabic",system-ui,sans-serif;--fontH:"Readex Pro","IBM Plex Sans Arabic",system-ui,sans-serif}
+body{font-family:var(--fontB)}
+h1,h2,h3,.top b,.pmini b{font-family:var(--fontH)}
+
+/* --- شفق (dusk): night sky, warm sand, glass --- */
+:root[data-skin=dusk]{--fontB:"Manrope","Alexandria",system-ui,sans-serif;--fontH:"Manrope","Alexandria",system-ui,sans-serif;
+ --bg:light-dark(#f4efe7,#0d2232);--bg2:light-dark(#ebe2d4,#123047);--ink:light-dark(#102b3f,#f4efe7);--mut:light-dark(#4f6676,#b3c4cf);
+ --line:light-dark(rgba(16,43,63,.12),rgba(244,239,231,.14));--card:light-dark(rgba(255,255,255,.62),rgba(244,239,231,.075));
+ --glass:light-dark(rgba(255,255,255,.6),rgba(16,43,63,.52));--glassB:light-dark(rgba(255,255,255,.85),rgba(244,239,231,.16));
+ --deep:#102b3f;--mist:#d6e4ea;--acc:#d98d69;--acc2:#91b7c7;--acc3:#416b60;--accInk:light-dark(#b0603c,#e8d9c4);--ok:light-dark(#2f6b55,#9fd3bc);
+ --grad:linear-gradient(135deg,#f4efe7 0%,#e8d9c4 55%,#e2b996 100%);--onAcc:#102b3f;
+ --heroG:linear-gradient(170deg,#0f2a3e 0%,#24445d 55%,#8a6b6a 85%,#d98d69 120%);
+ --sh:0 10px 30px light-dark(rgba(16,43,63,.12),rgba(0,0,0,.35))}
+:root[data-skin=dusk][data-eff=dark] body{background:linear-gradient(180deg,#0b1d2b 0%,#123049 38%,#2c4560 64%,#6e5f6b 84%,#c98a6c 100%) fixed}
+:root[data-skin=dusk][data-eff=light] body{background:linear-gradient(180deg,#f4efe7 0%,#ece4d8 50%,#e8d9c4 100%) fixed}
+
+/* --- السدو --- */
+:root[data-skin=sadu]{--fontB:"Almarai",system-ui,sans-serif;--fontH:"Almarai",system-ui,sans-serif;
+ --bg:light-dark(#f7efe4,#1b120e);--bg2:light-dark(#f3e3c7,#24170f);--ink:light-dark(#2a1c16,#f7efe4);--mut:light-dark(#76584a,#cdb49b);
+ --line:light-dark(rgba(158,42,43,.15),rgba(243,227,199,.14));--card:light-dark(rgba(255,255,255,.75),rgba(243,227,199,.07));
+ --glass:light-dark(rgba(255,250,242,.7),rgba(42,28,22,.6));--glassB:light-dark(rgba(255,255,255,.9),rgba(243,227,199,.14));
+ --deep:#2a1c16;--mist:#f3e3c7;--acc:#9e2a2b;--acc2:#d08a3b;--acc3:#3d6b5a;--accInk:light-dark(#9e2a2b,#f0b27a);--ok:light-dark(#3d6b5a,#9fd3bc);
+ --grad:linear-gradient(135deg,#9e2a2b 0%,#b8452f 55%,#d08a3b 100%);--heroG:linear-gradient(165deg,#2a1c16 0%,#6b2424 55%,#c0703a 100%)}
+:root[data-skin=sadu][data-eff=dark] body,:root[data-skin=sadu][data-eff=light] body{background:var(--bg)}
+:root[data-skin=sadu] .hero::before{content:"";position:absolute;inset:auto 0 0 0;height:12px;z-index:2;background:repeating-linear-gradient(135deg,#d08a3b 0 6px,#f3e3c7 6px 12px,#9e2a2b 12px 18px,#2a1c16 18px 24px);opacity:.9}
+
+/* --- النخلة --- */
+:root[data-skin=palm]{--fontB:"Tajawal",system-ui,sans-serif;--fontH:"Tajawal",system-ui,sans-serif;
+ --bg:light-dark(#fdfaf0,#0f1914);--bg2:light-dark(#f4f1e8,#16231c);--ink:light-dark(#17261f,#f4f1e8);--mut:light-dark(#55695e,#b7c6bb);
+ --line:light-dark(rgba(31,92,70,.14),rgba(244,241,232,.13));--card:light-dark(rgba(255,255,255,.78),rgba(244,241,232,.07));
+ --glass:light-dark(rgba(255,253,245,.7),rgba(23,38,31,.6));--glassB:light-dark(rgba(255,255,255,.9),rgba(244,241,232,.14));
+ --deep:#17261f;--mist:#e6efe8;--acc:#1f5c46;--acc2:#c8a15a;--acc3:#7fb39c;--accInk:light-dark(#1f5c46,#c8e6d6);--ok:light-dark(#1f5c46,#9fd3bc);
+ --grad:linear-gradient(135deg,#1f5c46 0%,#2f7a5c 60%,#c8a15a 120%);--heroG:linear-gradient(165deg,#10261d 0%,#1f5c46 60%,#b8924c 110%)}
+:root[data-skin=palm][data-eff=dark] body,:root[data-skin=palm][data-eff=light] body{background:var(--bg)}
+
+/* --- سما العلا --- */
+:root[data-skin=sky]{--fontB:"Noto Kufi Arabic",system-ui,sans-serif;--fontH:"Noto Kufi Arabic",system-ui,sans-serif;
+ --bg:light-dark(#eef3f6,#0b1a24);--bg2:light-dark(#e2ebf0,#10222f);--ink:light-dark(#122230,#eef3f6);--mut:light-dark(#4e6577,#b2c5d2);
+ --line:light-dark(rgba(15,92,122,.14),rgba(238,243,246,.13));--card:light-dark(rgba(255,255,255,.78),rgba(238,243,246,.07));
+ --glass:light-dark(rgba(255,255,255,.7),rgba(18,34,48,.6));--glassB:light-dark(rgba(255,255,255,.9),rgba(238,243,246,.14));
+ --deep:#122230;--mist:#d9e8f0;--acc:#0f5c7a;--acc2:#d9772b;--acc3:#f2a45a;--accInk:light-dark(#0f5c7a,#9fd2e8);--ok:light-dark(#1f6b55,#9fd3bc);
+ --grad:linear-gradient(135deg,#0f5c7a 0%,#2a7d96 50%,#d9772b 120%);--heroG:linear-gradient(170deg,#0b2a3a 0%,#0f5c7a 50%,#d9772b 100%)}
+:root[data-skin=sky][data-eff=dark] body,:root[data-skin=sky][data-eff=light] body{background:var(--bg)}
+:root[data-skin=sadu] h1,:root[data-skin=palm] h1,:root[data-skin=sky] h1{letter-spacing:0}
+
+/* text on the main colour (sand in شفق is dark text) */
+button,.btn,.chip.sel,button.chip.sel,.qacts button:first-child,button.tile.closed{color:var(--onAcc)}
+.ghost,.qacts button,button.tile,.snd,.cloth,.pmini,.tabs a,.chip,button.wxpill,.dlist button,.dlist a{color:var(--ink)}
+.hero .ghost{color:#fff}
+.fab svg{fill:var(--onAcc)}
+:root[data-skin=dusk] button.tile.closed{background:linear-gradient(135deg,rgba(232,217,196,.95),rgba(217,141,105,.9))}
+:root[data-skin=dusk] button.tile.closed small{color:#3b4a55}
+:root[data-skin=dusk] .ticket{background:light-dark(rgba(255,255,255,.82),rgba(244,239,231,.1));-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
+:root[data-skin=dusk] .ticket .code{background:none;color:var(--ink)}
+:root[data-skin=dusk] .big{background:none;color:#fff}
+:root[data-skin=dusk][data-eff=light] .band:not(.hero) .big{background:none;color:var(--accInk)}
+:root[data-skin=dusk] .card,:root[data-skin=dusk] .panel,:root[data-skin=dusk] details.add,:root[data-skin=dusk] button.tile{border-radius:24px}
+:root[data-skin=dusk] .hero{border-radius:0 0 36px 36px}
+:root[data-skin=dusk] .pane2,:root[data-skin=dusk] #sheet .pane{background:light-dark(rgba(250,246,239,.92),rgba(13,34,50,.88));-webkit-backdrop-filter:blur(26px);backdrop-filter:blur(26px)}
+:root[data-skin=dusk] #pass{background:radial-gradient(circle at 50% 0%,#2c4a63,#0b1d2b 70%)}
+:root[data-skin=dusk] .top b{background:none;color:var(--ink)}
+
+/* --- header logo (was stretching to the whole bar) --- */
+.top .logo{flex:0 0 30px;width:30px;height:30px;opacity:1;overflow:visible;display:inline-flex}
+.top .logo svg{width:30px;height:30px;display:block}
+.logo .lg-bg{fill:var(--deep)}:root[data-skin=dusk] .logo .lg-bg{fill:#102b3f}
+.logo .lg-rt{stroke:var(--acc2)}:root[data-skin=dusk] .logo .lg-rt{stroke:#e8d9c4}
+.logo .lg-pl{fill:#fff}.logo .lg-dt{fill:var(--acc)}
+.top #topTrip{flex:1}
+
+/* --- city photo on the dashboard (شفق) --- */
+.sky .cityph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 45%;opacity:0;transition:opacity .8s}
+.sky .cityph.on{opacity:1}
+.sky.photo .orb,.sky.photo .stars,.sky.photo .clouds{display:none}
+.sky.photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,29,43,.55) 0%,rgba(11,29,43,0) 32%,rgba(11,29,43,0) 52%,rgba(11,29,43,.78) 100%)}
+#dash.hasph::after{display:none}
+#dash.hasph{min-height:min(78vw,430px)}
+.phcred{position:absolute;inset-inline-start:14px;bottom:8px;z-index:2;font-size:10px;color:rgba(255,255,255,.7);text-decoration:none}
+.hi{font-size:15px;margin:0 0 2px;opacity:.92}
+.hi b{font-weight:700}
+
+/* --- bottom bar: 5 places --- */
+.tabs{grid-template-columns:repeat(2,minmax(0,1fr)) 76px repeat(2,minmax(0,1fr))}
+.tabs a{font-size:12px}
+.fab{flex-direction:column;gap:0}
+.fab em{position:absolute;bottom:-19px;font-style:normal;font-size:11px;font-weight:600;color:var(--ink);white-space:nowrap}
+.mores button:first-child{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.mores{grid-template-columns:repeat(3,minmax(0,1fr))}
+.mores button{min-height:84px;font-size:13px}
+
+/* --- tasks: lighter tiles, thin bars, round ticks, real + button --- */
+button.tile{aspect-ratio:auto;min-height:118px}
+button.tile .ic{width:40px;height:40px;top:12px;right:12px}
+.bar{height:6px;border-radius:6px;margin:4px 0 8px}
+.bar i{background:var(--grad);border-radius:6px;transition:width .5s var(--ease)}
+.check li{border-bottom:1px solid var(--line);transition:opacity .3s}
+.check input[type=checkbox],.dlist input[type=checkbox]{appearance:none;-webkit-appearance:none;width:24px;height:24px;flex:0 0 24px;border-radius:50%;border:2px solid var(--mut);display:grid;place-items:center;margin:0;cursor:pointer;transition:background .2s,border-color .2s,transform .2s var(--spring)}
+.check input[type=checkbox]::after,.dlist input[type=checkbox]::after{content:"";width:6px;height:11px;border:solid var(--onAcc);border-width:0 2.5px 2.5px 0;transform:rotate(45deg) scale(0);margin-top:-3px;transition:transform .25s var(--spring)}
+.check input[type=checkbox]:checked,.dlist input[type=checkbox]:checked{background:var(--acc);border-color:var(--acc);transform:scale(1.06)}
+:root[data-skin=dusk] .check input[type=checkbox]:checked,:root[data-skin=dusk] .dlist input[type=checkbox]:checked{background:#e8d9c4;border-color:#e8d9c4}
+.check input[type=checkbox]:checked::after,.dlist input[type=checkbox]:checked::after{transform:rotate(45deg) scale(1)}
+.done .t,.done b,li.done label span,li.striking label,li.striking b{position:relative;text-decoration:line-through;text-decoration-thickness:2px;text-decoration-color:var(--acc);opacity:.55}
+li.striking{animation:strikeout .7s var(--ease) forwards}
+@keyframes strikeout{0%,60%{opacity:1;transform:none}100%{opacity:0;transform:translateX(-14px)}}
+.f-check{gap:8px;align-items:center}
+.f-check input{flex:1;border-radius:999px}
+.f-check button{width:44px;height:44px;min-height:44px;flex:0 0 44px;padding:0;border-radius:50%;font-size:0;display:grid;place-items:center}
+.f-check button::before{content:"";width:16px;height:16px;background:linear-gradient(currentColor,currentColor) center/2.5px 16px no-repeat,linear-gradient(currentColor,currentColor) center/16px 2.5px no-repeat}
+
+/* --- flash a newly saved booking --- */
+.flash{animation:flash 1.6s var(--ease)}
+@keyframes flash{0%,40%{box-shadow:0 0 0 3px var(--acc),var(--sh)}100%{box-shadow:var(--sh)}}
+
+/* --- welcome screen --- */
+#welcome{position:fixed;inset:0;z-index:40;overflow-y:auto;color:#fff;background:linear-gradient(180deg,#0b1d2b 0%,#173852 45%,#5d5566 78%,#c98a6c 100%)}
+#welcome[hidden]{display:none}
+#welcome .wbox{max-width:520px;margin:0 auto;padding:max(28px,env(safe-area-inset-top,0px)) 20px 40px;display:flex;flex-direction:column;gap:14px;animation:up .6s var(--spring)}
+#welcome .wlogo{display:flex;flex-direction:column;align-items:center;gap:2px;margin:12px 0 6px}
+#welcome .wlogo svg{width:min(260px,70vw);height:auto}
+#welcome .wlogo p{margin:0;opacity:.85;font-size:15px}
+#welcome .wcard{background:rgba(244,239,231,.1);border:1px solid rgba(244,239,231,.2);border-radius:24px;padding:16px;-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
+#welcome h2{color:#fff;font-size:18px;margin:0 0 10px}
+#welcome input{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.25);width:100%}
+#welcome input::placeholder{color:rgba(255,255,255,.6)}
+#welcome .seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#welcome .seg button,#welcome .skins button{background:rgba(255,255,255,.08);color:#fff;border:1.5px solid rgba(255,255,255,.2);box-shadow:none}
+#welcome .seg button.sel,#welcome .skins button.sel{border-color:#e8d9c4;background:rgba(232,217,196,.22)}
+#welcome .go{background:linear-gradient(135deg,#f4efe7,#e8d9c4);color:#102b3f;min-height:54px;font-size:17px;font-weight:700}
+#welcome .muted{color:rgba(255,255,255,.72)}
+.skins{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
+.skins button{flex-direction:column;align-items:stretch;gap:6px;padding:10px;min-height:0;border-radius:18px;text-align:start}
+.skins button i{display:flex;height:34px;border-radius:10px;overflow:hidden}
+.skins button i b{flex:1}
+.skins button span{font-size:14px;font-weight:700}
+.skins button small{font-size:11px;opacity:.8;line-height:1.3}
+#setBody .skins button{background:var(--card);color:var(--ink);border:1.5px solid var(--line);box-shadow:none}
+#setBody .skins button.sel{border-color:var(--acc)}
+#setBody .seg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0}
+#setBody .seg button{background:var(--card);color:var(--ink);border:1.5px solid var(--line);box-shadow:none}
+#setBody .seg button.sel{border-color:var(--acc)}
+
+/* --- family group --- */
+.gcode{font:800 30px/1.2 "Manrope",ui-monospace,monospace;letter-spacing:.18em;text-align:center;direction:ltr;padding:12px;border-radius:18px;background:var(--card);border:1px dashed var(--line);margin:8px 0}
+.steps7{margin:6px 0;padding-inline-start:20px}.steps7 li{margin:6px 0}
+pre.rules{direction:ltr;text-align:left;white-space:pre-wrap;font-size:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;margin:6px 0}
+.who{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}.who span{padding:4px 10px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:13px}
+
+/* --- closet board (cut-out PNGs) --- */
+.cboard{position:relative;height:min(118vw,520px);border-radius:26px;overflow:hidden;background:light-dark(radial-gradient(circle at 50% 30%,#fff,#ece7df),radial-gradient(circle at 50% 30%,rgba(255,255,255,.14),rgba(255,255,255,.04)));border:1px solid var(--line);touch-action:none;margin-top:10px}
+.cboard .pc{position:absolute;left:0;top:0;width:140px;transform-origin:50% 50%;cursor:grab;user-select:none;-webkit-user-select:none;touch-action:none;filter:drop-shadow(0 8px 14px rgba(0,0,0,.22))}
+.cboard .pc img{width:100%;height:auto;display:block;pointer-events:none}
+.cboard .pc.sel{outline:2px dashed var(--acc);outline-offset:4px;border-radius:8px}
+.cboard .empty{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:var(--mut);padding:20px;font-size:14px}
+.cbtools{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.cbtools button{min-height:38px;padding:0 12px;font-size:13px}
+.cbtools .worn{margin-inline-start:auto;align-self:center;font-size:13px;color:var(--mut)}
+.strip{display:flex;gap:8px;overflow-x:auto;padding:8px 2px;scrollbar-width:none}
+.strip::-webkit-scrollbar{display:none}
+.strip button{all:unset;box-sizing:border-box;flex:0 0 70px;height:84px;border-radius:16px;background:var(--card);border:1.5px solid var(--line);display:grid;place-items:center;cursor:pointer;position:relative}
+.strip button.on{border-color:var(--acc)}
+.strip button img{max-width:86%;max-height:86%;object-fit:contain}
+.strip button small{position:absolute;bottom:2px;font-size:10px;color:var(--mut)}
+.cloth img.cut{object-fit:contain;padding:8px;background:transparent}
+.looks{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px;margin-top:8px}
+.looks button{all:unset;box-sizing:border-box;cursor:pointer;border-radius:18px;background:var(--card);border:1px solid var(--line);padding:6px;text-align:center;font-size:12px}
+.looks canvas,.looks img{width:100%;aspect-ratio:3/4;object-fit:contain;display:block}
+
+/* --- my list (places sections) --- */
+.sec7{margin-top:12px}
+.sec7 h3{display:flex;align-items:center;gap:8px}
+.sec7 h3 small{color:var(--mut);font-weight:400}
+.mrow{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:18px;background:var(--card);border:1px solid var(--line);margin:6px 0}
+.mrow b{flex:1;font-weight:600}
+.mrow .small{min-height:36px;padding:0 12px}

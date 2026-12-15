@@ -26,13 +26,24 @@ setTimeout(async()=>{
  console.log('pass open:',!d.querySelector('#pass').hidden,T('.proute'),'| meta:',T('.pmeta'),'| svg:',!!d.querySelector('#pcode svg'));
  d.querySelector('[data-act=passClose]').click();
  d.querySelector('#fab').click();await wait(10);console.log('passList:',T('#passList'));d.querySelector('[data-act=closeQ]').click();
- // dress-up
- w.location.hash='#closet';await wait(30);console.log('stage:',!!d.querySelector('#stage'),T('.stage-n'),'tabs:',d.querySelectorAll('.dzt').length);
- d.querySelector('[data-act=dz][data-k=shoes]').click();await wait(10);console.log('dz shoes sel:',d.querySelector('.dzt.sel')?.dataset.k);
- d.querySelector('[data-act=cyc][data-d="1"]').click();await wait(20);
+ // welcome
+ console.log('welcome shown:',!d.querySelector('#welcome').hidden);
+ d.querySelector('#wName').value='غدو';d.querySelector('#welcome [data-act=wG][data-k=m]').click();d.querySelector('#welcome [data-act=pickSkin][data-k=sadu]').click();d.querySelector('[data-act=wGo]').click();await wait(40);
+ console.log('after welcome:',d.querySelector('#welcome').hidden,'skin:',d.documentElement.dataset.skin,'hi:',T('#dash .hi'),'| male words:',T('#quick').includes('افتحي')?'still fem':'ok');
+ // more sheet
+ d.querySelector('.tabs [data-act=more]').click();await wait(10);console.log('more open:',!d.querySelector('#more').hidden,d.querySelectorAll('#more button').length);
+ d.querySelector('#more [data-act=closeMore]').click();
+ // closet board
+ w.location.hash='#closet';await wait(30);console.log('board:',!!d.querySelector('#cboard'),'more tab on:',d.querySelector('.tabs a[data-v=more]').classList.contains('on'));
+ const cid=await w.eval("__tp.S.add(__tp.IC(),{kind:'cloth',name:'جاكيت',cat:'outer',photo:''})");await wait(60);
+ d.querySelector(`[data-act=cloth][data-id="${cid}"]`)?.click();await wait(60);console.log('pieces:',d.querySelectorAll('#cboard .pc').length,'sel:',!!d.querySelector('.pc.sel'));
+ d.querySelector('[data-act=cb][data-k=big]')?.click();await wait(40);d.querySelector('[data-act=lookSave]')?.click();await wait(60);console.log('looks:',d.querySelectorAll('.looks [data-act=lookUse]').length);
+ // my list
+ w.location.hash='#places';await wait(30);d.querySelector('#mlName').value='Mimi\'s Bakehouse';d.querySelector('#mlSec').value='bf';sub(d.querySelector('#f-ml'));await wait(60);console.log('mylist:',T('#mlBody').slice(0,80));
+ d.querySelector('[data-act=mlCsv]').click();await wait(20);console.log('csv out:',T('#mlOut').slice(0,40));
  // settings + backup
- d.querySelector('#setBtn').click();await wait(10);console.log('settings:',T('#setBody').slice(0,160));
- let saved=null;w.URL.createObjectURL=b=>{saved=b;return 'blob:x'};w.URL.revokeObjectURL=()=>{};w.HTMLAnchorElement.prototype.click=function(){};
+ (d.querySelector('#setBtn')||d.querySelector('[data-act=openSetM]')).click();await wait(10);console.log('settings:',T('#setBody').slice(0,160));
+ console.log('me card:',!!d.querySelector('#meCard'));let saved=null;w.URL.createObjectURL=b=>{saved=b;return 'blob:x'};w.URL.revokeObjectURL=()=>{};w.HTMLAnchorElement.prototype.click=function(){};
  d.querySelector('#bkPh').checked=false;d.querySelector('[data-act=export]').click();await wait(200);console.log('export:',T('#expOut'));
  if(!saved&&w.__saved)saved=new w.Blob([w.__saved.data]);console.log('dl name:',w.__saved?.filename);if(saved){const txt=await new Promise(r=>{const fr=new w.FileReader();fr.onload=()=>r(fr.result);fr.readAsText(saved)});const j=JSON.parse(txt);console.log('backup keys:',Object.keys(j),'trips:',j.trips.length,'items:',Object.values(j.items).map(l=>l.length));
   // import into same app: modify title, reimport
