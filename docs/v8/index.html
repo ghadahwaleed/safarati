@@ -2988,9 +2988,9 @@ function aiState(){const on=!!sample,off=$('#aiOff');
  document.querySelectorAll('.aiTile').forEach(b=>b.hidden=!IS_PWA&&!on);
  if(!off)return;off.hidden=on;$('#aiChips').hidden=!on;$('#f-chat').hidden=!on;$('#chat').hidden=!on;
  $('#aiSub').textContent=on?(ws?'يبحث بالنت ويعطيك مصادره، ويقترح بس وما يحجز شي':'يقترح بس وما يحجز شي، وما يبحث بالنت فتأكدي من الأسعار والأوقات'):'شغليه مجاناً بخطوة وحدة';
- if(!on)off.innerHTML=`<div class="card aiOffCard"><h3>يشتغل مجاناً داخل كلود</h3>
-<p class="muted">في نسخة سفراتي على كلود يشتغل بحسابك وما يكلفك شي، ويبحث بالنت ويعطيك مصادره.</p>
-<button type="button" data-act="aiClaude">افتحي سفراتي في كلود</button>
+ if(!on)off.innerHTML=`<div class="card aiOffCard"><h3>يشتغل مجاناً داخل <span data-raw>Claude</span></h3>
+<p class="muted">في نسخة سفراتي على <span data-raw>Claude</span> يشتغل بحسابك وما يكلفك شي، ويبحث بالنت ويعطيك مصادره.</p>
+<button type="button" data-act="aiClaude">افتحي سفراتي في <span data-raw>Claude</span></button>
 <p class="muted aiNote">سفراتك هنا محفوظة على جوالك. إذا تبينها هناك: سوي نسخة احتياطية من الإعدادات، ورجّعيها هناك.</p></div>
 <div class="card"><h3>أو شغليه هنا</h3><p class="muted">بمفتاح مجاني من Google AI Studio تحطينه مرة وحدة. يرتب يومك ويقترح أماكن، بس ما يبحث بالنت.</p>
 <button type="button" class="ghost" data-act="aiKey">فعّليه هنا</button></div>`}
