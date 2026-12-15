@@ -49,7 +49,7 @@ const S={
   async del(c,id){if(db)return db.collection(P(c)).doc(id).delete();delete(local.data[c]||{})[id];lsave();lemit(c)}
 };
 const note=t=>{$('#dbNote').textContent=t};
-const fail=e=>{note(e?.code==='invalid_argument'?'ما عندك صلاحية تعدلين هنا، اطلبي من صاحبة السفرة تضيفك كمساهمة.':e?.code==='quota_exceeded'?'امتلت مساحة البيانات.':'ما انحفظ، جربي مرة ثانية.')};
+let fail=e=>{note(e?.code==='invalid_argument'?'ما عندك صلاحية تعدلين هنا، اطلبي من صاحبة السفرة تضيفك كمساهمة.':e?.code==='quota_exceeded'?'امتلت مساحة البيانات.':'ما انحفظ، جربي مرة ثانية.')};
 const run=p=>Promise.resolve(p).catch(fail);
 
 const trip=()=>st.trips.find(t=>t.id===st.tripId);

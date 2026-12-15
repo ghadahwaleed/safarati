@@ -1,10 +1,79 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    // Each family shares one group code. Only signed-in app users
-    // who know the code can read or write that group's data.
-    match /spaces/{space}/{document=**} {
-      allow read, write: if request.auth != null && space.size() >= 8;
+    function signedIn() { return request.auth != null && request.auth.token.firebase.sign_in_provider == 'google.com'; }
+    function me() { return request.auth.uid; }
+    function sp(s) { return get(/databases/$(database)/documents/spaces/$(s)).data; }
+    function isMember(s) { return signedIn() && me() in sp(s).members; }
+    function canEdit(s) { return isMember(s) && sp(s).roles[me()] in ['owner', 'editor']; }
+
+    // her own data: only her account
+    match /users/{owner}/{doc=**} {
+      allow read, write: if signedIn() && me() == owner;
+    }
+
+    // a family group: who is in it and what each may do
+    match /spaces/{s} {
+      allow get: if signedIn() && me() in resource.data.members;
+      allow create: if signedIn()
+        && request.resource.data.keys().hasOnly(['name', 'owner', 'members', 'roles', 'at'])
+        && request.resource.data.owner == me()
+        && request.resource.data.members == [me()]
+        && request.resource.data.roles.keys().hasOnly([me()])
+        && request.resource.data.roles[me()] == 'owner';
+      allow update: if ownerEdit() || joining(s) || leaving();
+      allow delete: if signedIn() && resource.data.owner == me();
+
+      function ownerEdit() {
+        let d = request.resource.data; let o = resource.data;
+        return signedIn() && o.owner == me()
+          && d.diff(o).affectedKeys().hasOnly(['name', 'members', 'roles'])
+          && d.owner == o.owner && o.owner in d.members && d.roles[o.owner] == 'owner'
+          && d.roles.keys().toSet() == d.members.toSet()
+          && d.members.toSet().difference(o.members.toSet()).size() == 0;
+      }
+      function joining(s) {
+        let d = request.resource.data; let o = resource.data;
+        let inv = get(/databases/$(database)/documents/invites/$(d.join)).data;
+        return signedIn() && !(me() in o.members)
+          && d.diff(o).affectedKeys().hasOnly(['members', 'roles', 'join'])
+          && d.members == o.members.concat([me()])
+          && d.roles.diff(o.roles).affectedKeys().hasOnly([me()])
+          && d.roles[me()] == inv.role
+          && inv.space == s && inv.expires > request.time;
+      }
+      function leaving() {
+        let d = request.resource.data; let o = resource.data;
+        return signedIn() && me() in o.members && me() != o.owner
+          && d.diff(o).affectedKeys().hasOnly(['members', 'roles'])
+          && d.members.toSet() == o.members.toSet().difference([me()].toSet())
+          && !(me() in d.roles) && d.roles.diff(o.roles).affectedKeys().hasOnly([me()]);
+      }
+
+      // each member writes only their own name card
+      match /members/{m} {
+        allow read: if isMember(s);
+        allow create, update: if isMember(s) && me() == m
+          && request.resource.data.keys().hasOnly(['name', 'google', 'at']);
+        allow delete: if signedIn() && (me() == m || sp(s).owner == me());
+      }
+      // shared trips and everything in them
+      match /{coll}/{doc=**} {
+        allow read: if isMember(s);
+        allow write: if coll != 'members' && canEdit(s);
+      }
+    }
+
+    // invites: opened only by their exact code, never listed, a week at most
+    match /invites/{code} {
+      allow get: if signedIn() && resource.data.expires > request.time;
+      allow create: if signedIn() && code.size() == 10
+        && request.resource.data.keys().hasOnly(['space', 'role', 'by', 'expires'])
+        && request.resource.data.by == me()
+        && request.resource.data.role in ['editor', 'viewer']
+        && request.resource.data.expires < request.time + duration.value(7, 'd')
+        && sp(request.resource.data.space).owner == me();
+      allow delete: if signedIn() && resource.data.by == me();
     }
   }
 }

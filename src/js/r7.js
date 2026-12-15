@@ -16,7 +16,7 @@ async function wikiPhoto(city){if(city in PHC)return PHC[city];
  try{localStorage.setItem('tp-cph2',JSON.stringify(PHC))}catch(e){}return PHC[city]}
 async function cityPhoto(t,city){const own=imgSrc(t?.photo);if(own)return{src:own,own:true};
  const c=CITYPH[city];if(c)return{src:cmUrl(c.f,1280),page:cmPage(c.f),pos:c.pos};return IS_PWA||!window.claude?wikiPhoto(city):null}
-async function dashPhoto(h,t,ph,d){if(skinOf()!=='dusk'||!t)return;
+async function dashPhoto(h,t,ph,d){if(!t)return;
  const city=['before','flight','after'].includes(ph)?((t.stays||[])[0]?.city||cityOn(t,t.start).en):cityOn(t,d).en;if(!city)return;
  const p=await cityPhoto(t,city);const sky=h.querySelector('.sky');if(!p?.src||!sky)return;
  sky.classList.add('photo');h.classList.add('hasph');const im=document.createElement('img');im.className='cityph';im.alt='';im.decoding='async';im.src=p.src;if(p.pos)im.style.objectPosition=p.pos;
@@ -54,10 +54,10 @@ addEventListener('hashchange',markMore);setTimeout(markMore,0);
 function openMore(){$('#more').hidden=false;SND.pop();buzz(8)}
 
 /* ===== welcome screen and "my account" ===== */
-const SKSW={dusk:['#102b3f','#91b7c7','#e8d9c4','#d98d69'],now:['#1a1255','#7b5cff','#ff7aa8','#4fd8ff'],sadu:['#2a1c16','#9e2a2b','#d08a3b','#f3e3c7'],palm:['#17261f','#1f5c46','#c8a15a','#fdfaf0'],sky:['#122230','#0f5c7a','#d9772b','#eef3f6']};
+const SKSW={samar:['#0b1026','#1d3a5f','#e3b868','#6fe7dd'],sadu:['#2a1414','#8e1f24','#e0a33a','#f3e6cf'],waha:['#0e3b33','#2f7d5b','#c9a45c','#eef3e2'],ula:['#3a2440','#b5562f','#f2b37a','#f6e7d3']};
 const skinBtns=cur=>`<div class="skins">${Object.entries(SKINS).map(([k,v])=>`<button type="button" class="${k===cur?'sel':''}" data-act="pickSkin" data-k="${k}" aria-pressed="${k===cur}"><i>${SKSW[k].map(c=>`<b style="background:${c}"></b>`).join('')}</i><span>${esc(v.n)}</span><small>${esc(v.d)}</small></button>`).join('')}</div>`;
 const LOGO_BIG=`<svg viewBox="0 0 300 160" role="img" aria-label="سفراتي"><path d="M28 118C78 58 168 26 262 40" fill="none" stroke="#e8d9c4" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="1 0"/><g transform="translate(262 40) rotate(-8)"><path d="M-12 -2h14q6 2 0 4h-14zM-3 -2l-6 -9h4l8 9zM-3 2l-6 9h4l8-9zM-12 -2l-3 -5h3l3 5z" fill="#f4efe7"/></g><text x="150" y="112" text-anchor="middle" font-family="Alexandria,Manrope,sans-serif" font-weight="700" font-size="66" fill="#f4efe7">سفراتي</text><text x="150" y="146" text-anchor="middle" font-family="Manrope,sans-serif" font-weight="500" font-size="14" letter-spacing="7" fill="#e8d9c4">Safarati</text></svg>`;
-const WL={g:'f',skin:'dusk'};
+const WL={g:'f',skin:'samar'};
 function showWelcome(){const w=$('#welcome');WL.g=ME?.g||'f';WL.skin=skinOf();
  w.innerHTML=`<div class="wbox"><div class="wlogo">${LOGO_BIG}<p>لكل سفرة حكاية</p></div>
 <div class="wcard"><h2>وش اسمك؟</h2><input id="wName" maxlength="30" placeholder="اكتبي اسمك" autocomplete="given-name" value="${esc(ME?.name||'')}" data-raw></div>

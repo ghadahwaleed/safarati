@@ -8,8 +8,8 @@ import pathlib,shutil
 R=pathlib.Path(__file__).resolve().parent.parent
 src=R/'src'
 tpl=(src/'index.html').read_text(encoding='utf-8')
-css='\n'.join((src/'css'/f).read_text(encoding='utf-8') for f in ['app.css','theme.css','r7.css'])
-js='\n'.join((src/'js'/f).read_text(encoding='utf-8') for f in ['platform.js','app.js','r5.js','r7.js','start.js'])
+css='\n'.join((src/'css'/f).read_text(encoding='utf-8') for f in ['app.css','theme.css','r7.css','v8-motifs.css','v8.css'])
+js='\n'.join((src/'js'/f).read_text(encoding='utf-8') for f in ['platform.js','app.js','r5.js','r7.js','v8.js','v8acct.js','start.js'])
 assert tpl.count('/*@CSS*/')==1 and tpl.count('/*@JS*/')==1 and tpl.count('<!--@PWAHEAD-->')==1
 base=tpl.replace('/*@CSS*/',css).replace('/*@JS*/',js)
 PWAHEAD='''<link rel="manifest" href="manifest.webmanifest">
@@ -26,7 +26,9 @@ if out.exists():shutil.rmtree(out)
 shutil.copytree(R/'pwa',out/'pwa')
 (out/'pwa'/'index.html').write_text(base.replace('<!--@PWAHEAD-->',PWAHEAD),encoding='utf-8')
 (out/'pwa'/'.nojekyll').write_text('')
-# GitHub Pages serves the app from docs/ (Settings > Pages > main /docs)
-if (R/'docs').exists():shutil.rmtree(R/'docs')
-shutil.copytree(out/'pwa',R/'docs')
+# V8 lives beside V7: GitHub Pages serves docs/ (V7, left as it is) and docs/v8/ (this build).
+# Never touch docs/ itself here, so the current version keeps working on its own link.
+v8=R/'docs'/'v8'
+if v8.exists():shutil.rmtree(v8)
+shutil.copytree(out/'pwa',v8)
 print('built',len(base),'chars')

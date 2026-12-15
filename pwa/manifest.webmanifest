@@ -1,7 +1,7 @@
 {
   "name": "سفراتي",
   "short_name": "سفراتي",
-  "description": "رفيق سفراتك: الخطة والحجوزات والشنطة والدولاب والأماكن",
+  "description": "رفيق سفراتك: الخطة والحجوزات والشنطة والدولاب والأماكن، مع حسابك وعايلتك",
   "lang": "ar",
   "dir": "rtl",
   "start_url": "./#home",
@@ -9,11 +9,24 @@
   "id": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#0c0a1d",
-  "theme_color": "#120c2e",
+  "background_color": "#060a1a",
+  "theme_color": "#060a1a",
   "icons": [
-    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png"},
-    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png"},
-    {"src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ]
 }

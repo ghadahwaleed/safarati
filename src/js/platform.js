@@ -76,12 +76,12 @@ function clipEmbed(u){u=String(u||'');let m=u.match(/tiktok\.com\/@[\w.-]+\/vide
 /* ---------- round 7: who's using the app, and how it looks ---------- */
 // profile lives on this device only: name, gender for the wording, and the look they picked
 let ME=(()=>{try{const v=JSON.parse(localStorage.getItem('tp-me'));return v&&typeof v==='object'?v:null}catch(e){return null}})();
-const SKINS={dusk:{n:'شفق',d:'ليل وغروب، زجاج شبه شفاف',f:'family=Alexandria:wght@400;500;600;700&family=Manrope:wght@500;700;800'},
- now:{n:'الحالي',d:'البنفسجي الأول',f:'family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Readex+Pro:wght@500;700'},
- sadu:{n:'السدو',d:'أحمر وذهبي ونقشة السدو',f:'family=Almarai:wght@400;700;800'},
- palm:{n:'النخلة',d:'أخضر نخل وذهبي هادي',f:'family=Tajawal:wght@400;500;700;800'},
- sky:{n:'سما العلا',d:'أزرق سما وبرتقالي غروب',f:'family=Noto+Kufi+Arabic:wght@400;600;800'}};
-const skinOf=()=>SKINS[ME?.skin]?ME.skin:'dusk';
+const SKINS={samar:{n:'سَمَر',d:'ليل الصحرا ونجومها، ذهب وزجاج',f:'family=Markazi+Text:wght@500;600;700&family=Noto+Sans+Arabic:wght@400;500;600;700&family=Manrope:wght@500;700;800'},
+ sadu:{n:'السدو',d:'نسيج البادية، أحمر وذهبي وكريمي',f:'family=Reem+Kufi:wght@500;600;700&family=Tajawal:wght@400;500;700;800&family=Manrope:wght@500;700;800'},
+ waha:{n:'واحة',d:'خضرة النخل وبرودة الما',f:'family=El+Messiri:wght@500;600;700&family=Almarai:wght@400;700;800&family=Manrope:wght@500;700;800'},
+ ula:{n:'العلا',d:'صخر العلا وغروبها ونقوشها',f:'family=Aref+Ruqaa:wght@400;700&family=Noto+Kufi+Arabic:wght@400;500;600;700&family=Manrope:wght@500;700;800'}};
+const SKIN_OLD={dusk:'samar',now:'samar',palm:'waha',sky:'ula'};
+const skinOf=()=>{const k=SKIN_OLD[ME?.skin]||ME?.skin;return SKINS[k]?k:'samar'};
 const isMale=()=>ME?.g==='m';
 function applySkin(){const k=skinOf(),r=document.documentElement;r.dataset.skin=k;
  let l=document.getElementById('skinFont');if(!l){l=document.createElement('link');l.id='skinFont';l.rel='stylesheet';document.head.appendChild(l)}
