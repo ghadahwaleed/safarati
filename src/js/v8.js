@@ -78,3 +78,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(
  if(k==='aiKey'){e.preventDefault();$('#sheet').hidden=true;openSet();setTimeout(()=>{const i=$('#gemKey');if(i){i.scrollIntoView({block:'center',behavior:'smooth'});i.focus()}},350);return}});
 // the Claude version learns whether the assistant is on a moment after start
 setTimeout(aiState,0);setTimeout(aiState,1500);
+/* polish: card cascade on first load only; theme switches change at once */
+(function(){const r=document.documentElement;r.classList.add('v8first');setTimeout(()=>r.classList.remove('v8first'),2200);
+ let busy=0;new MutationObserver(()=>{if(busy)return;busy=1;r.classList.add('v8swap');void getComputedStyle(r).opacity;
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{r.classList.remove('v8swap');busy=0}))}).observe(r,{attributes:true,attributeFilter:['data-skin','data-eff','data-theme']})})();

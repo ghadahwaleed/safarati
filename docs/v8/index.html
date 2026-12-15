@@ -1071,6 +1071,45 @@ input[type=file]::file-selector-button{font:inherit;font-weight:700;margin-inlin
 .mores .aiTile svg{fill:currentColor;stroke:none}
 .mores .aiTile[hidden]{display:none}
 
+/* ---------- polish pass: press, touch, focus, motion (Dec 16) ---------- */
+/* one press value, quick and without overshoot, never on a disabled control */
+button,.btn{transition-property:transform,box-shadow,filter;transition-duration:.15s,.25s,.2s;transition-timing-function:ease-out}
+button:active,.btn:active,button.tile:active,.snd:active,.dzi:active,.cloth:active,.ticket:active{transform:none}
+button:not(:disabled):active,.btn:not([aria-disabled=true]):active,.snd:active,.dzi:active,.cloth:active,.ticket:active{transform:scale(.96)}
+button:disabled,.btn[aria-disabled=true]{filter:saturate(.35);opacity:.6;cursor:not-allowed}
+/* the shine runs only where a real hover exists, so it never sticks after a tap */
+@media (hover:none){button:hover::before,.btn:hover::before{transform:translateX(120%)}}
+/* taps answer at once, no grey flash */
+button,a,summary,label,.chip,.cty,.slot,.ticket,[role=button]{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+/* every control is at least a fingertip tall */
+button.chip,.aiChips .chip,.timeline input[type=time]{min-height:44px}
+.sims .chip{min-height:40px}
+/* a clear ring for keyboard users, on every theme */
+button:focus-visible,.btn:focus-visible,a:focus-visible,summary:focus-visible,.chip:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+/* scrolling inside a sheet never drags the page behind it */
+#sheet #chat,#sheet .pane,.pane2{overscroll-behavior:contain}
+/* headings break evenly, paragraphs without a lonely last word */
+h1,h2,h3{text-wrap:balance}p,li,.msg{text-wrap:pretty}
+/* the sun only moves what changes */
+.sky .orb{transition-property:top,inset-inline-end,opacity}
+/* a theme or light/dark switch changes at once instead of smearing */
+:root.v8swap *,:root.v8swap *::before,:root.v8swap *::after{transition:none!important}
+
+/* motion: tab changes stay quick and short; the card cascade plays on first load only */
+@media (prefers-reduced-motion:no-preference){
+ :root:not(.calm) .view.on{animation-duration:.38s}
+ :root[data-skin=waha]:not(.calm) .view.on,:root[data-skin=ula]:not(.calm) .view.on{animation-duration:.45s}
+ :root:not(.calm):not(.v8first) .view.on .card,:root:not(.calm):not(.v8first) .view.on .panel,:root:not(.calm):not(.v8first) .view.on button.tile{animation:none}
+ :root:not(.calm) #sheet:not([hidden]) .pane,:root:not(.calm) #setSheet:not([hidden]) .pane2,:root:not(.calm) #famSheet:not([hidden]) .pane2{animation:v8sheet .4s cubic-bezier(.2,0,0,1) both}
+ :root:not(.calm) #sheet:not([hidden]) .aiHello{animation:v8stag .3s .12s ease-out both}
+ :root:not(.calm) #sheet:not([hidden]) .aiChips{animation:v8stag .3s .22s ease-out both}
+}
+@keyframes v8in{from{opacity:0;transform:translateY(8px);filter:blur(4px)}}
+@keyframes v8rise{from{opacity:0;transform:translateY(16px);filter:sepia(.5) blur(4px)}}
+@keyframes v8card{from{opacity:0;transform:translateY(12px) scale(.99)}}
+@keyframes v8sheet{from{opacity:0;transform:translateY(40px) scale(.99)}}
+@keyframes v8stag{from{opacity:0;transform:translateY(12px);filter:blur(4px)}}
+
 </style>
 </head>
 <body>
@@ -1393,14 +1432,14 @@ input[type=file]::file-selector-button{font:inherit;font-weight:700;margin-inlin
 <div id="sheet" hidden><div class="pane" role="dialog" aria-label="اسألي سفراتي">
   <div class="row aiHead"><span class="aiOrb" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2l2.2 6.3L20.5 10l-6.3 2.2L12 18.5l-2.2-6.3L3.5 10l6.3-1.7z"/></svg></span><div style="flex:1"><h2 style="margin:0">اسألي سفراتي</h2><small class="muted" id="aiSub">مساعدك في السفرة، يقترح بس وما يحجز شي</small></div><button class="ghost small" id="closeSheet" type="button">سكّري</button></div>
   <div id="aiOff" hidden></div>
-  <div id="chat"><div class="msg cl aiHello">هلا! قولي مثلاً: صحيت الساعة ١٠ رتّب يومي، أو وين أتعشى قريب من القلعة؟</div></div>
+  <div id="chat" aria-live="polite"><div class="msg cl aiHello">هلا! قولي مثلاً: صحيت الساعة ١٠ رتّب يومي، أو وين أتعشى قريب من القلعة؟</div></div>
   <div class="aiChips" id="aiChips">
     <button type="button" class="chip" data-act="aiChip" data-q="رتّب لي يومي اليوم حسب خطتي، وخل الأماكن القريبة من بعض ورا بعض">رتّب يومي</button>
     <button type="button" class="chip" data-act="aiChip" data-q="اقترح لي مطاعم حلال حلوة قريبة من خطتي اليوم، مع السعر والتقييم">مطاعم حلال قريبة</button>
     <button type="button" class="chip" data-act="aiChip" data-q="وش ألبس بكرة حسب الطقس والأماكن اللي في خطتي؟">وش ألبس بكرة؟</button>
     <button type="button" class="chip" data-act="aiChip" data-q="وش الأشياء اللي لازم ما تفوتني في هالسفرة؟">وش ما يفوتني؟</button>
   </div>
-  <form id="f-chat" class="row" style="margin:6px 0 0"><input id="chatQ" placeholder="اكتبي سؤالك…" style="flex:1" required autocomplete="off"><button id="chatSend">أرسلي</button><button class="ghost" id="chatStop" type="button" hidden>وقّفي</button></form>
+  <form id="f-chat" class="row" style="margin:6px 0 0"><input id="chatQ" placeholder="اكتبي سؤالك…" aria-label="سؤالك للمساعد" enterkeyhint="send" style="flex:1" required autocomplete="off"><button id="chatSend">أرسلي</button><button class="ghost" id="chatStop" type="button" hidden>وقّفي</button></form>
 </div></div>
 
 <script>
@@ -3002,6 +3041,10 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(
  if(k==='aiKey'){e.preventDefault();$('#sheet').hidden=true;openSet();setTimeout(()=>{const i=$('#gemKey');if(i){i.scrollIntoView({block:'center',behavior:'smooth'});i.focus()}},350);return}});
 // the Claude version learns whether the assistant is on a moment after start
 setTimeout(aiState,0);setTimeout(aiState,1500);
+/* polish: card cascade on first load only; theme switches change at once */
+(function(){const r=document.documentElement;r.classList.add('v8first');setTimeout(()=>r.classList.remove('v8first'),2200);
+ let busy=0;new MutationObserver(()=>{if(busy)return;busy=1;r.classList.add('v8swap');void getComputedStyle(r).opacity;
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{r.classList.remove('v8swap');busy=0}))}).observe(r,{attributes:true,attributeFilter:['data-skin','data-eff','data-theme']})})();
 
 /* ---------- V8: accounts (Google or guest), personal space, family groups with roles ----------
    Firestore layout (rules in firestore.rules):

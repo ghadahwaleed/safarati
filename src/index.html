@@ -334,14 +334,14 @@
 <div id="sheet" hidden><div class="pane" role="dialog" aria-label="اسألي سفراتي">
   <div class="row aiHead"><span class="aiOrb" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2l2.2 6.3L20.5 10l-6.3 2.2L12 18.5l-2.2-6.3L3.5 10l6.3-1.7z"/></svg></span><div style="flex:1"><h2 style="margin:0">اسألي سفراتي</h2><small class="muted" id="aiSub">مساعدك في السفرة، يقترح بس وما يحجز شي</small></div><button class="ghost small" id="closeSheet" type="button">سكّري</button></div>
   <div id="aiOff" hidden></div>
-  <div id="chat"><div class="msg cl aiHello">هلا! قولي مثلاً: صحيت الساعة ١٠ رتّب يومي، أو وين أتعشى قريب من القلعة؟</div></div>
+  <div id="chat" aria-live="polite"><div class="msg cl aiHello">هلا! قولي مثلاً: صحيت الساعة ١٠ رتّب يومي، أو وين أتعشى قريب من القلعة؟</div></div>
   <div class="aiChips" id="aiChips">
     <button type="button" class="chip" data-act="aiChip" data-q="رتّب لي يومي اليوم حسب خطتي، وخل الأماكن القريبة من بعض ورا بعض">رتّب يومي</button>
     <button type="button" class="chip" data-act="aiChip" data-q="اقترح لي مطاعم حلال حلوة قريبة من خطتي اليوم، مع السعر والتقييم">مطاعم حلال قريبة</button>
     <button type="button" class="chip" data-act="aiChip" data-q="وش ألبس بكرة حسب الطقس والأماكن اللي في خطتي؟">وش ألبس بكرة؟</button>
     <button type="button" class="chip" data-act="aiChip" data-q="وش الأشياء اللي لازم ما تفوتني في هالسفرة؟">وش ما يفوتني؟</button>
   </div>
-  <form id="f-chat" class="row" style="margin:6px 0 0"><input id="chatQ" placeholder="اكتبي سؤالك…" style="flex:1" required autocomplete="off"><button id="chatSend">أرسلي</button><button class="ghost" id="chatStop" type="button" hidden>وقّفي</button></form>
+  <form id="f-chat" class="row" style="margin:6px 0 0"><input id="chatQ" placeholder="اكتبي سؤالك…" aria-label="سؤالك للمساعد" enterkeyhint="send" style="flex:1" required autocomplete="off"><button id="chatSend">أرسلي</button><button class="ghost" id="chatStop" type="button" hidden>وقّفي</button></form>
 </div></div>
 
 <script>

@@ -298,3 +298,42 @@ input[type=file]::file-selector-button{font:inherit;font-weight:700;margin-inlin
 .mores .aiTile{background:var(--grad)!important;color:var(--onAcc)!important;border:0!important}
 .mores .aiTile svg{fill:currentColor;stroke:none}
 .mores .aiTile[hidden]{display:none}
+
+/* ---------- polish pass: press, touch, focus, motion (Dec 16) ---------- */
+/* one press value, quick and without overshoot, never on a disabled control */
+button,.btn{transition-property:transform,box-shadow,filter;transition-duration:.15s,.25s,.2s;transition-timing-function:ease-out}
+button:active,.btn:active,button.tile:active,.snd:active,.dzi:active,.cloth:active,.ticket:active{transform:none}
+button:not(:disabled):active,.btn:not([aria-disabled=true]):active,.snd:active,.dzi:active,.cloth:active,.ticket:active{transform:scale(.96)}
+button:disabled,.btn[aria-disabled=true]{filter:saturate(.35);opacity:.6;cursor:not-allowed}
+/* the shine runs only where a real hover exists, so it never sticks after a tap */
+@media (hover:none){button:hover::before,.btn:hover::before{transform:translateX(120%)}}
+/* taps answer at once, no grey flash */
+button,a,summary,label,.chip,.cty,.slot,.ticket,[role=button]{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+/* every control is at least a fingertip tall */
+button.chip,.aiChips .chip,.timeline input[type=time]{min-height:44px}
+.sims .chip{min-height:40px}
+/* a clear ring for keyboard users, on every theme */
+button:focus-visible,.btn:focus-visible,a:focus-visible,summary:focus-visible,.chip:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+/* scrolling inside a sheet never drags the page behind it */
+#sheet #chat,#sheet .pane,.pane2{overscroll-behavior:contain}
+/* headings break evenly, paragraphs without a lonely last word */
+h1,h2,h3{text-wrap:balance}p,li,.msg{text-wrap:pretty}
+/* the sun only moves what changes */
+.sky .orb{transition-property:top,inset-inline-end,opacity}
+/* a theme or light/dark switch changes at once instead of smearing */
+:root.v8swap *,:root.v8swap *::before,:root.v8swap *::after{transition:none!important}
+
+/* motion: tab changes stay quick and short; the card cascade plays on first load only */
+@media (prefers-reduced-motion:no-preference){
+ :root:not(.calm) .view.on{animation-duration:.38s}
+ :root[data-skin=waha]:not(.calm) .view.on,:root[data-skin=ula]:not(.calm) .view.on{animation-duration:.45s}
+ :root:not(.calm):not(.v8first) .view.on .card,:root:not(.calm):not(.v8first) .view.on .panel,:root:not(.calm):not(.v8first) .view.on button.tile{animation:none}
+ :root:not(.calm) #sheet:not([hidden]) .pane,:root:not(.calm) #setSheet:not([hidden]) .pane2,:root:not(.calm) #famSheet:not([hidden]) .pane2{animation:v8sheet .4s cubic-bezier(.2,0,0,1) both}
+ :root:not(.calm) #sheet:not([hidden]) .aiHello{animation:v8stag .3s .12s ease-out both}
+ :root:not(.calm) #sheet:not([hidden]) .aiChips{animation:v8stag .3s .22s ease-out both}
+}
+@keyframes v8in{from{opacity:0;transform:translateY(8px);filter:blur(4px)}}
+@keyframes v8rise{from{opacity:0;transform:translateY(16px);filter:sepia(.5) blur(4px)}}
+@keyframes v8card{from{opacity:0;transform:translateY(12px) scale(.99)}}
+@keyframes v8sheet{from{opacity:0;transform:translateY(40px) scale(.99)}}
+@keyframes v8stag{from{opacity:0;transform:translateY(12px);filter:blur(4px)}}
