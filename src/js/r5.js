@@ -30,7 +30,7 @@ function setTheme(k){TH.k=k;LS.set('tp-theme',k);applyTheme();SND.flip();if(!$('
 /* motion between pages */
 function contrail(fwd){const c=$('#contrail');if(!c||!MOT.on)return;c.classList.remove('go','rev');void c.offsetWidth;c.classList.add('go');if(!fwd)c.classList.add('rev')}
 function countUp(){if(!MOT.on)return;document.querySelectorAll('#dash .big').forEach(el=>{const n=parseInt(el.textContent,10);if(!(n>0)||n>999||el.dataset.cu)return;el.dataset.cu=1;const t0=performance.now();
- const f=t=>{const p=Math.min(1,(t-t0)/700);el.textContent=Math.round(n*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)})}
+ const f=t=>{const p=Math.max(0,Math.min(1,(t-t0)/700));el.textContent=Math.round(n*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)})}
 addEventListener('hashchange',()=>{if(location.hash==='#home'||!location.hash)setTimeout(countUp,40)});
 
 /* living sky on the dashboard: time of day, weather and trip stage */

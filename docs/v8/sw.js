@@ -1,6 +1,6 @@
 /* سفراتي V8 service worker: the app opens offline after the first visit.
    Its scope is /safarati/v8/, so it never touches the V7 app or V7's cache. */
-const V='safarati-v8.0';
+const V='safarati-v8.1';
 const SHELL=['./','index.html','manifest.webmanifest','icons/icon-192.png','icons/icon-512.png','icons/apple-touch-icon.png','vendor/zxing.min.js','vendor/bwip-js.min.js','vendor/firebase-app-compat.js','vendor/firebase-auth-compat.js','vendor/firebase-firestore-compat.js'];
 const RUNTIME=/^https:\/\/(fonts\.googleapis\.com|fonts\.gstatic\.com|cdn\.jsdelivr\.net|cdnjs\.cloudflare\.com|upload\.wikimedia\.org)\//;
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()))});
