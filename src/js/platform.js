@@ -5,7 +5,7 @@
 const IS_PWA=!(window.claude&&window.claude.use)&&/^https?:$/.test(location.protocol);
 const STANDALONE=!!(window.matchMedia?.('(display-mode: standalone)').matches||navigator.standalone);
 const IS_IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
-const ARTIFACT_URL='https://claude.ai/artifact/DHoE2Qevef68HH2JjzmS4v';
+const ARTIFACT_URL='https://claude.ai/artifact/Ah7CBkDjQvGqQtmDoEdCwS';
 
 /* key-value store on the device (IndexedDB, falls back to nothing) */
 const KV={db:null,

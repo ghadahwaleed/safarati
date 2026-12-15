@@ -1,7 +1,7 @@
 /* ---------- round 5: look, motion, tickets, dress-up, backup, standalone app ---------- */
 const CODET={qr:'QR',pdf417:'PDF417',aztec:'Aztec',code128:'Code 128',datamatrix:'Data Matrix',ean13:'EAN-13',code39:'Code 39'};
 const BCID={qr:'qrcode',pdf417:'pdf417',aztec:'azteccode',code128:'code128',datamatrix:'datamatrix',ean13:'ean13',code39:'code39'};
-const NOAI=()=>IS_PWA?'المساعد يحتاج مفتاح مجاني من Google، حطيه من المزيد ثم الإعدادات وحسابي.':'المساعد مو متاح بهذي الشاشة.';
+const NOAI=()=>IS_PWA?'هذي من شغل المساعد. افتحي "اسألي سفراتي" من المزيد وتشوفين كيف تشغلينه مجاناً.':'المساعد مو متاح بهذي الشاشة.';
 const fileSrc=v=>/^data:application\/pdf;base64,[A-Za-z0-9+/=]+$/.test(String(v||''))?String(v):imgSrc(v);
 const cityAr=code=>{const n=AIR[String(code||'').toUpperCase()];return n&&CITY[n]?CITY[n][2]:''};
 
@@ -135,7 +135,7 @@ async function passImg(id){const b=st.items.find(i=>i.id===id);if(!b)return;cons
  catch(e){out.innerHTML='<p class="muted">ما قدرت أسوي الصورة الحين، جربي بعد شوي.</p>'}}
 
 /* ---------- quick sheet (plane button) ---------- */
-function openQuick(){renderPasses();$('#qAsk').hidden=!sample;$('#quick').hidden=false;SND.whoosh();buzz(10)}
+function openQuick(){renderPasses();$('#qAsk').hidden=$('#askBtn').hidden;$('#quick').hidden=false;SND.whoosh();buzz(10)}
 
 /* ---------- backup / restore ---------- */
 const once=c=>new Promise(ok=>{let done=false,u=null;const tm=setTimeout(()=>{if(!done){done=true;u?.();ok([])}},9000);u=S.watch(c,r=>{if(done)return;done=true;clearTimeout(tm);setTimeout(()=>u?.(),0);ok(r.map(x=>({...x})))})});
@@ -216,7 +216,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]
  if(a==='quick')return openQuick();
  if(a==='closeQ'){$('#quick').hidden=true;return}
  if(a==='goTo'){$('#quick').hidden=true;location.hash=b.dataset.h;if(b.dataset.f)setTimeout(()=>$(b.dataset.f)?.focus(),300);return}
- if(a==='askQ'){$('#quick').hidden=true;$('#sheet').hidden=false;$('#chatQ')?.focus();return}
+ if(a==='askQ'){$('#quick').hidden=true;return openAsk()}
  if(a==='scan')return openScan(b.closest('#f-book')?'form':(id||''));
  if(a==='scanClose')return closeScan();
  if(a==='scanCam')return startCam();

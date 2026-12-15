@@ -705,7 +705,7 @@ async function ask(q){
   }catch(e){if(e?.code==='cancelled'){el.textContent=e.text||'وقفت.'}else{el.textContent=(e?.text?e.text+'\n\n':'')+aiMsg(e)};st.chat.pop();if(e?.code==='not_granted')hideAI()}
   chatCtl=null;$('#chatStop').hidden=true;$('#chatSend').disabled=false;
 }
-function hideAI(){$('#askBtn').hidden=true}
+function hideAI(){if(IS_PWA)return aiState();sample=null;$('#askBtn').hidden=true}
 
 /* ---------- events ---------- */
 document.addEventListener('click',async e=>{
@@ -810,7 +810,7 @@ document.addEventListener('submit',async e=>{e.preventDefault();const f=e.target
   if(f.id==='f-chat'){const q=v('chatQ');if(!q||chatCtl)return;$('#chatQ').value='';return ask(q)}
 });
 $('#nearBtn').onclick=nearby;$('#vlogAI').onclick=vlogIdeas;$('#packAI').onclick=packIdeas;$('#wxBtn').onclick=()=>weather();
-$('#askBtn').onclick=()=>{$('#sheet').hidden=false;$('#chatQ').focus()};
+$('#askBtn').onclick=()=>openAsk();
 $('#closeSheet').onclick=()=>{$('#sheet').hidden=true};
 $('#sheet').onclick=e=>{if(e.target.id==='sheet')$('#sheet').hidden=true};
 $('#chatStop').onclick=()=>chatCtl?.abort();

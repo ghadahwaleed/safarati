@@ -1043,6 +1043,34 @@ input[type=file]::file-selector-button{font:inherit;font-weight:700;margin-inlin
 /* horizontal strips scroll by touch, no visible bar */
 .scroll{scrollbar-width:none;-ms-overflow-style:none}.scroll::-webkit-scrollbar{display:none}
 
+/* ---------- اسألي سفراتي ---------- */
+#askBtn span{font-family:var(--fontB);font-weight:700;font-size:13px;color:#fff}
+#askBtn{display:inline-flex;align-items:center;gap:6px}
+#askBtn[hidden]{display:none}
+.aiHead{align-items:center;gap:10px;margin-bottom:8px}
+.aiOrb{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;flex:none;background:conic-gradient(from 180deg,var(--acc),var(--acc2),var(--acc3,var(--acc)),var(--acc));box-shadow:0 8px 20px -8px var(--acc)}
+.aiOrb svg{width:20px;height:20px;fill:#fff}
+@media(prefers-reduced-motion:no-preference){.aiOrb{animation:orb 8s linear infinite}}
+#sheet #chat{flex:1;overflow:auto;padding:4px 2px}
+#sheet #chat[hidden]{display:none}
+#sheet .msg{border-radius:20px;line-height:1.7}
+#sheet .msg.me{background:var(--grad)!important;color:var(--onAcc)!important;border-end-end-radius:6px}
+#sheet .msg.cl{background:var(--glass)!important;color:var(--ink);border:1px solid var(--line);border-end-start-radius:6px;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+#sheet .msg.cl p.muted{margin:8px 0 0;font-size:12px}
+.aiChips{display:flex;gap:8px;overflow-x:auto;padding:6px 0 2px;scrollbar-width:none}
+.aiChips[hidden],#f-chat[hidden]{display:none}
+.aiChips::-webkit-scrollbar{display:none}
+.aiChips .chip{flex:none;min-height:38px;padding:8px 14px;font-size:13px}
+#aiOff{overflow:auto;display:grid;gap:12px;padding:4px 0}
+#aiOff[hidden]{display:none}
+#aiOff .card{margin:0}
+#aiOff button{width:100%;min-height:48px;margin-top:6px}
+.aiOffCard{border-color:color-mix(in srgb,var(--acc) 55%,transparent)!important}
+.aiNote{font-size:12px;margin:10px 0 0}
+.mores .aiTile{background:var(--grad)!important;color:var(--onAcc)!important;border:0!important}
+.mores .aiTile svg{fill:currentColor;stroke:none}
+.mores .aiTile[hidden]{display:none}
+
 </style>
 </head>
 <body>
@@ -1322,11 +1350,12 @@ input[type=file]::file-selector-button{font:inherit;font-weight:700;margin-inlin
   <a href="#places" data-v="places"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.5-7-12a7 7 0 0114 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>الأماكن</a>
   <a href="#more" data-v="more" data-act="more"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>المزيد</a>
 </nav>
-<button id="askBtn" type="button" hidden aria-label="اسألي كلود"><svg viewBox="0 0 24 24"><path d="M12 2l2.2 6.3L20.5 10l-6.3 2.2L12 18.5l-2.2-6.3L3.5 10l6.3-1.7zM19 15l.9 2.4 2.1.6-2.1.8L19 21l-.9-2.2-2.1-.8 2.1-.6z"/></svg><span>كلود</span></button>
+<button id="askBtn" type="button" hidden aria-label="اسألي سفراتي"><svg viewBox="0 0 24 24"><path d="M12 2l2.2 6.3L20.5 10l-6.3 2.2L12 18.5l-2.2-6.3L3.5 10l6.3-1.7zM19 15l.9 2.4 2.1.6-2.1.8L19 21l-.9-2.2-2.1-.8 2.1-.6z"/></svg><span>اسألي سفراتي</span></button>
 <div id="fx" role="dialog" aria-label="حركة" hidden></div>
 <div id="more" class="sheet2" hidden><div class="pane2" role="dialog" aria-label="المزيد">
   <div class="grab"></div><div class="row"><h2 style="flex:1;margin:0">المزيد</h2><button class="ghost small" data-act="closeMore" type="button">سكّري</button></div>
   <div class="qacts mores">
+    <button type="button" class="aiTile" data-act="openAsk"><svg viewBox="0 0 24 24"><path d="M12 2l2.2 6.3L20.5 10l-6.3 2.2L12 18.5l-2.2-6.3L3.5 10l6.3-1.7zM19 15l.9 2.4 2.1.6-2.1.8L19 21l-.9-2.2-2.1-.8 2.1-.6z"/></svg>اسألي سفراتي</button>
     <button type="button" data-act="goTo" data-h="#prep"><svg viewBox="0 0 24 24"><rect x="4" y="7" width="16" height="13" rx="2"/><path d="M9 7V4h6v3M4 12h16"/></svg>التجهيز</button>
     <button type="button" data-act="goTo" data-h="#closet"><svg viewBox="0 0 24 24"><path d="M8 4l4 2 4-2 4 3-2 4-2-1v10H8V10l-2 1-2-4z"/></svg>الدولاب</button>
     <button type="button" data-act="goTo" data-h="#money"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="13" rx="2"/><circle cx="12" cy="12.5" r="3"/></svg>المصاريف</button>
@@ -1340,7 +1369,7 @@ input[type=file]::file-selector-button{font:inherit;font-weight:700;margin-inlin
   <div class="qacts">
     <button type="button" data-act="scan" data-id=""><svg viewBox="0 0 24 24"><path d="M3 8V5a2 2 0 012-2h3M16 3h3a2 2 0 012 2v3M21 16v3a2 2 0 01-2 2h-3M8 21H5a2 2 0 01-2-2v-3M7 12h10"/></svg>امسحي تذكرة</button>
     <button type="button" data-act="goTo" data-h="#book"><svg viewBox="0 0 24 24"><path d="M3 8a2 2 0 002-2h14a2 2 0 002 2v2a2 2 0 000 4v2a2 2 0 00-2 2H5a2 2 0 00-2-2v-2a2 2 0 000-4z"/></svg>كل الحجوزات</button>
-    <button type="button" data-act="askQ" id="qAsk" hidden><svg viewBox="0 0 24 24"><path d="M12 2l2.2 6.3L20.5 10l-6.3 2.2L12 18.5l-2.2-6.3L3.5 10l6.3-1.7z"/></svg>اسألي المساعد</button>
+    <button type="button" data-act="askQ" id="qAsk" hidden><svg viewBox="0 0 24 24"><path d="M12 2l2.2 6.3L20.5 10l-6.3 2.2L12 18.5l-2.2-6.3L3.5 10l6.3-1.7z"/></svg>اسألي سفراتي</button>
   </div>
   <h3 style="margin-top:14px">البوردنق باس</h3>
   <div id="passList" class="passes"></div>
@@ -1361,11 +1390,17 @@ input[type=file]::file-selector-button{font:inherit;font-weight:700;margin-inlin
 <div id="inst" hidden></div>
 <div id="welcome" hidden role="dialog" aria-label="أهلاً"></div>
 <div id="famSheet" class="sheet2" hidden><div class="pane2" role="dialog" aria-label="الحساب والعايلة"><div class="grab"></div><div class="row"><h2 style="flex:1;margin:0">الحساب والعايلة</h2><button class="ghost small" data-act="closeFam" type="button">سكّري</button></div><div id="famBody"></div></div></div>
-<div id="sheet" hidden><div class="pane">
-  <div class="row"><h2 style="flex:1;margin:0">كلود معك</h2><button class="ghost small" id="closeSheet" type="button">سكّري</button></div>
-  <p class="muted">قولي مثلاً: صحيت الساعة ١٠ رتّب يومي، أو وين أتعشى قريب من القلعة؟ كلود يقترح بس وما يحجز شي.</p>
-  <div id="chat"></div>
-  <form id="f-chat" class="row" style="margin:6px 0 0"><input id="chatQ" placeholder="اكتبي لكلود" style="flex:1" required autocomplete="off"><button id="chatSend">أرسلي</button><button class="ghost" id="chatStop" type="button" hidden>وقّفي</button></form>
+<div id="sheet" hidden><div class="pane" role="dialog" aria-label="اسألي سفراتي">
+  <div class="row aiHead"><span class="aiOrb" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2l2.2 6.3L20.5 10l-6.3 2.2L12 18.5l-2.2-6.3L3.5 10l6.3-1.7z"/></svg></span><div style="flex:1"><h2 style="margin:0">اسألي سفراتي</h2><small class="muted" id="aiSub">مساعدك في السفرة، يقترح بس وما يحجز شي</small></div><button class="ghost small" id="closeSheet" type="button">سكّري</button></div>
+  <div id="aiOff" hidden></div>
+  <div id="chat"><div class="msg cl aiHello">هلا! قولي مثلاً: صحيت الساعة ١٠ رتّب يومي، أو وين أتعشى قريب من القلعة؟</div></div>
+  <div class="aiChips" id="aiChips">
+    <button type="button" class="chip" data-act="aiChip" data-q="رتّب لي يومي اليوم حسب خطتي، وخل الأماكن القريبة من بعض ورا بعض">رتّب يومي</button>
+    <button type="button" class="chip" data-act="aiChip" data-q="اقترح لي مطاعم حلال حلوة قريبة من خطتي اليوم، مع السعر والتقييم">مطاعم حلال قريبة</button>
+    <button type="button" class="chip" data-act="aiChip" data-q="وش ألبس بكرة حسب الطقس والأماكن اللي في خطتي؟">وش ألبس بكرة؟</button>
+    <button type="button" class="chip" data-act="aiChip" data-q="وش الأشياء اللي لازم ما تفوتني في هالسفرة؟">وش ما يفوتني؟</button>
+  </div>
+  <form id="f-chat" class="row" style="margin:6px 0 0"><input id="chatQ" placeholder="اكتبي سؤالك…" style="flex:1" required autocomplete="off"><button id="chatSend">أرسلي</button><button class="ghost" id="chatStop" type="button" hidden>وقّفي</button></form>
 </div></div>
 
 <script>
@@ -1377,7 +1412,7 @@ input[type=file]::file-selector-button{font:inherit;font-weight:700;margin-inlin
 const IS_PWA=!(window.claude&&window.claude.use)&&/^https?:$/.test(location.protocol);
 const STANDALONE=!!(window.matchMedia?.('(display-mode: standalone)').matches||navigator.standalone);
 const IS_IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
-const ARTIFACT_URL='https://claude.ai/artifact/DHoE2Qevef68HH2JjzmS4v';
+const ARTIFACT_URL='https://claude.ai/artifact/Ah7CBkDjQvGqQtmDoEdCwS';
 
 /* key-value store on the device (IndexedDB, falls back to nothing) */
 const KV={db:null,
@@ -2168,7 +2203,7 @@ async function ask(q){
   }catch(e){if(e?.code==='cancelled'){el.textContent=e.text||'وقفت.'}else{el.textContent=(e?.text?e.text+'\n\n':'')+aiMsg(e)};st.chat.pop();if(e?.code==='not_granted')hideAI()}
   chatCtl=null;$('#chatStop').hidden=true;$('#chatSend').disabled=false;
 }
-function hideAI(){$('#askBtn').hidden=true}
+function hideAI(){if(IS_PWA)return aiState();sample=null;$('#askBtn').hidden=true}
 
 /* ---------- events ---------- */
 document.addEventListener('click',async e=>{
@@ -2273,7 +2308,7 @@ document.addEventListener('submit',async e=>{e.preventDefault();const f=e.target
   if(f.id==='f-chat'){const q=v('chatQ');if(!q||chatCtl)return;$('#chatQ').value='';return ask(q)}
 });
 $('#nearBtn').onclick=nearby;$('#vlogAI').onclick=vlogIdeas;$('#packAI').onclick=packIdeas;$('#wxBtn').onclick=()=>weather();
-$('#askBtn').onclick=()=>{$('#sheet').hidden=false;$('#chatQ').focus()};
+$('#askBtn').onclick=()=>openAsk();
 $('#closeSheet').onclick=()=>{$('#sheet').hidden=true};
 $('#sheet').onclick=e=>{if(e.target.id==='sheet')$('#sheet').hidden=true};
 $('#chatStop').onclick=()=>chatCtl?.abort();
@@ -2298,7 +2333,7 @@ $('#rStars').innerHTML='<span>التقييم</span>'+[1,2,3,4,5].map(n=>`<label 
 /* ---------- round 5: look, motion, tickets, dress-up, backup, standalone app ---------- */
 const CODET={qr:'QR',pdf417:'PDF417',aztec:'Aztec',code128:'Code 128',datamatrix:'Data Matrix',ean13:'EAN-13',code39:'Code 39'};
 const BCID={qr:'qrcode',pdf417:'pdf417',aztec:'azteccode',code128:'code128',datamatrix:'datamatrix',ean13:'ean13',code39:'code39'};
-const NOAI=()=>IS_PWA?'المساعد يحتاج مفتاح مجاني من Google، حطيه من المزيد ثم الإعدادات وحسابي.':'المساعد مو متاح بهذي الشاشة.';
+const NOAI=()=>IS_PWA?'هذي من شغل المساعد. افتحي "اسألي سفراتي" من المزيد وتشوفين كيف تشغلينه مجاناً.':'المساعد مو متاح بهذي الشاشة.';
 const fileSrc=v=>/^data:application\/pdf;base64,[A-Za-z0-9+/=]+$/.test(String(v||''))?String(v):imgSrc(v);
 const cityAr=code=>{const n=AIR[String(code||'').toUpperCase()];return n&&CITY[n]?CITY[n][2]:''};
 
@@ -2432,7 +2467,7 @@ async function passImg(id){const b=st.items.find(i=>i.id===id);if(!b)return;cons
  catch(e){out.innerHTML='<p class="muted">ما قدرت أسوي الصورة الحين، جربي بعد شوي.</p>'}}
 
 /* ---------- quick sheet (plane button) ---------- */
-function openQuick(){renderPasses();$('#qAsk').hidden=!sample;$('#quick').hidden=false;SND.whoosh();buzz(10)}
+function openQuick(){renderPasses();$('#qAsk').hidden=$('#askBtn').hidden;$('#quick').hidden=false;SND.whoosh();buzz(10)}
 
 /* ---------- backup / restore ---------- */
 const once=c=>new Promise(ok=>{let done=false,u=null;const tm=setTimeout(()=>{if(!done){done=true;u?.();ok([])}},9000);u=S.watch(c,r=>{if(done)return;done=true;clearTimeout(tm);setTimeout(()=>u?.(),0);ok(r.map(x=>({...x})))})});
@@ -2513,7 +2548,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]
  if(a==='quick')return openQuick();
  if(a==='closeQ'){$('#quick').hidden=true;return}
  if(a==='goTo'){$('#quick').hidden=true;location.hash=b.dataset.h;if(b.dataset.f)setTimeout(()=>$(b.dataset.f)?.focus(),300);return}
- if(a==='askQ'){$('#quick').hidden=true;$('#sheet').hidden=false;$('#chatQ')?.focus();return}
+ if(a==='askQ'){$('#quick').hidden=true;return openAsk()}
  if(a==='scan')return openScan(b.closest('#f-book')?'form':(id||''));
  if(a==='scanClose')return closeScan();
  if(a==='scanCam')return startCam();
@@ -2667,7 +2702,7 @@ async function gemSample(turns,opts={}){const contents=GEM.toContents(turns),too
 gemSample.json=async(prompt,opts={})=>{const r=await GEM.call({contents:[{role:'user',parts:[{text:prompt}]}],generationConfig:{responseMimeType:'application/json'}},opts.signal);
  const t=GEM.txt(r).replace(/^```(json)?|```$/g,'').trim();try{return JSON.parse(t)}catch(e){throw{code:'invalid_json'}}};
 gemSample.limits=async()=>({webSearch:false});
-function gemInit(){if(!IS_PWA)return;if(GEM.key()){sample=gemSample;ws=false;$('#askBtn').hidden=false}else{if(sample===gemSample)sample=null;$('#askBtn').hidden=true}}
+function gemInit(){if(!IS_PWA)return;if(GEM.key()){sample=gemSample;ws=false}else if(sample===gemSample)sample=null;$('#askBtn').hidden=false;if(typeof aiState==='function')aiState()}
 
 /* ===== free exchange rate in the installed app ===== */
 async function freeRate(t,btn){const c=curOf(t);btn.disabled=true;$('#rateInfo').textContent='أجيب سعر الصرف…';
@@ -2945,6 +2980,28 @@ new MutationObserver(()=>{v8Skins();v8Bar()}).observe(document.documentElement,{
 v8Loader();v8Ambient();v8Bar();v8Net();
 setTimeout(()=>{v8Skins();v8Stagger()},0);
 const _v8at=applyTheme;applyTheme=function(){_v8at();v8Bar()};
+
+/* ===== "اسألي سفراتي": the assistant, one door from everywhere ===== */
+// Inside Claude it runs on her Claude account (free, searches the web, gives sources).
+// In the app on her phone it runs with her own free Google key, or sends her to the Claude version.
+function aiState(){const on=!!sample,off=$('#aiOff');
+ document.querySelectorAll('.aiTile').forEach(b=>b.hidden=!IS_PWA&&!on);
+ if(!off)return;off.hidden=on;$('#aiChips').hidden=!on;$('#f-chat').hidden=!on;$('#chat').hidden=!on;
+ $('#aiSub').textContent=on?(ws?'يبحث بالنت ويعطيك مصادره، ويقترح بس وما يحجز شي':'يقترح بس وما يحجز شي، وما يبحث بالنت فتأكدي من الأسعار والأوقات'):'شغليه مجاناً بخطوة وحدة';
+ if(!on)off.innerHTML=`<div class="card aiOffCard"><h3>يشتغل مجاناً داخل كلود</h3>
+<p class="muted">في نسخة سفراتي على كلود يشتغل بحسابك وما يكلفك شي، ويبحث بالنت ويعطيك مصادره.</p>
+<button type="button" data-act="aiClaude">افتحي سفراتي في كلود</button>
+<p class="muted aiNote">سفراتك هنا محفوظة على جوالك. إذا تبينها هناك: سوي نسخة احتياطية من الإعدادات، ورجّعيها هناك.</p></div>
+<div class="card"><h3>أو شغليه هنا</h3><p class="muted">بمفتاح مجاني من Google AI Studio تحطينه مرة وحدة. يرتب يومك ويقترح أماكن، بس ما يبحث بالنت.</p>
+<button type="button" class="ghost" data-act="aiKey">فعّليه هنا</button></div>`}
+function openAsk(){$('#more').hidden=true;$('#quick').hidden=true;aiState();$('#sheet').hidden=false;SND.pop?.();if(sample)setTimeout(()=>$('#chatQ')?.focus(),50)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const k=b.dataset.act;
+ if(k==='openAsk'){e.preventDefault();return openAsk()}
+ if(k==='aiChip'){e.preventDefault();if(!sample||chatCtl)return;ask(b.dataset.q||b.textContent);return}
+ if(k==='aiClaude'){e.preventDefault();window.open(ARTIFACT_URL,'_blank','noopener');return}
+ if(k==='aiKey'){e.preventDefault();$('#sheet').hidden=true;openSet();setTimeout(()=>{const i=$('#gemKey');if(i){i.scrollIntoView({block:'center',behavior:'smooth'});i.focus()}},350);return}});
+// the Claude version learns whether the assistant is on a moment after start
+setTimeout(aiState,0);setTimeout(aiState,1500);
 
 /* ---------- V8: accounts (Google or guest), personal space, family groups with roles ----------
    Firestore layout (rules in firestore.rules):

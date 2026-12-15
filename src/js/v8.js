@@ -56,3 +56,25 @@ new MutationObserver(()=>{v8Skins();v8Bar()}).observe(document.documentElement,{
 v8Loader();v8Ambient();v8Bar();v8Net();
 setTimeout(()=>{v8Skins();v8Stagger()},0);
 const _v8at=applyTheme;applyTheme=function(){_v8at();v8Bar()};
+
+/* ===== "اسألي سفراتي": the assistant, one door from everywhere ===== */
+// Inside Claude it runs on her Claude account (free, searches the web, gives sources).
+// In the app on her phone it runs with her own free Google key, or sends her to the Claude version.
+function aiState(){const on=!!sample,off=$('#aiOff');
+ document.querySelectorAll('.aiTile').forEach(b=>b.hidden=!IS_PWA&&!on);
+ if(!off)return;off.hidden=on;$('#aiChips').hidden=!on;$('#f-chat').hidden=!on;$('#chat').hidden=!on;
+ $('#aiSub').textContent=on?(ws?'يبحث بالنت ويعطيك مصادره، ويقترح بس وما يحجز شي':'يقترح بس وما يحجز شي، وما يبحث بالنت فتأكدي من الأسعار والأوقات'):'شغليه مجاناً بخطوة وحدة';
+ if(!on)off.innerHTML=`<div class="card aiOffCard"><h3>يشتغل مجاناً داخل كلود</h3>
+<p class="muted">في نسخة سفراتي على كلود يشتغل بحسابك وما يكلفك شي، ويبحث بالنت ويعطيك مصادره.</p>
+<button type="button" data-act="aiClaude">افتحي سفراتي في كلود</button>
+<p class="muted aiNote">سفراتك هنا محفوظة على جوالك. إذا تبينها هناك: سوي نسخة احتياطية من الإعدادات، ورجّعيها هناك.</p></div>
+<div class="card"><h3>أو شغليه هنا</h3><p class="muted">بمفتاح مجاني من Google AI Studio تحطينه مرة وحدة. يرتب يومك ويقترح أماكن، بس ما يبحث بالنت.</p>
+<button type="button" class="ghost" data-act="aiKey">فعّليه هنا</button></div>`}
+function openAsk(){$('#more').hidden=true;$('#quick').hidden=true;aiState();$('#sheet').hidden=false;SND.pop?.();if(sample)setTimeout(()=>$('#chatQ')?.focus(),50)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const k=b.dataset.act;
+ if(k==='openAsk'){e.preventDefault();return openAsk()}
+ if(k==='aiChip'){e.preventDefault();if(!sample||chatCtl)return;ask(b.dataset.q||b.textContent);return}
+ if(k==='aiClaude'){e.preventDefault();window.open(ARTIFACT_URL,'_blank','noopener');return}
+ if(k==='aiKey'){e.preventDefault();$('#sheet').hidden=true;openSet();setTimeout(()=>{const i=$('#gemKey');if(i){i.scrollIntoView({block:'center',behavior:'smooth'});i.focus()}},350);return}});
+// the Claude version learns whether the assistant is on a moment after start
+setTimeout(aiState,0);setTimeout(aiState,1500);

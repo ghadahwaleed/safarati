@@ -107,7 +107,7 @@ async function gemSample(turns,opts={}){const contents=GEM.toContents(turns),too
 gemSample.json=async(prompt,opts={})=>{const r=await GEM.call({contents:[{role:'user',parts:[{text:prompt}]}],generationConfig:{responseMimeType:'application/json'}},opts.signal);
  const t=GEM.txt(r).replace(/^```(json)?|```$/g,'').trim();try{return JSON.parse(t)}catch(e){throw{code:'invalid_json'}}};
 gemSample.limits=async()=>({webSearch:false});
-function gemInit(){if(!IS_PWA)return;if(GEM.key()){sample=gemSample;ws=false;$('#askBtn').hidden=false}else{if(sample===gemSample)sample=null;$('#askBtn').hidden=true}}
+function gemInit(){if(!IS_PWA)return;if(GEM.key()){sample=gemSample;ws=false}else if(sample===gemSample)sample=null;$('#askBtn').hidden=false;if(typeof aiState==='function')aiState()}
 
 /* ===== free exchange rate in the installed app ===== */
 async function freeRate(t,btn){const c=curOf(t);btn.disabled=true;$('#rateInfo').textContent='أجيب سعر الصرف…';

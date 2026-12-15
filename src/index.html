@@ -291,11 +291,12 @@
   <a href="#places" data-v="places"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.5-7-12a7 7 0 0114 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>الأماكن</a>
   <a href="#more" data-v="more" data-act="more"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>المزيد</a>
 </nav>
-<button id="askBtn" type="button" hidden aria-label="اسألي كلود"><svg viewBox="0 0 24 24"><path d="M12 2l2.2 6.3L20.5 10l-6.3 2.2L12 18.5l-2.2-6.3L3.5 10l6.3-1.7zM19 15l.9 2.4 2.1.6-2.1.8L19 21l-.9-2.2-2.1-.8 2.1-.6z"/></svg><span>كلود</span></button>
+<button id="askBtn" type="button" hidden aria-label="اسألي سفراتي"><svg viewBox="0 0 24 24"><path d="M12 2l2.2 6.3L20.5 10l-6.3 2.2L12 18.5l-2.2-6.3L3.5 10l6.3-1.7zM19 15l.9 2.4 2.1.6-2.1.8L19 21l-.9-2.2-2.1-.8 2.1-.6z"/></svg><span>اسألي سفراتي</span></button>
 <div id="fx" role="dialog" aria-label="حركة" hidden></div>
 <div id="more" class="sheet2" hidden><div class="pane2" role="dialog" aria-label="المزيد">
   <div class="grab"></div><div class="row"><h2 style="flex:1;margin:0">المزيد</h2><button class="ghost small" data-act="closeMore" type="button">سكّري</button></div>
   <div class="qacts mores">
+    <button type="button" class="aiTile" data-act="openAsk"><svg viewBox="0 0 24 24"><path d="M12 2l2.2 6.3L20.5 10l-6.3 2.2L12 18.5l-2.2-6.3L3.5 10l6.3-1.7zM19 15l.9 2.4 2.1.6-2.1.8L19 21l-.9-2.2-2.1-.8 2.1-.6z"/></svg>اسألي سفراتي</button>
     <button type="button" data-act="goTo" data-h="#prep"><svg viewBox="0 0 24 24"><rect x="4" y="7" width="16" height="13" rx="2"/><path d="M9 7V4h6v3M4 12h16"/></svg>التجهيز</button>
     <button type="button" data-act="goTo" data-h="#closet"><svg viewBox="0 0 24 24"><path d="M8 4l4 2 4-2 4 3-2 4-2-1v10H8V10l-2 1-2-4z"/></svg>الدولاب</button>
     <button type="button" data-act="goTo" data-h="#money"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="13" rx="2"/><circle cx="12" cy="12.5" r="3"/></svg>المصاريف</button>
@@ -309,7 +310,7 @@
   <div class="qacts">
     <button type="button" data-act="scan" data-id=""><svg viewBox="0 0 24 24"><path d="M3 8V5a2 2 0 012-2h3M16 3h3a2 2 0 012 2v3M21 16v3a2 2 0 01-2 2h-3M8 21H5a2 2 0 01-2-2v-3M7 12h10"/></svg>امسحي تذكرة</button>
     <button type="button" data-act="goTo" data-h="#book"><svg viewBox="0 0 24 24"><path d="M3 8a2 2 0 002-2h14a2 2 0 002 2v2a2 2 0 000 4v2a2 2 0 00-2 2H5a2 2 0 00-2-2v-2a2 2 0 000-4z"/></svg>كل الحجوزات</button>
-    <button type="button" data-act="askQ" id="qAsk" hidden><svg viewBox="0 0 24 24"><path d="M12 2l2.2 6.3L20.5 10l-6.3 2.2L12 18.5l-2.2-6.3L3.5 10l6.3-1.7z"/></svg>اسألي المساعد</button>
+    <button type="button" data-act="askQ" id="qAsk" hidden><svg viewBox="0 0 24 24"><path d="M12 2l2.2 6.3L20.5 10l-6.3 2.2L12 18.5l-2.2-6.3L3.5 10l6.3-1.7z"/></svg>اسألي سفراتي</button>
   </div>
   <h3 style="margin-top:14px">البوردنق باس</h3>
   <div id="passList" class="passes"></div>
@@ -330,11 +331,17 @@
 <div id="inst" hidden></div>
 <div id="welcome" hidden role="dialog" aria-label="أهلاً"></div>
 <div id="famSheet" class="sheet2" hidden><div class="pane2" role="dialog" aria-label="الحساب والعايلة"><div class="grab"></div><div class="row"><h2 style="flex:1;margin:0">الحساب والعايلة</h2><button class="ghost small" data-act="closeFam" type="button">سكّري</button></div><div id="famBody"></div></div></div>
-<div id="sheet" hidden><div class="pane">
-  <div class="row"><h2 style="flex:1;margin:0">كلود معك</h2><button class="ghost small" id="closeSheet" type="button">سكّري</button></div>
-  <p class="muted">قولي مثلاً: صحيت الساعة ١٠ رتّب يومي، أو وين أتعشى قريب من القلعة؟ كلود يقترح بس وما يحجز شي.</p>
-  <div id="chat"></div>
-  <form id="f-chat" class="row" style="margin:6px 0 0"><input id="chatQ" placeholder="اكتبي لكلود" style="flex:1" required autocomplete="off"><button id="chatSend">أرسلي</button><button class="ghost" id="chatStop" type="button" hidden>وقّفي</button></form>
+<div id="sheet" hidden><div class="pane" role="dialog" aria-label="اسألي سفراتي">
+  <div class="row aiHead"><span class="aiOrb" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2l2.2 6.3L20.5 10l-6.3 2.2L12 18.5l-2.2-6.3L3.5 10l6.3-1.7z"/></svg></span><div style="flex:1"><h2 style="margin:0">اسألي سفراتي</h2><small class="muted" id="aiSub">مساعدك في السفرة، يقترح بس وما يحجز شي</small></div><button class="ghost small" id="closeSheet" type="button">سكّري</button></div>
+  <div id="aiOff" hidden></div>
+  <div id="chat"><div class="msg cl aiHello">هلا! قولي مثلاً: صحيت الساعة ١٠ رتّب يومي، أو وين أتعشى قريب من القلعة؟</div></div>
+  <div class="aiChips" id="aiChips">
+    <button type="button" class="chip" data-act="aiChip" data-q="رتّب لي يومي اليوم حسب خطتي، وخل الأماكن القريبة من بعض ورا بعض">رتّب يومي</button>
+    <button type="button" class="chip" data-act="aiChip" data-q="اقترح لي مطاعم حلال حلوة قريبة من خطتي اليوم، مع السعر والتقييم">مطاعم حلال قريبة</button>
+    <button type="button" class="chip" data-act="aiChip" data-q="وش ألبس بكرة حسب الطقس والأماكن اللي في خطتي؟">وش ألبس بكرة؟</button>
+    <button type="button" class="chip" data-act="aiChip" data-q="وش الأشياء اللي لازم ما تفوتني في هالسفرة؟">وش ما يفوتني؟</button>
+  </div>
+  <form id="f-chat" class="row" style="margin:6px 0 0"><input id="chatQ" placeholder="اكتبي سؤالك…" style="flex:1" required autocomplete="off"><button id="chatSend">أرسلي</button><button class="ghost" id="chatStop" type="button" hidden>وقّفي</button></form>
 </div></div>
 
 <script>

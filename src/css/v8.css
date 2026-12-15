@@ -270,3 +270,31 @@ input[type=file]{display:block;width:100%;margin-top:6px;padding:8px;border:1px 
 input[type=file]::file-selector-button{font:inherit;font-weight:700;margin-inline-end:10px;padding:8px 16px;border:0;border-radius:999px;background:var(--grad);color:var(--onAcc);cursor:pointer}
 /* horizontal strips scroll by touch, no visible bar */
 .scroll{scrollbar-width:none;-ms-overflow-style:none}.scroll::-webkit-scrollbar{display:none}
+
+/* ---------- اسألي سفراتي ---------- */
+#askBtn span{font-family:var(--fontB);font-weight:700;font-size:13px;color:#fff}
+#askBtn{display:inline-flex;align-items:center;gap:6px}
+#askBtn[hidden]{display:none}
+.aiHead{align-items:center;gap:10px;margin-bottom:8px}
+.aiOrb{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;flex:none;background:conic-gradient(from 180deg,var(--acc),var(--acc2),var(--acc3,var(--acc)),var(--acc));box-shadow:0 8px 20px -8px var(--acc)}
+.aiOrb svg{width:20px;height:20px;fill:#fff}
+@media(prefers-reduced-motion:no-preference){.aiOrb{animation:orb 8s linear infinite}}
+#sheet #chat{flex:1;overflow:auto;padding:4px 2px}
+#sheet #chat[hidden]{display:none}
+#sheet .msg{border-radius:20px;line-height:1.7}
+#sheet .msg.me{background:var(--grad)!important;color:var(--onAcc)!important;border-end-end-radius:6px}
+#sheet .msg.cl{background:var(--glass)!important;color:var(--ink);border:1px solid var(--line);border-end-start-radius:6px;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+#sheet .msg.cl p.muted{margin:8px 0 0;font-size:12px}
+.aiChips{display:flex;gap:8px;overflow-x:auto;padding:6px 0 2px;scrollbar-width:none}
+.aiChips[hidden],#f-chat[hidden]{display:none}
+.aiChips::-webkit-scrollbar{display:none}
+.aiChips .chip{flex:none;min-height:38px;padding:8px 14px;font-size:13px}
+#aiOff{overflow:auto;display:grid;gap:12px;padding:4px 0}
+#aiOff[hidden]{display:none}
+#aiOff .card{margin:0}
+#aiOff button{width:100%;min-height:48px;margin-top:6px}
+.aiOffCard{border-color:color-mix(in srgb,var(--acc) 55%,transparent)!important}
+.aiNote{font-size:12px;margin:10px 0 0}
+.mores .aiTile{background:var(--grad)!important;color:var(--onAcc)!important;border:0!important}
+.mores .aiTile svg{fill:currentColor;stroke:none}
+.mores .aiTile[hidden]{display:none}
