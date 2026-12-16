@@ -38,7 +38,7 @@ window.__build=async(data,name,X,Y)=>{
   if(hasKids)for(const k of n.kids)await make(k,node,n.x,n.y,false);
   return node}
  // root body: children directly into S
- for(const k of data.root.kids||[])await make(k,S,0,0,false);
+ for(const k of data.root.kids||[])await make(k,S,0,data.sy||0,false);
  // hoist fixed elements (positions are viewport-based)
  let nf=0;for(const f of fixed){const nd=await make(f,S,0,0,true);if(nd)nf++}
  S.overflowDirection='VERTICAL';S.numberOfFixedChildren=nf;
