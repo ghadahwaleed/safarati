@@ -3911,10 +3911,29 @@ const a8Show=c=>String(c||'').replace(/^(.{5})(.{5})$/,'$1-$2');
 const a8Norm=s=>String(s||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
 const a8Id=()=>{const a=new Uint8Array(15);crypto.getRandomValues(a);return[...a].map(n=>n.toString(36).padStart(2,'0')).join('').slice(0,24)};
 
+
+/* ---------- Google sign-in for the iPhone app: Google refuses embedded web views, so the app opens this page in a real Safari sheet
+   (ASWebAuthenticationSession), we sign in there, hand the short-lived Google ID token back to the app through its own dibra:// link,
+   and the app signs Firebase in with it. The Safari copy signs itself out straight away. ---------- */
+const IN_APP=/DibraApp/.test(navigator.userAgent)&&!!window.webkit?.messageHandlers?.dibra;
+window.dibraGoogle=async(t,err)=>{const o=$('#a8out')||$('#a8sOut');A8.busy=false;if(err||!t){if(o)o.textContent=err==='cancel'?'سكّرتي نافذة قوقل قبل ما تخلص.':'ما كمل الدخول بقوقل، جربي مرة ثانية.';return}
+ try{await a8Init();const fb=window.firebase;await A8.auth.signInWithCredential(fb.auth.GoogleAuthProvider.credential(String(t)));LS.set('tp-acct','google');
+  const loc=await a8LocalCount();if(loc&&!LS.get('tp-pushed8',0)){LS.set('tp-sync-push',1);LS.set('tp-pushed8',1)}history.replaceState(null,'',location.pathname+'#home');location.reload()}
+ catch(e){if(o)o.textContent='قوقل ما قبل الدخول، جربي مرة ثانية.'}};
+async function gauthBridge(s){
+ document.body.innerHTML='<div style="min-height:100vh;display:grid;place-items:center;text-align:center;padding:24px;font-family:system-ui;background:#0d1326;color:#fff"><div><h2 style="margin:0 0 6px;font-size:1.6rem">دِبرة</h2><p id="gbMsg" style="opacity:.8;margin:0 0 18px">الدخول بحساب قوقل للتطبيق</p><button id="gbGo" style="font:inherit;font-weight:600;padding:14px 26px;border-radius:999px;border:0;background:#fff;color:#111">المتابعة بحساب قوقل</button><p style="opacity:.5;font-size:.8rem;margin-top:16px">بعد ما تختارين الحساب ترجعين للتطبيق تلقائياً.</p></div></div>';
+ const say=m=>{const e=document.getElementById('gbMsg');if(e)e.textContent=m},back=p=>location.replace('dibra://auth?'+new URLSearchParams({s,...p}));
+ try{await a8Init()}catch(e){say('ما قدرت أجهز الدخول.');return back({e:'fail'})}
+ const r=A8.redir;if(r&&r.credential&&r.credential.idToken){const t=r.credential.idToken;try{await A8.auth.signOut()}catch(e){}say('تم، أرجعك للتطبيق…');return back({t})}
+ document.getElementById('gbGo').onclick=async()=>{const fb=window.firebase,p=new fb.auth.GoogleAuthProvider();p.setCustomParameters({prompt:'select_account'});say('أفتح قوقل…');
+  try{const res=await A8.auth.signInWithPopup(p);const t=res?.credential?.idToken;try{await A8.auth.signOut()}catch(e){}if(!t)return back({e:'fail'});say('تم، أرجعك للتطبيق…');back({t})}
+  catch(e){if(['auth/popup-blocked','auth/operation-not-supported-in-this-environment'].includes(e?.code)){try{await A8.auth.signInWithRedirect(p);return}catch(_){}}
+   if(e?.code==='auth/popup-closed-by-user'||e?.code==='auth/cancelled-popup-request'){say('سكّرتي نافذة قوقل. اضغطي مرة ثانية أو ارجعي للتطبيق.');return}say('ما كمل الدخول.');back({e:'fail'})}}}
+
 async function a8Init(){if(!A8.cfg)return null;await lib('fbApp');await lib('fbAuth');await lib('fbStore');
  const fb=window.firebase,app=fb.apps.length?fb.app():fb.initializeApp(A8.cfg);A8.auth=fb.auth(app);
  try{await A8.auth.setPersistence(fb.auth.Auth.Persistence.LOCAL)}catch(e){}
- try{await A8.auth.getRedirectResult()}catch(e){}
+ try{A8.redir=await A8.auth.getRedirectResult()}catch(e){A8.redirErr=e}
  A8.user=await new Promise(ok=>{const off=A8.auth.onAuthStateChanged(x=>{off();ok(x)})});return A8.auth}
 
 
@@ -4011,7 +4030,9 @@ async function a8Reset(){const o=$('#a8out'),em=$('#a8em').value.trim();if(!em){
  try{await a8Init();await A8.auth.sendPasswordResetEmail(em);o.textContent='أرسلت لك رابط تغيير كلمة المرور على الإيميل.'}catch(e){o.textContent=e?.code==='auth/invalid-email'?'الإيميل مو مكتوب صح.':'ما قدرت أرسل الرابط، الإيميل يحتاج تأكد.'}}
 async function a8Google(){const o=$('#a8out')||$('#a8sOut');a8KeepCode?.();
  if(!A8.cfg){if(o)o.textContent='الدخول بقوقل يحتاج تجهيز مشروع Firebase المجاني مرة وحدة. فتحت لك الخطوات.';setTimeout(()=>{a8Guest(true);openFam()},900);return}
- if(A8.busy)return;A8.busy=true;if(o)o.textContent='أفتح قوقل…';
+ if(A8.busy)return;
+ if(IN_APP){A8.busy=true;if(o)o.textContent='أفتح قوقل في نافذة سفاري…';try{window.webkit.messageHandlers.dibra.postMessage({gauth:1})}catch(e){A8.busy=false}setTimeout(()=>{A8.busy=false},4000);return}
+ A8.busy=true;if(o)o.textContent='أفتح قوقل…';
  try{await a8Init();const fb=window.firebase,p=new fb.auth.GoogleAuthProvider();p.setCustomParameters({prompt:'select_account'});
   try{await A8.auth.signInWithPopup(p)}catch(e){if(['auth/popup-blocked','auth/operation-not-supported-in-this-environment','auth/cancelled-popup-request','auth/web-storage-unsupported'].includes(e?.code)){LS.set('tp-acct','google');await A8.auth.signInWithRedirect(p);return}throw e}
   LS.set('tp-acct','google');
@@ -4382,6 +4403,7 @@ async function tripIdeas(id){const t=st.trips.find(x=>x.id===id);if(!t)return;
  catch(e){ban.innerHTML=`<span>${esc(e?.code==='empty'?'ما لقيت اقتراحات واضحة، جربي من صفحة الأماكن.':aiMsg(e))}</span><button type="button" class="x" onclick="this.parentElement.hidden=true">×</button>`;setTimeout(()=>ban.hidden=true,7000)}}
 
 /* ---------- start ---------- */
+{const gb=new URLSearchParams(location.search).get('gauth');if(gb&&/^[A-Za-z0-9]{16,64}$/.test(gb)){gauthBridge(gb);throw new Error('gauth bridge page')}}
 applyTheme();tpInit();
 if(!ME)saveMe({name:'',g:'f',skin:'sama',id:Math.random().toString(36).slice(2,10)});
 route();render();a8Gate();startReword();gemInit();
