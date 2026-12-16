@@ -3689,19 +3689,19 @@ function a8Gate(){if(!IS_PWA||A8.mode)return;let g=$('#v8auth');if(!g){g=documen
  const jc=LS.get('tp-join8','');
  g.innerHTML=`<div class="art"></div>
 <div class="box"><div class="brand lg">${LOGO_BIG}<span>من ديرة لديرة، ودّع الحيرة</span></div>
-<div class="panel"><h3 style="margin:0 0 12px">ادخلي لحسابك</h3>
-<button class="gbtn" data-act="a8google">${GLOGO}<span>كملي بحساب قوقل</span></button>
+<div class="panel"><h3 style="margin:0 0 12px">الدخول للحساب</h3>
+<button class="gbtn" data-act="a8google">${GLOGO}<span>المتابعة بحساب قوقل</span></button>
 <div class="orl"><span>أو بالإيميل</span></div>
 <div class="seg acseg"><button type="button" class="sel" data-act="a8tab" data-k="in">عندي حساب</button><button type="button" data-act="a8tab" data-k="up">حساب جديد</button></div>
 <form id="a8form" class="a8form" autocomplete="on">
 <input id="a8nm" placeholder="اسمك" autocomplete="given-name" maxlength="30" data-raw hidden>
 <input id="a8em" type="email" placeholder="الإيميل" autocomplete="email" inputmode="email" dir="ltr" required data-raw>
 <input id="a8pw" type="password" placeholder="كلمة المرور (١٠ خانات فيها حروف صغيرة ورقم)" autocomplete="current-password" minlength="10" dir="ltr" required data-raw>
-<button type="submit" id="a8sub">ادخلي</button>
-<button type="button" class="linkb" data-act="a8reset">نسيتي كلمة المرور؟</button></form>
-<details class="joincode"${jc?' open':''}><summary>عندك رمز دعوة لرحلة؟</summary><input id="a8code" placeholder="مثل: ABCDE-23456" autocomplete="off" dir="ltr" value="${esc(jc?a8Show(jc):'')}" data-raw><p class="muted" style="margin:6px 0 0;font-size:13px">اكتبيه وبعدين ادخلي، وتنضمين للرحلة على طول.</p></details>
-${A8.cfg?'':'<button class="ghost" style="width:100%;margin-top:10px" data-act="a8guest">كملي على هالجهاز بس</button>'}
-<p class="muted" id="a8out" role="status" aria-live="polite"></p><p class="muted small2">بدخولك توافقين على <button type="button" class="linkb" data-act="privacy">سياسة الخصوصية</button></p></div><p class="muted copy">${COPY}</p></div>`;g.hidden=false;
+<button type="submit" id="a8sub">دخول</button>
+<button type="button" class="linkb" data-act="a8reset">استعادة كلمة المرور</button></form>
+<details class="joincode"${jc?' open':''}><summary>عندك رمز دعوة لرحلة؟</summary><input id="a8code" placeholder="مثل: ABCDE-23456" autocomplete="off" dir="ltr" value="${esc(jc?a8Show(jc):'')}" data-raw><p class="muted" style="margin:6px 0 0;font-size:13px">بعد الرمز والدخول، الانضمام للرحلة يصير على طول.</p></details>
+${A8.cfg?'':'<button class="ghost" style="width:100%;margin-top:10px" data-act="a8guest">الاستخدام على هالجهاز بس</button>'}
+<p class="muted" id="a8out" role="status" aria-live="polite"></p><p class="muted small2">الدخول يعني الموافقة على <button type="button" class="linkb" data-act="privacy">سياسة الخصوصية</button></p></div><p class="muted copy">${COPY}</p></div>`;g.hidden=false;
  $('#a8form').onsubmit=e=>{e.preventDefault();a8Email()};
  const t=st.trips[0]||null,c=t?((t.stays||[])[0]?.city||t.city):'Edinburgh';
  Promise.resolve().then(()=>cityPhoto(t,c)).then(p=>{if(p?.src)g.querySelector('.art').style.setProperty('--photo',`url("${p.src}")`)}).catch(()=>{})}
@@ -3710,18 +3710,18 @@ ${A8.cfg?'':'<button class="ghost" style="width:100%;margin-top:10px" data-act="
 function a8KeepCode(){const c=a8Norm($('#a8code')?.value);if(c.length===10)LS.set('tp-join8',c);return c}
 async function a8Email(){const o=$('#a8out'),up=!$('#a8nm').hidden,em=$('#a8em').value.trim(),pw=$('#a8pw').value,nm=$('#a8nm').value.trim();
  if(!A8.cfg){o.textContent='الحسابات تحتاج تجهيز Firebase مرة وحدة من المزيد.';return}
- if(up&&!nm){o.textContent='اكتبي اسمك عشان نرحب فيك';$('#a8nm').focus();return}
+ if(up&&!nm){o.textContent='نحتاج الاسم عشان نرحّب فيك';$('#a8nm').focus();return}
  if(A8.busy)return;A8.busy=true;a8KeepCode();o.textContent=up?'أسوي حسابك…':'أدخلك…';
  try{await a8Init();let c;
   if(up){c=await A8.auth.createUserWithEmailAndPassword(em,pw);try{await c.user.updateProfile({displayName:nm})}catch(e){}if(!ME?.name)saveMe({name:nm})}
   else c=await A8.auth.signInWithEmailAndPassword(em,pw);
-  if(!c.user.emailVerified){try{await c.user.sendEmailVerification()}catch(e){}await A8.auth.signOut();A8.busy=false;o.textContent='أرسلت لك رابط تأكيد على إيميلك. افتحيه وبعدين ادخلي هنا مرة ثانية. ما نفتح الحساب قبل التأكيد عشان ما أحد يستخدم إيميل غيره.';return}
+  if(!c.user.emailVerified){try{await c.user.sendEmailVerification()}catch(e){}await A8.auth.signOut();A8.busy=false;o.textContent='أرسلنا رابط تأكيد على الإيميل. بعد فتحه، الدخول من هنا مرة ثانية. ما نفتح الحساب قبل التأكيد عشان ما أحد يستخدم إيميل غيره.';return}
   LS.set('tp-acct','google');const loc=await a8LocalCount();if(loc&&!LS.get('tp-pushed8',0)){LS.set('tp-sync-push',1);LS.set('tp-pushed8',1)}
   history.replaceState(null,'',location.pathname+'#home');location.reload()}
- catch(e){A8.busy=false;const m={'auth/email-already-in-use':'هالإيميل له حساب من قبل، اختاري «عندي حساب».','auth/invalid-email':'الإيميل مو مكتوب صح.','auth/weak-password':'كلمة المرور لازم ١٠ خانات أو أكثر، فيها حروف إنجليزية صغيرة ورقم.','auth/password-does-not-meet-requirements':'كلمة المرور لازم ١٠ خانات أو أكثر، فيها حروف إنجليزية صغيرة ورقم.','auth/wrong-password':'كلمة المرور غلط.','auth/invalid-credential':'الإيميل أو كلمة المرور غلط.','auth/invalid-login-credentials':'الإيميل أو كلمة المرور غلط.','auth/user-not-found':'ما لقيت حساب بهالإيميل، اختاري «حساب جديد».','auth/too-many-requests':'محاولات كثير، جربي بعد شوي.','auth/operation-not-allowed':'الدخول بالإيميل مو مفعّل في Firebase للحين.','auth/network-request-failed':'النت مقطوع، جربي مرة ثانية.'};
-  o.textContent=m[e?.code]||'ما ضبط الدخول، جربي مرة ثانية.'}}
-async function a8Reset(){const o=$('#a8out'),em=$('#a8em').value.trim();if(!em){o.textContent='اكتبي إيميلك فوق وبعدين اضغطي «نسيتي كلمة المرور؟»';$('#a8em').focus();return}
- try{await a8Init();await A8.auth.sendPasswordResetEmail(em);o.textContent='أرسلت لك رابط تغيير كلمة المرور على الإيميل.'}catch(e){o.textContent=e?.code==='auth/invalid-email'?'الإيميل مو مكتوب صح.':'ما قدرت أرسل الرابط، تأكدي من الإيميل.'}}
+ catch(e){A8.busy=false;const m={'auth/email-already-in-use':'هالإيميل له حساب من قبل، الأفضل اختيار «عندي حساب».','auth/invalid-email':'الإيميل مو مكتوب صح.','auth/weak-password':'كلمة المرور لازم ١٠ خانات أو أكثر، فيها حروف إنجليزية صغيرة ورقم.','auth/password-does-not-meet-requirements':'كلمة المرور لازم ١٠ خانات أو أكثر، فيها حروف إنجليزية صغيرة ورقم.','auth/wrong-password':'كلمة المرور غلط.','auth/invalid-credential':'الإيميل أو كلمة المرور غلط.','auth/invalid-login-credentials':'الإيميل أو كلمة المرور غلط.','auth/user-not-found':'ما لقيت حساب بهالإيميل، الأفضل اختيار «حساب جديد».','auth/too-many-requests':'محاولات كثير، المحاولة بعد شوي.','auth/operation-not-allowed':'الدخول بالإيميل مو مفعّل في Firebase للحين.','auth/network-request-failed':'النت مقطوع، المحاولة مرة ثانية بعد ما يرجع.'};
+  o.textContent=m[e?.code]||'ما ضبط الدخول، المحاولة مرة ثانية.'}}
+async function a8Reset(){const o=$('#a8out'),em=$('#a8em').value.trim();if(!em){o.textContent='الإيميل فوق أول، وبعدها «استعادة كلمة المرور».';$('#a8em').focus();return}
+ try{await a8Init();await A8.auth.sendPasswordResetEmail(em);o.textContent='أرسلت لك رابط تغيير كلمة المرور على الإيميل.'}catch(e){o.textContent=e?.code==='auth/invalid-email'?'الإيميل مو مكتوب صح.':'ما قدرت أرسل الرابط، الإيميل يحتاج تأكد.'}}
 async function a8Google(){const o=$('#a8out')||$('#a8sOut');a8KeepCode?.();
  if(!A8.cfg){if(o)o.textContent='الدخول بقوقل يحتاج تجهيز مشروع Firebase المجاني مرة وحدة. فتحت لك الخطوات.';setTimeout(()=>{a8Guest(true);openFam()},900);return}
  if(A8.busy)return;A8.busy=true;if(o)o.textContent='أفتح قوقل…';
@@ -3730,7 +3730,7 @@ async function a8Google(){const o=$('#a8out')||$('#a8sOut');a8KeepCode?.();
   LS.set('tp-acct','google');
   const loc=await a8LocalCount();if(loc&&!LS.get('tp-pushed8',0)){LS.set('tp-sync-push',1);LS.set('tp-pushed8',1)}
   history.replaceState(null,'',location.pathname+'#home');location.reload()}
- catch(e){A8.busy=false;if(o)o.textContent=e?.code==='auth/unauthorized-domain'?'قوقل رفض هذا الرابط. لازم يضاف ghadahwaleed.github.io بالنطاقات المسموحة في Firebase.':e?.code==='auth/popup-closed-by-user'?'سكرتي نافذة قوقل قبل ما تخلص. جربي مرة ثانية.':'ما قدرت أفتح قوقل هنا. جربي من سفاري نفسه، أو كملي كضيفة الحين.'}}
+ catch(e){A8.busy=false;if(o)o.textContent=e?.code==='auth/unauthorized-domain'?'قوقل رفض هذا الرابط. لازم يضاف ghadahwaleed.github.io بالنطاقات المسموحة في Firebase.':e?.code==='auth/popup-closed-by-user'?'نافذة قوقل تسكّرت قبل ما تخلص. المحاولة مرة ثانية.':'ما قدرت أفتح قوقل هنا. الأفضل من سفاري نفسه، أو الاستخدام على هالجهاز بس الحين.'}}
 async function a8LocalCount(){let d=null;try{d=await KV.get('tp-local')}catch(e){}if(!d||!Object.keys(d).length)d=LS.get('tp-local',{});return Object.keys(d?.trips||{}).length}
 function a8Guest(keep){LS.set('tp-acct','guest');A8.mode='guest';const g=$('#v8auth');if(g){g.hidden=true}}
 async function a8OutAll(){const o=$('#a8allOut');if(!confirm('أكيد؟ بيطلع حسابك من كل الأجهزة، وهذا الجهاز معها.'))return;
@@ -3923,7 +3923,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-act^
  try{
  if(k==='a8google')return a8Google();
  if(k==='a8guest')return a8Guest();
- if(k==='a8tab'){const up=b.dataset.k==='up';b.parentElement.querySelectorAll('button').forEach(x=>x.classList.toggle('sel',x===b));$('#a8nm').hidden=!up;$('#a8sub').textContent=up?'سوي حسابي':'ادخلي';$('#a8pw').autocomplete=up?'new-password':'current-password';$('#a8out').textContent='';return}
+ if(k==='a8tab'){const up=b.dataset.k==='up';b.parentElement.querySelectorAll('button').forEach(x=>x.classList.toggle('sel',x===b));$('#a8nm').hidden=!up;$('#a8sub').textContent=up?'إنشاء حساب':'دخول';$('#a8pw').autocomplete=up?'new-password':'current-password';$('#a8out').textContent='';return}
  if(k==='a8reset')return a8Reset();
  if(k==='a8out')return a8Out();
  if(k==='a8outAll')return a8OutAll();
