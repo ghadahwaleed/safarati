@@ -9,7 +9,7 @@ document.head.prepend(m);var r=document.createElement('meta');r.name='referrer';
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#120c2e">
 
-<title>سفراتي</title>
+<title>دِبرة</title>
 <meta name="claude:search" content="مخطط سفر شخصي بالعربي للجوال: قائمة السفرات والدول اللي زرتها، وخطة يومية لكل سفرة مع روابط خرائط جوجل، ومهام وقائمة الشنطة الصغيرة والكبيرة والمستندات والطقس، ومصاريف وتقييمات مطاعم بالصور وأفكار لقطات الفلوق. فيه مساعد كلود يرتب اليوم ويقترح أماكن قريبة. Travel planner, trip itinerary, packing list, expense tracker.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Readex+Pro:wght@500;700&display=swap" rel="stylesheet">
@@ -1340,13 +1340,13 @@ button.cty,.cty{color:var(--ink)!important;background:var(--card)!important;box-
 </style>
 </head>
 <body>
-<header class="top"><span class="logo" aria-hidden="true"><svg viewBox="0 0 32 32"><rect width="32" height="32" rx="9" class="lg-bg"/><path class="lg-rt" d="M6 24c5-1 8-4 10-8s5-7 10-8" fill="none" stroke-width="1.6" stroke-dasharray="2.2 2.4" stroke-linecap="round"/><path class="lg-pl" d="M9.5 15.6l4.6-1 3-5c.4-.7 1.5-.4 1.4.4l-.8 4.2 3.7-.8c.7-.1 1.1.7.5 1.1l-2.4 1.6-6.4 2-4-1z"/><circle class="lg-dt" cx="6" cy="24" r="1.8"/></svg></span><b>سفراتي</b><span id="topTrip">جاري التحميل…</span><button id="themeBtn" class="snd" type="button" aria-label="الشكل"></button><button id="sndBtn" class="snd" type="button" aria-label="الصوت"></button><button id="setBtn" class="snd" type="button" aria-label="الإعدادات والنسخة الاحتياطية"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1"/></svg></button></header>
+<header class="top"><span class="logo" aria-hidden="true"><svg viewBox="0 0 32 32"><rect width="32" height="32" rx="9" class="lg-bg"/><path class="lg-rt" d="M6 24c5-1 8-4 10-8s5-7 10-8" fill="none" stroke-width="1.6" stroke-dasharray="2.2 2.4" stroke-linecap="round"/><path class="lg-pl" d="M9.5 15.6l4.6-1 3-5c.4-.7 1.5-.4 1.4.4l-.8 4.2 3.7-.8c.7-.1 1.1.7.5 1.1l-2.4 1.6-6.4 2-4-1z"/><circle class="lg-dt" cx="6" cy="24" r="1.8"/></svg></span><b>دِبرة</b><span id="topTrip">جاري التحميل…</span><button id="themeBtn" class="snd" type="button" aria-label="الشكل"></button><button id="sndBtn" class="snd" type="button" aria-label="الصوت"></button><button id="setBtn" class="snd" type="button" aria-label="الإعدادات والنسخة الاحتياطية"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1"/></svg></button></header>
 <div class="contrail" id="contrail" aria-hidden="true"><i></i></div>
 <div id="toast" role="status" aria-live="polite"></div>
 
 <main>
 <section id="v-home" class="view">
-  <div class="band hero" id="dash"><h1>سفراتي</h1><p class="sub">جاري تحميل سفراتك…</p></div>
+  <div class="band hero" id="dash"><h1>دِبرة</h1><p class="sub">جاري تحميل سفراتك…</p></div>
   <div class="band">
     <div class="note" id="dbNote"></div>
     <div id="dashBody" class="dgrid"></div>
@@ -2307,7 +2307,7 @@ function homeList(t,ph,d,now){
 function wxPill(t,d){const w=wxFor(t,d);return `<button class="wxpill" type="button" data-act="wxToggle" aria-expanded="${!!st.wxOpen}" aria-label="الطقس، اضغطي تشوفين كل الأيام">${w?WXI[iconOf(w)]+`<b>${Math.round(w.hi)}°</b>`:'<b>الطقس</b>'}</button>`}
 function renderDash(){
  const t=trip(),h=$('#dash'),body=$('#dashBody');
- if(!st.loaded){h.innerHTML='<h1>سفراتي</h1><p class="sub">جاري تحميل سفراتك…</p>'+scene();body.innerHTML='';return}
+ if(!st.loaded){h.innerHTML='<h1>دِبرة</h1><p class="sub">جاري تحميل سفراتك…</p>'+scene();body.innerHTML='';return}
  if(!t){h.innerHTML=hiLine()+'<h1>وين السفرة الجاية؟</h1><p class="sub">أضيفي أول سفرة تحت، وبعدها يصير عندك داشبورد كامل لها.</p>'+scene();body.innerHTML='';return}
  const now=NOW(t),ph=phase(t,now),d=curD(t,now),dz=destTz(t),away=dz!==HOME_TZ&&['air','arrive','trip','last','airback'].includes(ph);
  skyFor(h,t,ph,now,d);h.innerHTML=SKY+`<div class="row hrow"><span class="ph-chip">${esc(PHN[ph])}</span><span class="sub" style="flex:1">${esc(t.country||'')}${away?' · الساعة هناك '+esc(tzClock(now,dz)):''}</span>${wxPill(t,d)}</div>
@@ -3114,15 +3114,15 @@ function renderSet(){const lb=LS.get('tp-lastbk',0),o=[meCard()];
  else o.push(`<div class="card"><h3>التطبيق المستقل</h3><p class="muted">نفس التطبيق تقدرين تثبتينه على الآيفون وتشاركينه مع أهلك مجاناً. الملفات والخطوات جاهزة في ملف safarati.zip. بعد ما تثبتينه، سوي نسخة احتياطية هنا ورجعيها هناك.</p></div>`);
  if(IS_PWA&&A8.mode==='google'&&A8.fs)o.push(`<div class="card" id="allowCard" hidden><h3>العايلة المسموح لها</h3><p class="muted">بس الإيميلات اللي هنا تقدر تحفظ أو تنضم. ضيفي إيميل الشخص قبل ما ترسلين له الدعوة.</p><div class="row"><input id="alEm" type="email" dir="ltr" placeholder="name@example.com" style="flex:1" data-raw><button class="small" data-act="alAdd">أضيفي</button></div><ul id="alList" class="check"></ul><p class="muted" id="alOut" role="status"></p></div>`);
  o.push(`<div class="card"><h3>خصوصيتك وحسابك</h3><p class="muted">بياناتك لك، تقدرين تنزلين نسخة منها أو تحذفينها بأي وقت.</p><div class="row"><button class="small ghost" data-act="privacy">سياسة الخصوصية</button>${IS_PWA&&A8.mode==='google'?'<button class="small ghost danger" data-act="delAcct">احذفي حسابي وبياناتي</button>':''}</div><div id="delBox"></div></div>`);
- o.push(`<p class="muted copy">سفراتي · الإصدار ٩<br>${COPY}</p>`);
+ o.push(`<p class="muted copy">دِبرة · الإصدار ٩<br>${COPY}</p>`);
  $('#setBody').innerHTML=o.join('')}
 
 /* ---------- install banner ---------- */
 let DEFER=null;
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();DEFER=e;instBanner()});
 function instBanner(){if(!IS_PWA||STANDALONE||LS.get('tp-inst-x',0)>Date.now())return;const el=$('#inst');if(!el)return;
- if(IS_IOS)el.innerHTML=`<div class="ib"><svg viewBox="0 0 24 24"><path d="M12 3v12M8 7l4-4 4 4M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7"/></svg><div><b>ثبتي سفراتي على جوالك</b><small>اضغطي زر المشاركة تحت، بعدها «إضافة إلى الشاشة الرئيسية».</small></div><button class="x" data-act="instX">لاحقاً</button></div>`;
- else if(DEFER)el.innerHTML=`<div class="ib"><svg viewBox="0 0 24 24"><path d="M12 3v12M8 11l4 4 4-4M5 19h14"/></svg><div><b>ثبتي سفراتي</b><small>يصير تطبيق على الشاشة الرئيسية ويشتغل بدون نت.</small></div><button class="small" data-act="instGo">ثبتيه</button><button class="x" data-act="instX">لاحقاً</button></div>`;
+ if(IS_IOS)el.innerHTML=`<div class="ib"><svg viewBox="0 0 24 24"><path d="M12 3v12M8 7l4-4 4 4M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7"/></svg><div><b>ثبتي دِبرة على جوالك</b><small>اضغطي زر المشاركة تحت، بعدها «إضافة إلى الشاشة الرئيسية».</small></div><button class="x" data-act="instX">لاحقاً</button></div>`;
+ else if(DEFER)el.innerHTML=`<div class="ib"><svg viewBox="0 0 24 24"><path d="M12 3v12M8 11l4 4 4-4M5 19h14"/></svg><div><b>ثبتي دِبرة</b><small>يصير تطبيق على الشاشة الرئيسية ويشتغل بدون نت.</small></div><button class="small" data-act="instGo">ثبتيه</button><button class="x" data-act="instX">لاحقاً</button></div>`;
  else return;el.hidden=false}
 
 /* ---------- real photos for sights (standalone app) ---------- */
@@ -3157,12 +3157,12 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]
  if(a==='export')return doExport(b);
  if(a==='expSave'){if(SC.exp){const r=await saveFile(SC.exp.name,SC.exp.txt,'application/json');if(r!=='ok')toast([SAVEMSG[r]])}return}
  if(a==='passDl'){if(SC.png){const r=await saveFile(SC.png.name,SC.png.blob,'image/png');if(r!=='ok')toast([SAVEMSG[r]])}return}
- if(a==='expShare'){if(SC.exp)try{await navigator.share({files:[SC.exp.file],title:'نسخة سفراتي'})}catch(err){}return}
+ if(a==='expShare'){if(SC.exp)try{await navigator.share({files:[SC.exp.file],title:'نسخة دِبرة'})}catch(err){}return}
  if(a==='syncOn'){const cfg=parseCfg($('#fbCfg').value),o=$('#syncOut');if(!cfg){o.textContent='ما عرفت الإعدادات. انسخي كل كود firebaseConfig من صفحة المشروع.';return}
   const sp=Array.from(crypto.getRandomValues(new Uint8Array(15)),x=>'abcdefghijkmnpqrstuvwxyz23456789'[x%32]).join('');SYNC.save(cfg,sp);LS.set('tp-sync-push',1);o.textContent='أتصل وأرفع بياناتك…';setTimeout(()=>location.reload(),400);return}
  if(a==='syncOff'){SYNC.clear();location.reload();return}
  if(a==='copyJoin')return copyText(joinLink(),b);
- if(a==='shareJoin'){try{await navigator.share({title:'سفراتي',text:'انضمي لسفراتنا',url:joinLink()})}catch(err){}return}
+ if(a==='shareJoin'){try{await navigator.share({title:'دِبرة',text:'انضمي لسفراتنا على دِبرة',url:joinLink()})}catch(err){}return}
  if(a==='join'){const j=SC.join;if(!j)return;SYNC.save(j.cfg,j.space);history.replaceState(null,'',location.pathname+'#home');location.reload();return}
  if(a==='instX'){LS.set('tp-inst-x',Date.now()+7*864e5);$('#inst').hidden=true;return}
  if(a==='instGo'){if(DEFER){DEFER.prompt();DEFER=null}$('#inst').hidden=true;return}
@@ -3241,7 +3241,7 @@ function openMore(){$('#more').hidden=false;SND.pop();buzz(8)}
 /* ===== welcome screen and "my account" ===== */
 const SKSW={sama:['#f2f2f4','#121418','#ff6a3d','#c9f25a'],samar:['#0b1026','#1d3a5f','#e3b868','#6fe7dd'],sadu:['#2a1414','#8e1f24','#e0a33a','#f3e6cf'],waha:['#0e3b33','#2f7d5b','#c9a45c','#eef3e2'],ula:['#3a2440','#b5562f','#f2b37a','#f6e7d3']};
 const skinBtns=cur=>`<div class="skins">${Object.entries(SKINS).map(([k,v])=>`<button type="button" class="${k===cur?'sel':''}" data-act="pickSkin" data-k="${k}" aria-pressed="${k===cur}"><i>${SKSW[k].map(c=>`<b style="background:${c}"></b>`).join('')}</i><span>${esc(v.n)}</span><small>${esc(v.d)}</small></button>`).join('')}</div>`;
-const LOGO_BIG=`<svg viewBox="0 0 300 170" role="img" aria-label="سفراتي"><path class="lgR" d="M24 128Q140 -6 276 52" fill="none" stroke="#ff6a3d" stroke-width="3" stroke-linecap="round"/><circle cx="24" cy="128" r="6" fill="#ff6a3d"/><circle cx="24" cy="128" r="14" fill="#ff6a3d" opacity=".18"/><g class="lgP"><path d="M-12 0h24M2-3l-7-10M2 3l-7 10M-9 0l-4-5M-9 0l-4 5" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" fill="none"/></g><text x="150" y="150" text-anchor="middle" font-family="Panorama Scribble,Panorama Naskh,serif" font-size="76" fill="currentColor">سفراتي</text></svg>`;
+const LOGO_BIG=`<svg viewBox="0 0 300 170" role="img" aria-label="دِبرة"><path class="lgR" d="M24 128Q140 -6 276 52" fill="none" stroke="#ff6a3d" stroke-width="3" stroke-linecap="round"/><circle cx="24" cy="128" r="6" fill="#ff6a3d"/><circle cx="24" cy="128" r="14" fill="#ff6a3d" opacity=".18"/><g class="lgP"><path d="M-12 0h24M2-3l-7-10M2 3l-7 10M-9 0l-4-5M-9 0l-4 5" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" fill="none"/></g><text x="150" y="150" text-anchor="middle" font-family="Panorama Scribble,Panorama Naskh,serif" font-size="76" fill="currentColor">دِبرة</text></svg>`;
 const WL={g:'f',skin:'sama'};
 function showWelcome(){const w=$('#welcome');WL.g=ME?.g||'f';WL.skin=skinOf();
  w.innerHTML=`<div class="wbox"><div class="wlogo">${LOGO_BIG}<p>لكل سفرة حكاية</p></div>
@@ -3283,7 +3283,7 @@ const GEM={models:['gemini-flash-latest','gemini-2.5-flash','gemini-2.5-flash-li
  key:()=>LS.get('tp-aiok',false)?'ail':'',
  async call(body,signal){if(!GEM.key())throw{code:'sampling_disabled'};let last=null;
   for(const m of this.models){try{if(signal?.aborted)throw{code:'cancelled'};const r=await(await AIL.model(m)).generateContent(body);return r.response}
-   catch(e){if(e?.code==='cancelled')throw e;const s=String(e?.message||e);if(/app-check|appCheck|recaptcha/i.test(s)){last={code:'refused',text:'التحقق من التطبيق ما زبط. افتحي سفراتي من رابطه الأصلي وجربي.'};break}
+   catch(e){if(e?.code==='cancelled')throw e;const s=String(e?.message||e);if(/app-check|appCheck|recaptcha/i.test(s)){last={code:'refused',text:'التحقق من التطبيق ما زبط. افتحي دِبرة من رابطه الأصلي وجربي.'};break}
     last={code:/429|quota|RESOURCE_EXHAUSTED/i.test(s)?'rate_limited':/404|not found/i.test(s)?'refused':'net'}}}
   throw last||{code:'net'}},
  toContents(turns){return turns.map(t=>({role:t.role==='assistant'?'model':'user',parts:[{text:String(t.content||'')}]}))},
@@ -3566,7 +3566,7 @@ addEventListener('online',v8Net);addEventListener('offline',v8Net);
 
 /* loader: shown at once, leaves as soon as the first page is drawn */
 function v8Loader(){if($('#v8load'))return;const l=document.createElement('div');l.id='v8load';l.setAttribute('aria-hidden','true');
- l.innerHTML=`<div class="in"><svg viewBox="0 0 120 120"><path class="orn" d="M60 8l13 23 26-6-6 26 23 13-23 13 6 26-26-6-13 23-13-23-26 6 6-26L4 60l23-13-6-26 26 6z"/><circle cx="60" cy="60" r="20" fill="none" stroke="var(--acc2)" stroke-width="1" opacity=".5"/><g class="pl"><path d="M60 14l4 7h-8z"/></g></svg><b>سفراتي</b><small>نجهز رحلتك…</small></div>`;
+ l.innerHTML=`<div class="in"><svg viewBox="0 0 120 120"><path class="orn" d="M60 8l13 23 26-6-6 26 23 13-23 13 6 26-26-6-13 23-13-23-26 6 6-26L4 60l23-13-6-26 26 6z"/><circle cx="60" cy="60" r="20" fill="none" stroke="var(--acc2)" stroke-width="1" opacity=".5"/><g class="pl"><path d="M60 14l4 7h-8z"/></g></svg><b>دِبرة</b><small>نجهز رحلتك…</small></div>`;
  document.body.appendChild(l)}
 function v8Ready(){const l=$('#v8load');if(!l)return;setTimeout(()=>{l.classList.add('off');setTimeout(()=>l.remove(),700)},MOT.on?650:0)}
 
@@ -3586,8 +3586,8 @@ function aiState(){const on=!!sample,off=$('#aiOff');
  if(!off)return;off.hidden=on;$('#aiChips').hidden=!on;$('#f-chat').hidden=!on;$('#chat').hidden=!on;
  $('#aiSub').textContent=on?(ws?'يبحث بالنت ويعطيك مصادره، ويقترح بس وما يحجز شي':'يقترح بس وما يحجز شي، وما يبحث بالنت فتأكدي من الأسعار والأوقات'):'شغليه مجاناً بخطوة وحدة';
  if(!on)off.innerHTML=`<div class="card aiOffCard"><h3>يشتغل مجاناً داخل <span data-raw>Claude</span></h3>
-<p class="muted">في نسخة سفراتي على <span data-raw>Claude</span> يشتغل بحسابك وما يكلفك شي، ويبحث بالنت ويعطيك مصادره.</p>
-<button type="button" data-act="aiClaude">افتحي سفراتي في <span data-raw>Claude</span></button>
+<p class="muted">في نسخة دِبرة على <span data-raw>Claude</span> يشتغل بحسابك وما يكلفك شي، ويبحث بالنت ويعطيك مصادره.</p>
+<button type="button" data-act="aiClaude">افتحي دِبرة في <span data-raw>Claude</span></button>
 <p class="muted aiNote">سفراتك هنا محفوظة على جوالك. إذا تبينها هناك: سوي نسخة احتياطية من الإعدادات، ورجّعيها هناك.</p></div>
 <div class="card"><h3>أو شغليه هنا</h3><p class="muted">بمفتاح مجاني من Google AI Studio تحطينه مرة وحدة. يرتب يومك ويقترح أماكن، بس ما يبحث بالنت.</p>
 <button type="button" class="ghost" data-act="aiKey">فعّليه هنا</button></div>`}
@@ -3637,15 +3637,15 @@ function e2Close(){const g=$('#e2box');if(g){g.hidden=true;g.innerHTML=''}}
 function e2ShowCode(code,email){return new Promise(ok=>{const g=e2Box(`<h3>رمز الاسترجاع حقك</h3>
 <p>بياناتك صارت مشفّرة على جوالك قبل ما توصل للسيرفر، ومحد يقدر يقراها، ولا حتى إحنا. هذا الرمز هو اللي يرجّع بياناتك لو غيرتي الجوال أو مسحتي التطبيق.</p>
 <div class="e2code" dir="ltr">${esc(code)}</div>
-<form id="e2pwf" autocomplete="on"><input name="username" autocomplete="username" value="${esc((email||'')+' (سفراتي)')}" dir="ltr" readonly data-raw><input name="password" type="password" autocomplete="new-password" value="${esc(code)}" readonly data-raw hidden><button type="submit">احفظيه في كلمات السر</button></form>
+<form id="e2pwf" autocomplete="on"><input name="username" autocomplete="username" value="${esc((email||'')+' (دِبرة)')}" dir="ltr" readonly data-raw><input name="password" type="password" autocomplete="new-password" value="${esc(code)}" readonly data-raw hidden><button type="submit">احفظيه في كلمات السر</button></form>
 <div class="row2"><button class="small ghost" data-e2="copy">انسخيه</button><button class="small ghost" data-e2="file">نزليه ملف</button><button class="small ghost" data-e2="mail">ارسليه لإيميلك</button></div>
 <p class="muted" id="e2mailNote" hidden>تنبيه: لو أحد دخل إيميلك يقدر يفتح بياناتك بهالرمز. الأأمن تحفظينه في كلمات السر.</p>
 <label class="tgl"><input type="checkbox" id="e2saved"><span>حفظته بمكان آمن، وأعرف إني لو ضيعته مع الجوال تروح بياناتي الخاصة</span></label>
 <button id="e2go" disabled>كملي</button><p class="muted" id="e2out" role="status"></p>`);
  g.onclick=async e=>{const b=e.target.closest('[data-e2]');if(!b)return;const k=b.dataset.e2;
   if(k==='copy'){try{await navigator.clipboard.writeText(code);$('#e2out').textContent='انسخ.'}catch(err){$('#e2out').textContent='ما قدرت أنسخ، اكتبيه بيدك.'}}
-  if(k==='file'){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['رمز استرجاع سفراتي\n'+(email||'')+'\n\n'+code+'\n\nاحفظيه بمكان آمن ولا ترسلينه لأحد.\n'],{type:'text/plain'}));a.download='safarati-recovery.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
-  if(k==='mail'){$('#e2mailNote').hidden=false;location.href='mailto:'+encodeURIComponent(email||'')+'?subject='+encodeURIComponent('رمز استرجاع سفراتي')+'&body='+encodeURIComponent('رمز الاسترجاع:\n'+code+'\n\nلا ترسلينه لأحد.')}};
+  if(k==='file'){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['رمز استرجاع دِبرة\n'+(email||'')+'\n\n'+code+'\n\nاحفظيه بمكان آمن ولا ترسلينه لأحد.\n'],{type:'text/plain'}));a.download='dibra-recovery.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
+  if(k==='mail'){$('#e2mailNote').hidden=false;location.href='mailto:'+encodeURIComponent(email||'')+'?subject='+encodeURIComponent('رمز استرجاع دِبرة')+'&body='+encodeURIComponent('رمز الاسترجاع:\n'+code+'\n\nلا ترسلينه لأحد.')}};
  $('#e2pwf').onsubmit=e=>{e.preventDefault();setTimeout(()=>{$('#e2out').textContent='إذا طلع لك «حفظ كلمة السر» وافقي عليه.'},300)};
  $('#e2saved').onchange=e=>{$('#e2go').disabled=!e.target.checked};
  $('#e2go').onclick=()=>{e2Close();ok(true)}})}
@@ -3935,7 +3935,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-act^
  if(k==='a8join'){const c=a8Norm($('#a8code').value);if(c.length!==10){$('#a8code').focus();return out('الرمز عشرة حروف وأرقام، مثل ABCDE-23456')}if(!SYNC.on)return out('لازم اتصال بالنت عشان تنضمين.');b.disabled=true;out('أدخلك القروب…');return a8Use(await a8Join(c))}
  if(k==='a8inv'){b.disabled=true;await a8Invite(b.dataset.k);renderFam();return}
  if(k==='a8copy')return copyText(a8Link(A8.inv.code),b);
- if(k==='a8share'){try{await navigator.share({title:'سفراتي',text:'انضم لسفراتنا على سفراتي',url:a8Link(A8.inv.code)})}catch(err){}return}
+ if(k==='a8share'){try{await navigator.share({title:'دِبرة',text:'انضم لسفراتنا على دِبرة',url:a8Link(A8.inv.code)})}catch(err){}return}
  if(k==='a8leave'){await a8Leave();return a8Use('')}
  }catch(err){b.disabled=false;out(err?.code==='a8/no-invite'||err?.code==='permission-denied'?'الرمز غلط أو انتهى. اطلبي رابط جديد من صاحبة القروب.':'ما زبط، تأكدي من النت وجربي مرة ثانية.')}},true);
 document.addEventListener('change',async e=>{const s=e.target.closest?.('[data-a8role]');if(!s)return;const r=s.value;
@@ -3977,13 +3977,13 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act="embGo"]');if(!b)return;e.preventDefault();const src=b.dataset.src;if(!/^https:\/\/www\.(tiktok|instagram)\.com\//.test(src))return;
  const f=document.createElement('iframe');f.src=src;f.title=b.dataset.t||'مقطع';f.loading='lazy';f.allow='encrypted-media;fullscreen';f.allowFullscreen=true;f.referrerPolicy='no-referrer';f.setAttribute('sandbox','allow-scripts allow-same-origin allow-popups allow-presentation');b.replaceWith(f)});
 /* ===== user rights: privacy policy, delete account, footer ===== */
-const COPY='© 2026 سفراتي — جميع الحقوق محفوظة<br>برمج بواسطة مهندسة سعودية ⭐️';
-const PRIVACY=`<h2>سياسة الخصوصية</h2><p class="muted">آخر تحديث: ديسمبر 2026 · سفراتي في مرحلة تجريبية عائلية</p>
+const COPY='© 2026 دِبرة — جميع الحقوق محفوظة<br>برمج بواسطة مهندسة سعودية ⭐️';
+const PRIVACY=`<h2>سياسة الخصوصية</h2><p class="muted">آخر تحديث: ديسمبر 2026 · دِبرة في مرحلة تجريبية عائلية</p>
 <h3>مين المسؤول عن بياناتك؟</h3><p>صاحبة التطبيق غادة المبارك، وتتواصلين معها مباشرة لأي طلب يخص بياناتك.</p>
 <h3>وش نحفظ؟ وليش؟</h3><ul><li><b>إلزامي للحساب:</b> الإيميل والاسم، عشان تدخلين ويعرفك أهلك بالقروب.</li><li><b>اختياري:</b> سفراتك وخططك وأماكنك وحجوزاتك ومصاريفك وصورك، اللي تضيفينها بنفسك عشان تنظمين رحلتك.</li><li>ما نطلب موقعك الجغرافي، وما نتتبعك، وما فيه إعلانات ولا إحصائيات.</li></ul>
 <h3>وين تنحفظ؟</h3><ul><li><b>كضيفة:</b> على جوالك بس.</li><li><b>بحساب:</b> سفراتك وصورها في قاعدة بيانات Firebase من قوقل في الدمام بالسعودية. أما بيانات الدخول (الإيميل والاسم وعنوان الجهاز IP) فتعالجها خدمة الدخول من قوقل في الولايات المتحدة.</li><li>الدولاب ومفتاح الذكاء والإعدادات تبقى على جوالك وما تنرفع.</li></ul>
 <h3>مع مين تنشارك؟</h3><ul><li>ما نبيع بياناتك ولا نشاركها مع معلنين.</li><li>السفرات المشتركة يشوفها أعضاء قروبك بس، كل واحد بصلاحيته (مالكة، تعدّل، تشوف بس).</li><li>خدمات تقنية تنطلب منها معلومة عامة بدون اسمك: الطقس وأسماء المدن (Open-Meteo)، صور المدن (ويكيميديا)، سعر الصرف (open.er-api)، ومكتبات التطبيق (Firebase من gstatic، وأدوات من jsDelivr وHugging Face). قص صور الملابس يصير على جوالك والصورة ما تطلع منه.</li><li><b>الفزعة (الذكاء الاصطناعي):</b> ما تشتغل إلا بعد موافقتك، وللبالغين بس. يوصل Google Gemini (عن طريق Firebase) سؤالك ومدن رحلتك وتواريخها بس. قبل الإرسال نشيل الإيميلات والجوالات وأرقام الجوازات والبطاقات ورموز الحجز، وما نرسل صوراً ولا مستندات ولا إيميلات حجز. قوقل ممكن تستخدم اللي يوصلها لتحسين خدماتها وممكن يقراه موظفين عندها، فلا تكتبين فيها شي خاص.</li>
-<li><b>حماية من الاستخدام المزيّف (reCAPTCHA من قوقل):</b> لما تشتغل الفزعة، قوقل تفحص إن الطلب جاي من تطبيق سفراتي الحقيقي، وتشوف معلومات تقنية عن الجهاز والمتصفح لهالغرض.</li>
+<li><b>حماية من الاستخدام المزيّف (reCAPTCHA من قوقل):</b> لما تشتغل الفزعة، قوقل تفحص إن الطلب جاي من تطبيق دِبرة الحقيقي، وتشوف معلومات تقنية عن الجهاز والمتصفح لهالغرض.</li>
 <li><b>قراءة إيميل الحجز:</b> تصير على جوالك نفسه، والنص ما يطلع منه.</li></ul>
 <h3>التشفير</h3><p>رحلاتك ولقطاتك ومستنداتك تتشفّر على جوالك قبل ما توصل للخادم، ومحد يقدر يقراها، ولا قوقل ولا إحنا. رمز الاسترجاع عندك بس، ولو ضيعتيه مع جوالك ما نقدر نرجع بياناتك الخاصة. رحلات القروب ترجع لك صاحبة القروب.</p>
 <h3>مستنداتي</h3><p>الجوازات والهويات تتشفّر بمفتاحك أنتِ بس، وما تنشارك مع القروب. ما نحفظ أرقام بطاقات بنكية.</p>
