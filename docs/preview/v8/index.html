@@ -2284,16 +2284,20 @@ const PHP={before:'العد التنازلي بدأ!',flight:'اليوم الس�
 const SIMS=[['','الحين'],['before','قبل السفر'],['flight','يوم السفر'],['air','بالطيارة'],['arrive','وصلتي'],['trip','أثناء الرحلة'],['last','آخر يوم'],['after','رجعتي']];
 
 /* ---------- journey map ---------- */
-const PX=(lat,lon)=>[40+(lon+7)*16,190-(lat-50)*16];
-const toPath=pts=>'M'+pts.map(([lo,la])=>PX(la,lo).map(n=>n.toFixed(1)).join(' ')).join('L')+'Z';
-const GBPATH=toPath([[-5.7,50.1],[-4.2,50.4],[-1.3,50.7],[1.4,51.2],[0.9,51.6],[1.7,52.6],[0.3,53],[0.1,53.6],[-1.6,55],[-2,55.9],[-2.6,56],[-3.2,56.05],[-2.6,56.4],[-2.4,56.8],[-1.8,57.5],[-3.3,57.7],[-4,57.6],[-3.1,58.6],[-5,58.6],[-5.7,57.5],[-5.6,56.5],[-6.2,55.6],[-5,55],[-3.6,54.9],[-3.4,54.4],[-3,53.8],[-3.1,53.3],[-4.6,53.3],[-4.2,52.6],[-5.2,51.9],[-4,51.6],[-3,51.5],[-4.2,51.2]]);
-const IEPATH=toPath([[-6,52.1],[-6.2,53.3],[-5.9,54.6],[-7.3,55.3],[-8.5,54.3],[-10,53.5],[-9.8,51.6],[-8.2,51.8]]);
-const RUHP=[318,170],ARAB='M262 128Q290 118 318 124L346 150Q352 176 334 196L300 206L270 200Q256 170 262 128Z';
+/* real geography: same Natural Earth projection as the world map (WMAP), zoomed to the trip */
+const NE1=(lat,lon)=>{const l=lon*Math.PI/180,p=lat*Math.PI/180,p2=p*p,p4=p2*p2,x=l*(0.8707-0.131979*p2+p4*(-0.013791+p4*(0.003971*p2-0.001529*p4))),y=p*(1.007226+p2*(0.015085+p4*(-0.044475+0.028874*p2-0.005916*p4)));return[500+183.5329*x,287.2205-183.5329*y]};
+const JM={s:1,tx:0,ty:0};
+const PX=(lat,lon)=>{const[x,y]=NE1(lat,lon);return[x*JM.s+JM.tx,y*JM.s+JM.ty]};
+const RUHLL=[24.71,46.68];
+function jmFit(pts){const P=pts.map(([la,lo])=>NE1(la,lo));let x0=Math.min(...P.map(p=>p[0])),x1=Math.max(...P.map(p=>p[0])),y0=Math.min(...P.map(p=>p[1])),y1=Math.max(...P.map(p=>p[1]));
+ const W=360,H=210,pw=Math.max(x1-x0,30),ph=Math.max(y1-y0,20),cx=(x0+x1)/2,cy=(y0+y1)/2;let s=Math.min((W*.78)/pw,(H*.62)/ph);s=Math.min(s,9);
+ JM.s=s;JM.tx=W/2-cx*s;JM.ty=H/2+14-cy*s}
 const MPLANE='<path d="M-10 -1.6h15q5 1.6 0 3.2h-15zM-2 -1.6l-4 -8h3l5 8zM-2 1.6l-4 8h3l5 -8zM-10 -1.6l-2 -4h2.5l2 4zM-10 1.6l-2 4h2.5l2 -4z" fill="#fff" stroke="#0e3a44" stroke-width=".6"/>';
 function qpt(a,c,b,s){const u=1-s,x=u*u*a[0]+2*u*s*c[0]+s*s*b[0],y=u*u*a[1]+2*u*s*c[1]+s*s*b[1],dx=2*u*(c[0]-a[0])+2*s*(b[0]-c[0]),dy=2*u*(c[1]-a[1])+2*s*(b[1]-c[1]);return[x,y,Math.atan2(dy,dx)*180/Math.PI]}
 function journeyMap(t,ph,now){
  const rm=matchMedia('(prefers-reduced-motion: reduce)').matches,stays=(t.stays||[]).filter(s=>CITY[s.city]);
- const dk=CITY[AIR[outF(t).toCode]]||CITY[stays[0]?.city]||null,D=dk?PX(dk[0],dk[1]):[101,95],C=[(RUHP[0]+D[0])/2,Math.min(RUHP[1],D[1])-85];
+ const dk0=CITY[AIR[outF(t).toCode]]||CITY[stays[0]?.city]||CITY[t.city]||null;jmFit([RUHLL,...(dk0?[[dk0[0],dk0[1]]]:[[51.5,-0.1]]),...stays.map(s=>[CITY[s.city][0],CITY[s.city][1]])]);const RUHP=PX(RUHLL[0],RUHLL[1]);
+ const dk=CITY[AIR[outF(t).toCode]]||CITY[stays[0]?.city]||null,D=dk?PX(dk[0],dk[1]):PX(51.5,-0.1),C=[(RUHP[0]+D[0])/2,Math.min(RUHP[1],D[1])-Math.min(85,Math.hypot(D[0]-RUHP[0],D[1]-RUHP[1])*.45)];
  const back=['last','airback','after'].includes(ph),[a,b]=back?[D,RUHP]:[RUHP,D],arc=`M${a[0].toFixed(1)} ${a[1].toFixed(1)}Q${C[0].toFixed(1)} ${C[1].toFixed(1)} ${b[0].toFixed(1)} ${b[1].toFixed(1)}`;
  const pts=[];stays.forEach(s=>{const c=CITY[s.city],p=PX(c[0],c[1]),l=pts[pts.length-1];if(!l||l[0]!==p[0]||l[1]!==p[1])pts.push(p)});
  const route=pts.length>1?'M'+pts.map(p=>p.map(n=>n.toFixed(1)).join(' ')).join('L'):'';
@@ -2308,8 +2312,7 @@ function journeyMap(t,ph,now){
  return `<svg class="jmap" viewBox="0 0 360 210" role="img" aria-label="خريطة الرحلة: اضغطي على المدينة تفتحين يومها، أو على الطيارة">
 <defs><linearGradient id="sea" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b2f37"/><stop offset="1" stop-color="#14505a"/></linearGradient></defs>
 <rect width="360" height="210" rx="18" fill="url(#sea)"/>
-<path d="M185 160Q188 112 214 100Q240 70 268 60L300 70L290 120L262 128Q238 140 212 160Z" fill="#2b6b72" opacity=".35"/>
-${isUK(t)?`<path d="${IEPATH}" fill="#2f6168"/><path d="${GBPATH}" fill="#3f7f86" stroke="#7fb3b4" stroke-width=".8"/>`:''}
+<g transform="matrix(${JM.s.toFixed(4)} 0 0 ${JM.s.toFixed(4)} ${JM.tx.toFixed(2)} ${JM.ty.toFixed(2)})" fill="#2f6b72" stroke="#7fb3b4" stroke-width="${(0.7/JM.s).toFixed(3)}" stroke-linejoin="round">${Object.entries(WMAP).map(([k,d])=>`<path d="${d}"${k==='SA'||k===(CITY[t.city]?.[3]||'')||(isUK(t)&&k==='GB')?' fill="#3f8a8f"':''}/>`).join('')}</g>
 <path d="${arc}" fill="none" stroke="#ffd9a8" stroke-width="1.6" stroke-dasharray="4 5" class="dash"/>
 ${route?`<path d="${route}" fill="none" stroke="#ff6b4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`:''}
 ${pin(RUHP,'الرياض','',true)}${cities.length?cities.map(s=>{const c=CITY[s.city];return pin(PX(c[0],c[1]),s.ar||c[2],s.from,c[1]<-3.5)}).join(''):pin(D,t.cityAr||t.city||'',t.start,false)}
