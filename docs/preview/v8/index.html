@@ -2806,7 +2806,7 @@ addEventListener('hashchange',route);
 /* ---------- Claude ---------- */
 const ctx=()=>{const t=trip();if(!t)return'';return `السفرة: ${t.country}، من ${t.start} إلى ${t.end}، ${t.people||''} أشخاص. الإقامة: ${(t.stays||[]).map(s=>`${s.city} من ${s.from} إلى ${s.to}`).join('؛ ')||t.city}.`};
 const dayPlan=d=>of('plan',i=>i.day===d).sort(byTime).map(i=>({id:i.id,time:i.time||'',title:i.title,place:i.place||'',note:i.note||'',done:!!i.done,skipped:!!i.skip}));
-const aiMsg=e=>({not_granted:'ما سمحتي لكلود يشتغل هنا.',sampling_disabled:'كلود مو متاح لهذا الحساب.',rate_limited:'كلود مشغول شوي، جربي بعد دقيقة.',invalid_json:'الرد طلع ناقص، جربي مرة ثانية.',refused:'كلود ما قدر يساعد بهذا الطلب.'})[e?.code]||'صار خطأ، جربي مرة ثانية.';
+const aiMsg=e=>e?.text?e.text:IS_PWA?({sampling_disabled:'المساعد مقفل، فعّليه من الإعدادات.',rate_limited:'المساعد مشغول شوي، جربي بعد دقيقة.',invalid_json:'الرد طلع ناقص، جربي مرة ثانية.',refused:'المساعد ما قدر يرد على هذا الطلب.',timeout:'المساعد ما رد بوقت معقول. تأكدي من النت وجربي مرة ثانية.',net:'ما قدرت أوصل للمساعد، تأكدي من النت.'})[e?.code]||'صار خطأ، جربي مرة ثانية.':({not_granted:'ما سمحتي لكلود يشتغل هنا.',sampling_disabled:'كلود مو متاح لهذا الحساب.',rate_limited:'كلود مشغول شوي، جربي بعد دقيقة.',invalid_json:'الرد طلع ناقص، جربي مرة ثانية.',refused:'كلود ما قدر يساعد بهذا الطلب.'})[e?.code]||'صار خطأ، جربي مرة ثانية.';
 const busy=(el,t)=>{el.innerHTML=`<p class="muted">${esc(t)}</p>`};
 const WS=()=>({webSearch:ws});
 
@@ -3527,8 +3527,8 @@ const AIL={v:'13.5.1',site:'6LcLJEkuAAAAAIKgPWfyX4TyH5PeT7aXLi5yKRNz',m:null,p:n
 const GEM={models:['gemini-flash-latest','gemini-2.5-flash','gemini-2.5-flash-lite'],
  key:()=>LS.get('tp-aiok',false)?'ail':'',
  async call(body,signal){if(!GEM.key())throw{code:'sampling_disabled'};let last=null;
-  for(const m of this.models){try{if(signal?.aborted)throw{code:'cancelled'};const r=await(await AIL.model(m)).generateContent(body);return r.response}
-   catch(e){if(e?.code==='cancelled')throw e;const s=String(e?.message||e);if(/app-check|appCheck|recaptcha/i.test(s)){last={code:'refused',text:'التحقق من التطبيق ما زبط. افتحي دِبرة من رابطه الأصلي وجربي.'};break}
+  for(const m of this.models){try{if(signal?.aborted)throw{code:'cancelled'};const to=new Promise((_,no)=>setTimeout(()=>no({code:'timeout',message:'timeout'}),25000));const r=await Promise.race([(async()=>(await AIL.model(m)).generateContent(body))(),to]);return r.response}
+   catch(e){if(e?.code==='cancelled')throw e;const s=String(e?.message||e);(window.__errs||[]).push('ai '+m+': '+s.slice(0,200));if(e?.code==='timeout'){last={code:'timeout'};break}if(/app-check|appCheck|recaptcha/i.test(s)){last={code:'refused',text:'التحقق من التطبيق ما زبط. افتحي دِبرة من رابطه الأصلي وجربي.'};break}
     last={code:/429|quota|RESOURCE_EXHAUSTED/i.test(s)?'rate_limited':/404|not found/i.test(s)?'refused':'net'}}}
   throw last||{code:'net'}},
  toContents(turns){return turns.map(t=>({role:t.role==='assistant'?'model':'user',parts:[{text:String(t.content||'')}]}))},
