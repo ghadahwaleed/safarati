@@ -1,5 +1,5 @@
 /* سفراتي trial copy: its own worker, scope /safarati/preview/v8/, its own cache. */
-const V='sfr-preview-9.4';
+const V='sfr-preview-9.5';
 const SHELL=['./','index.html','manifest.webmanifest','icons/icon-192.png','icons/icon-512.png','icons/apple-touch-icon.png','vendor/zxing.min.js','vendor/bwip-js.min.js','vendor/firebase-app-compat.js','vendor/firebase-auth-compat.js','vendor/firebase-firestore-compat.js'];
 const RUNTIME=/^https:\/\/(fonts\.googleapis\.com|fonts\.gstatic\.com|cdn\.jsdelivr\.net|cdnjs\.cloudflare\.com|upload\.wikimedia\.org)\//;
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()))});

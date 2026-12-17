@@ -3916,7 +3916,7 @@ const a8Id=()=>{const a=new Uint8Array(15);crypto.getRandomValues(a);return[...a
    (ASWebAuthenticationSession), we sign in there, hand the short-lived Google ID token back to the app through its own dibra:// link,
    and the app signs Firebase in with it. The Safari copy signs itself out straight away. ---------- */
 const IN_APP=/DibraApp/.test(navigator.userAgent)&&!!window.webkit?.messageHandlers?.dibra;
-window.dibraGoogle=async(t,err)=>{const o=$('#a8out')||$('#a8sOut');A8.busy=false;if(err||!t){if(o)o.textContent=err==='cancel'?'سكّرتي نافذة قوقل قبل ما تخلص.':'ما كمل الدخول بقوقل، جربي مرة ثانية.';return}
+window.dibraGoogle=async(t,err)=>{const o=$('#a8out')||$('#a8sOut');A8.busy=false;if(err||!t){if(o)o.textContent=err==='cancel'?'سكّرتي نافذة قوقل قبل ما تخلص.':err==='setup'?'الدخول بقوقل في التطبيق يتجهز، ادخلي بالإيميل الحين.':'ما كمل الدخول بقوقل، جربي مرة ثانية.';return}
  try{await a8Init();const fb=window.firebase;await A8.auth.signInWithCredential(fb.auth.GoogleAuthProvider.credential(String(t)));LS.set('tp-acct','google');
   const loc=await a8LocalCount();if(loc&&!LS.get('tp-pushed8',0)){LS.set('tp-sync-push',1);LS.set('tp-pushed8',1)}history.replaceState(null,'',location.pathname+'#home');location.reload()}
  catch(e){if(o)o.textContent='قوقل ما قبل الدخول، جربي مرة ثانية.'}};
