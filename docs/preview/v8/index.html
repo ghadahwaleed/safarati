@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>(function(){if(window.claude||!/^https?:$/.test(location.protocol))return;var m=document.createElement('meta');m.httpEquiv='Content-Security-Policy';
-m.content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://www.google.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://*.basemaps.cartocdn.com https://upload.wikimedia.org https://commons.wikimedia.org; media-src 'self' data: blob:; connect-src 'self' data: blob: https://nominatim.openstreetmap.org https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com https://firebasevertexai.googleapis.com https://content-firebaseappcheck.googleapis.com https://www.google.com https://api.open-meteo.com https://geocoding-api.open-meteo.com https://en.wikipedia.org https://commons.wikimedia.org https://open.er-api.com https://cdn.jsdelivr.net https://huggingface.co https://*.huggingface.co https://*.hf.co https://www.gstatic.com; frame-src https://*.firebaseapp.com https://accounts.google.com https://www.google.com https://www.tiktok.com https://www.instagram.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'";
+m.content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://www.google.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://*.basemaps.cartocdn.com https://tile.openstreetmap.org https://upload.wikimedia.org https://commons.wikimedia.org; media-src 'self' data: blob:; connect-src 'self' data: blob: https://nominatim.openstreetmap.org https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com https://firebasevertexai.googleapis.com https://content-firebaseappcheck.googleapis.com https://www.google.com https://api.open-meteo.com https://geocoding-api.open-meteo.com https://en.wikipedia.org https://commons.wikimedia.org https://open.er-api.com https://cdn.jsdelivr.net https://huggingface.co https://*.huggingface.co https://*.hf.co https://www.gstatic.com; frame-src https://*.firebaseapp.com https://accounts.google.com https://www.google.com https://www.tiktok.com https://www.instagram.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'";
 document.head.prepend(m);var r=document.createElement('meta');r.name='referrer';r.content='strict-origin-when-cross-origin';document.head.prepend(r)})()</script>
 
 <script>window.__errs=[];addEventListener('error',e=>{__errs.push(String(e.message||e.error||'error').slice(0,160)+(e.filename?' @'+e.filename.split('/').pop()+':'+e.lineno:''))});addEventListener('unhandledrejection',e=>{__errs.push('promise: '+String(e.reason&&(e.reason.message||e.reason)).slice(0,160))});</script>
@@ -1449,6 +1449,8 @@ button.cty,.cty{color:var(--ink)!important;background:var(--card)!important;box-
 .tcard b{display:block;font-size:1rem;padding-left:32px}.tcard small{opacity:.6;font-size:.75rem}
 .tnum{position:absolute;left:10px;top:10px;width:24px;height:24px;border-radius:50%;background:#ff6a3d;color:#fff;font-weight:700;display:grid;place-items:center;font-size:.8rem}
 .tacts{display:flex;gap:6px;margin-top:8px;align-items:center}.tacts select{width:auto;flex:1;min-width:0;font-size:.78rem;padding:4px 8px}
+.tsug{width:28px!important;height:28px!important;min-height:0!important;padding:0!important;border-radius:50%!important;display:grid!important;place-items:center;font-size:.85rem;background:linear-gradient(135deg,#c9f25a,#8b7cf6)!important;color:#111!important;margin-inline-end:6px}
+.tsugs{display:flex;gap:8px;overflow-x:auto;padding:8px 2px 2px}.tsg{flex:0 0 auto;max-width:72%;display:flex!important;flex-direction:column;align-items:flex-start;gap:2px;text-align:start;padding:8px 12px!important;border-radius:14px!important;background:color-mix(in srgb,#8b7cf6 14%,var(--card,#fff))!important;color:inherit!important;border:1px dashed color-mix(in srgb,#8b7cf6 50%,transparent)!important;box-shadow:none!important}.tsg small{opacity:.65;font-size:.72rem;white-space:normal}
 </style>
 </head>
 <body>
@@ -1589,7 +1591,7 @@ button.cty,.cty{color:var(--ink)!important;background:var(--card)!important;box-
     <div class="row"><h2 style="flex:1;margin:0">قائمتي</h2><button class="small ghost" type="button" data-act="mlCsv">لقوقل ماب</button></div>
     <p class="muted">مسار يومكم من الفطور للعشا، والخريطة توضح المسافة بين الأماكن.</p>
     <div class="mlmapw"><div id="mlMap" class="mlmap" role="img" aria-label="خريطة الأماكن المختارة"></div><div class="mlstat" id="mlStat"></div></div>
-    <div class="row mlbtns"><button type="button" class="small" data-act="mlAI">✦ رتّبي لي وش نروح أول</button><a class="btn small ghost" id="mlDir" target="_blank" rel="noopener" hidden>افتحي المسار بقوقل ماب</a></div><div id="mlAIout" class="muted"></div>
+    <div class="row mlbtns"><button type="button" class="small" data-act="mlAI">✦ رتّبي لي وش نروح أول</button><button type="button" class="small ghost" data-act="mlSugAll">✦ اقترحي للفاضي</button><a class="btn small ghost" id="mlDir" target="_blank" rel="noopener" hidden>افتحي المسار بقوقل ماب</a></div><div id="mlAIout" class="muted"></div>
     <div id="mlBody"></div>
     <form id="f-ml" class="row" style="margin-top:8px"><input id="mlName" placeholder="اسم المكان" style="flex:1" required><select id="mlSec" aria-label="القسم" style="flex:0 0 auto;width:auto"></select><button id="mlAdd" type="submit">أضيفي</button></form>
     <div id="mlOut" class="muted"></div>
@@ -3635,7 +3637,8 @@ function renderMyList(){const box=$('#mlBody');if(!box)return;const t=trip();
  if(!t){box.innerHTML='<p class="muted">افتحي سفرة أول.</p>';return}
  const ls=of('place',p=>p.type!=='سكن'),ord=mlRoute(ls),num=Object.fromEntries(ord.map((p,i)=>[p.id,i+1]));
  box.innerHTML=`<ol class="tline">${TL.map(([k,when,ic],j)=>{const it=ls.filter(p=>secOf(p)===k).sort((a,b)=>(num[a.id]||99)-(num[b.id]||99));
-  return `<li class="tnode${it.length?'':' empty'}" style="--i:${j}"><span class="tdot" aria-hidden="true">${ic}</span><div class="thead"><b>${esc(secName(k))}</b><small>${esc(when)}${it.length?' · '+it.length:''}</small><button type="button" class="tplus" data-act="mlPlus" data-k="${k}" aria-label="أضيفي ${esc(secName(k))}">＋</button></div>
+  return `<li class="tnode${it.length?'':' empty'}" style="--i:${j}"><span class="tdot" aria-hidden="true">${ic}</span><div class="thead"><b>${esc(secName(k))}</b><small>${esc(when)}${it.length?' · '+it.length:''}</small><button type="button" class="tsug" data-act="mlSug" data-k="${k}" aria-label="اقتراحات ${esc(secName(k))}">✦</button><button type="button" class="tplus" data-act="mlPlus" data-k="${k}" aria-label="أضيفي ${esc(secName(k))}">＋</button></div>
+  ${(ML_SUG[k]||null)?`<div class="tsugs">${ML_SUG[k]==='…'?'<span class="muted">الفزعة تدوّر…</span>':typeof ML_SUG[k]==='string'?`<span class="muted">${esc(ML_SUG[k])}</span>`:ML_SUG[k].map((s,i)=>`<button type="button" class="tsg" data-act="mlSugAdd" data-k="${k}" data-i="${i}"><b dir="auto">＋ ${esc(s.name)}</b><small>${esc(s.why||'')}</small></button>`).join('')}</div>`:''}
   ${it.length?`<div class="trail">${it.map(p=>`<div class="tcard"><span class="tnum">${num[p.id]||'·'}</span><b dir="auto">${esc(p.name)}</b><small>${esc(p.city||'')}${p.lat==null&&p.geo!=='x'?' · أدوّر مكانه…':p.geo==='x'?' · ما لقيته بالخريطة':''}</small>
    <div class="tacts"><a class="btn small ghost" href="${esc(maps(p.name+(p.city?', '+p.city:'')))}" target="_blank" rel="noopener">قوقل ماب</a><select data-act="mlSecSet" data-id="${esc(p.id)}" aria-label="غيري القسم">${SECS.map(([a,b])=>`<option value="${a}"${a===k?' selected':''}>${esc(b)}</option>`).join('')}</select></div></div>`).join('')}</div>`:''}</li>`}).join('')}</ol>`;
  mlMapDraw(ord);mlGeocode(ls)}
@@ -3644,13 +3647,26 @@ const hav=(a,b)=>{const R=6371,r=x=>x*Math.PI/180,dl=r(b.lat-a.lat),dg=r(b.lng-a
 function mlRoute(ls){const t=trip(),ai=(st.mlAI&&st.mlAI.trip===t?.id)?st.mlAI.ids:null;
  if(ai){const m=new Map(ls.map(p=>[p.id,p]));const o=ai.map(id=>m.get(id)).filter(Boolean);return[...o,...ls.filter(p=>!ai.includes(p.id))]}
  const out=[];let last=null;for(const [k] of TL){let g=ls.filter(p=>secOf(p)===k);while(g.length){let i=0;if(last?.lat!=null){let bd=1e9;g.forEach((p,j)=>{if(p.lat!=null){const d=hav(last,p);if(d<bd){bd=d;i=j}}})}const p=g.splice(i,1)[0];out.push(p);if(p.lat!=null)last=p}}return out}
+
+/* assistant suggestions per timeline slot: names only go to the AI, nothing personal */
+const ML_SUG={};
+async function mlSuggest(k,quiet){const t=trip();if(!t)return;if(!sample){ML_SUG[k]=NOAI();renderMyList();return}
+ const city=t.cityAr||t.city||'',have=of('place').map(p=>p.name).slice(0,40);ML_SUG[k]='…';if(!quiet)renderMyList();
+ try{const r=await sample.json(`اقترح 4 ${secName(k)} في ${city} (${t.city||''}) تناسب عائلة سعودية مسافرة. لا تكرر هذي: ${JSON.stringify(have)}. للمطاعم والفطور والغدا والعشا خلها حلال أو فيها خيارات حلال واضحة. رجع JSON فقط: {"items":[{"name":"الاسم الرسمي بالإنجليزي كما في قوقل ماب","why":"سبب قصير جداً بالعامية السعودية"}]}`);
+  const it=(r?.items||[]).filter(x=>x&&x.name).slice(0,4).map(x=>({name:String(x.name).slice(0,60),why:String(x.why||'').slice(0,80)}));ML_SUG[k]=it.length?it:'ما لقيت اقتراحات، جربي مرة ثانية.'}
+ catch(e){ML_SUG[k]=aiMsg(e)}renderMyList()}
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-act="mlSug"],[data-act="mlSugAdd"],[data-act="mlSugAll"]');if(!b||!b.closest('#myList'))return;e.preventDefault();e.stopPropagation();const k=b.dataset.k;
+ if(b.dataset.act==='mlSug'){if(ML_SUG[k]&&ML_SUG[k]!=='…'&&typeof ML_SUG[k]!=='string'){delete ML_SUG[k];return renderMyList()}return mlSuggest(k)}
+ if(b.dataset.act==='mlSugAll'){const empty=TL.map(x=>x[0]).filter(s=>!of('place',p=>secOf(p)===s).length);if(!empty.length){toast(['كل الأقسام فيها أماكن'])}for(const s of empty)ML_SUG[s]='…';renderMyList();for(const s of empty)await mlSuggest(s,true);return}
+ const s=(ML_SUG[k]||[])[+b.dataset.i];if(!s)return;const t=trip();
+ try{await S.add(IC(),{kind:'place',name:s.name,type:'مكان',sec:k,city:t.city||'',why:s.why,at:Date.now()});ML_SUG[k]=ML_SUG[k].filter(x=>x!==s);if(!ML_SUG[k].length)delete ML_SUG[k];SND.pop?.()}catch(err){fail(err)}},true);
 let LF=null,mlMapO=null;
 function leaflet(){return LF??=new Promise((ok,no)=>{const c=document.createElement('link');c.rel='stylesheet';c.href='vendor/leaflet.css';document.head.appendChild(c);const s=document.createElement('script');s.src='vendor/leaflet.js';s.onload=()=>ok(window.L);s.onerror=()=>{LF=null;no()};document.head.appendChild(s)})}
 async function mlMapDraw(ord){const el=$('#mlMap');if(!el)return;let L;try{L=await leaflet()}catch(e){el.innerHTML='<p class="muted" style="padding:16px">ما قدرت أحمّل الخريطة.</p>';return}
  const pts=ord.filter(p=>p.lat!=null),sig=trip()?.id+'|'+ord.map(p=>p.id+':'+p.lat+','+p.lng).join(';');if(mlMapO&&mlMapO._sig===sig)return;
  if(mlMapO){try{mlMapO.remove()}catch(e){}mlMapO=null}
  const t=trip(),c=CITY[t?.city]||[24.71,46.67];const m=mlMapO=L.map(el,{zoomControl:false,attributionControl:true,scrollWheelZoom:false,tap:true}).setView(pts[0]?[pts[0].lat,pts[0].lng]:[c[0],c[1]],13);
- L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',{subdomains:'abcd',maxZoom:19,attribution:'© OpenStreetMap © CARTO'}).addTo(m);m._sig=sig;setTimeout(()=>{try{if(mlMapO===m)m.invalidateSize()}catch(e){}},250);
+ {let bad=0,sw=false;const tl=L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',{subdomains:'abcd',maxZoom:19,attribution:'© OpenStreetMap © CARTO'}).addTo(m);tl.on('tileerror',()=>{if(sw||++bad<3)return;sw=true;m.removeLayer(tl);L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(m)})}m._sig=sig;setTimeout(()=>{try{if(mlMapO===m)m.invalidateSize()}catch(e){}},250);
  const all=ord.map((p,i)=>({p,n:i+1})).filter(x=>x.p.lat!=null);let tot=0;
  for(let i=0;i<all.length;i++){const {p,n}=all[i];L.marker([p.lat,p.lng],{icon:L.divIcon({className:'mlpin',html:`<span>${n}</span>`,iconSize:[34,34],iconAnchor:[17,17]}),title:p.name,keyboard:true}).addTo(m).bindTooltip(esc(p.name),{direction:'top',offset:[0,-16]});
   if(i){const a=all[i-1].p,d=hav(a,p);tot+=d;L.polyline([[a.lat,a.lng],[p.lat,p.lng]],{color:'#ff6a3d',weight:5,opacity:.85,lineCap:'round'}).addTo(m);
