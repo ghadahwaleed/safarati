@@ -1432,7 +1432,7 @@ button.cty,.cty{color:var(--ink)!important;background:var(--card)!important;box-
 .dri::before,.dri::after{display:none!important;content:none!important}.dri{background:transparent!important;-webkit-tap-highlight-color:transparent}
 
 .mlmapw{position:relative;margin-top:10px;border-radius:24px;overflow:hidden;box-shadow:0 14px 34px rgba(0,0,0,.14)}
-.mlmap{height:300px;background:#eef1f2}.mlmap .leaflet-control-attribution{font-size:9px;background:rgba(255,255,255,.7)}
+.mlmap{height:300px;background:#eef1f2}.osmt{filter:saturate(.75) contrast(.95) brightness(1.03)}.mlmap .leaflet-control-attribution{font-size:9px;background:rgba(255,255,255,.7)}
 .mlstat{position:absolute;inset-inline:10px;bottom:10px;z-index:500;background:rgba(255,255,255,.94);color:#1d1b19;border-radius:14px;padding:8px 12px;font-size:.82rem;box-shadow:0 4px 14px rgba(0,0,0,.12)}.mlstat small{display:block;opacity:.55;font-size:.7rem}
 .mlpin span{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#ff6a3d;color:#fff;font-weight:700;border:3px solid #fff;box-shadow:0 4px 10px rgba(0,0,0,.25);font-family:'Markazi Text',serif;font-size:1.05rem}
 .mldist span{display:inline-block;background:#fff;color:#1d1b19;border-radius:999px;padding:1px 8px;font-size:11px;box-shadow:0 1px 4px rgba(0,0,0,.2);white-space:nowrap}
@@ -3669,7 +3669,7 @@ async function mlMapDraw(ord){const el=$('#mlMap');if(!el)return;let L;try{L=awa
  const pts=ord.filter(p=>p.lat!=null),sig=trip()?.id+'|'+ord.map(p=>p.id+':'+p.lat+','+p.lng).join(';');if(mlMapO&&mlMapO._sig===sig)return;
  if(mlMapO){try{mlMapO.remove()}catch(e){}mlMapO=null}
  const t=trip(),c=CITY[t?.city]||[24.71,46.67];const m=mlMapO=L.map(el,{zoomControl:false,attributionControl:true,scrollWheelZoom:false,tap:true}).setView(pts[0]?[pts[0].lat,pts[0].lng]:[c[0],c[1]],13);
- {let bad=0,sw=false;const tl=L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',{subdomains:'abcd',maxZoom:19,attribution:'© OpenStreetMap © CARTO'}).addTo(m);tl.on('tileerror',()=>{if(sw||++bad<3)return;sw=true;m.removeLayer(tl);L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(m)})}m._sig=sig;setTimeout(()=>{try{if(mlMapO===m)m.invalidateSize()}catch(e){}},250);
+ L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,className:'osmt',attribution:'© OpenStreetMap'}).addTo(m);m._sig=sig;setTimeout(()=>{try{if(mlMapO===m)m.invalidateSize()}catch(e){}},250);
  const all=ord.map((p,i)=>({p,n:i+1})).filter(x=>x.p.lat!=null);let tot=0;
  for(let i=0;i<all.length;i++){const {p,n}=all[i];L.marker([p.lat,p.lng],{icon:L.divIcon({className:'mlpin',html:`<span>${n}</span>`,iconSize:[34,34],iconAnchor:[17,17]}),title:p.name,keyboard:true}).addTo(m).bindTooltip(esc(p.name),{direction:'top',offset:[0,-16]});
   if(i){const a=all[i-1].p,d=hav(a,p);tot+=d;L.polyline([[a.lat,a.lng],[p.lat,p.lng]],{color:'#ff6a3d',weight:5,opacity:.85,lineCap:'round'}).addTo(m);
