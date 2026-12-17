@@ -5,6 +5,7 @@
 m.content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://www.google.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://*.basemaps.cartocdn.com https://upload.wikimedia.org https://commons.wikimedia.org; media-src 'self' data: blob:; connect-src 'self' data: blob: https://nominatim.openstreetmap.org https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com https://firebasevertexai.googleapis.com https://content-firebaseappcheck.googleapis.com https://www.google.com https://api.open-meteo.com https://geocoding-api.open-meteo.com https://en.wikipedia.org https://commons.wikimedia.org https://open.er-api.com https://cdn.jsdelivr.net https://huggingface.co https://*.huggingface.co https://*.hf.co https://www.gstatic.com; frame-src https://*.firebaseapp.com https://accounts.google.com https://www.google.com https://www.tiktok.com https://www.instagram.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'";
 document.head.prepend(m);var r=document.createElement('meta');r.name='referrer';r.content='strict-origin-when-cross-origin';document.head.prepend(r)})()</script>
 
+<script>window.__errs=[];addEventListener('error',e=>{__errs.push(String(e.message||e.error||'error').slice(0,160)+(e.filename?' @'+e.filename.split('/').pop()+':'+e.lineno:''))});addEventListener('unhandledrejection',e=>{__errs.push('promise: '+String(e.reason&&(e.reason.message||e.reason)).slice(0,160))});</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#120c2e">
@@ -3855,6 +3856,7 @@ addEventListener('online',v8Net);addEventListener('offline',v8Net);
 function v8Loader(){if($('#v8load'))return;const l=document.createElement('div');l.id='v8load';l.setAttribute('aria-hidden','true');
  l.innerHTML=`<div class="in"><svg viewBox="0 0 120 120"><path class="orn" d="M60 8l13 23 26-6-6 26 23 13-23 13 6 26-26-6-13 23-13-23-26 6 6-26L4 60l23-13-6-26 26 6z"/><circle cx="60" cy="60" r="20" fill="none" stroke="var(--acc2)" stroke-width="1" opacity=".5"/><g class="pl"><path d="M60 14l4 7h-8z"/></g></svg><b>دِبرة</b><small>نجهز رحلتك…</small></div>`;
  document.body.appendChild(l)}
+function v8Why(){try{if(!window.__errs?.length)return;toast(['التطبيق تأخر بالتحميل: '+__errs.slice(-2).join(' | ')]);try{window.webkit?.messageHandlers?.dibra?.postMessage({log:__errs.slice(-5)})}catch(e){}}catch(e){}}
 function v8Ready(){const l=$('#v8load');if(!l)return;setTimeout(()=>{l.classList.add('off');setTimeout(()=>l.remove(),700)},MOT.on?650:0)}
 
 /* keep the theme picker cards marked with their key, for their own artwork */
@@ -4412,13 +4414,15 @@ const startLocal=msg=>{if(started)return;started=true;note(msg??'البيانا�
 if(IS_PWA){
  (async()=>{
   assets=localAssets;
-  try{const k=await KV.get('tp-local');if(k&&typeof k==='object'&&(k._at||0)>=(local.data._at||0))local.data=k}catch(e){}
+  const lim=(p,ms,tag)=>Promise.race([p,new Promise((_,no)=>setTimeout(()=>no(Object.assign(new Error(tag+' timeout'),{code:'timeout'})),ms))]);
+  const safety=setTimeout(()=>{v8Ready();v8Why()},15000);
+  try{const k=await lim(KV.get('tp-local'),4000,'storage');if(k&&typeof k==='object'&&(k._at||0)>=(local.data._at||0))local.data=k}catch(e){}
   const join=readJoin(),join8=a8ReadJoin();
   if(SYNC.cfg){const tm=setTimeout(()=>note('أحاول أوصل للمزامنة… البيانات تشتغل من الجوال لين يرجع النت.'),9000);
-   try{db=await SYNC.connect();clearTimeout(tm);note('');
+   try{db=await lim(SYNC.connect(),14000,'sync');clearTimeout(tm);note('');
     if(LS.get('tp-sync-push',0)){LS.set('tp-sync-push',0);await pushLocal();toast(['رفعت بياناتك، وصارت متزامنة'])}}
    catch(e){clearTimeout(tm);db=null;SYNC.on=false;SYNC.prefix='';SYNC.err='ما قدرت أتصل بحسابك. تأكدي من النت، وبياناتك تشتغل من الجوال لين يرجع.'}}
-  startLocal(db?'':'');render();instBanner();v8Ready();a8AfterConnect();
+  clearTimeout(safety);startLocal(db?'':'');render();instBanner();v8Ready();a8AfterConnect();
   if(join8)setTimeout(()=>a8OpenJoin(join8),400);else if(join)setTimeout(()=>openJoin(join),400);
   if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
  })();
